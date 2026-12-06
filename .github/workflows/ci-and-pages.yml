@@ -1,0 +1,48 @@
+name: CI, Cross-Compile & GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/mol-core-go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          check-latest: true
+      - name: Run All 11 Go Packages (Unit + Benchmark + OIDC + BioAudit)
+        run: go test -v -count=1 ./...
+      - name: Verify Zero Multi-Tenant Residue
+        run: |
+          if grep -rnE "MultiTenant|TenantID|internal/platform" cmd/ internal/; then
+            echo "Unexpected multi-tenant symbol found!" >&2
+            exit 1
+          fi
+      - name: Cross-Compile 6 Zero-CGO Binaries
+        run: |
+          mkdir -p dist
+          for os_arch in "linux amd64" "darwin arm64" "windows amd64"; do
+            set -- $os_arch
+            ext=""; [ "$1" = "windows" ] && ext=".exe"
+            CGO_ENABLED=0 GOOS=$1 GOARCH=$2 go build -ldflags="-s -w" -o "dist/molstudio-server-$1-$2$ext" ./cmd/server
+            CGO_ENABLED=0 GOOS=$1 GOARCH=$2 go build -ldflags="-s -w" -o "dist/molstudio-desktop-$1-$2$ext" ./cmd/desktop
+          done
+          ls -lh dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: molstudio-v10-binaries
+          path: services/mol-core-go/dist/

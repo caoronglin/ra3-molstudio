@@ -1,0 +1,23 @@
+mutation,position,wildType,mutant,expectedClass,severityTier,cn10,pocketDistAng,plddt,conservation,provenance
+D108A,108,D,A,Catalytic_Uncoupled,2,24,9.92,98.12,1.0,HAD Motif I nucleophile Asp; Miao et al. 2016 (5DXL) / Claeys et al. 2019
+D108N,108,D,N,Catalytic_Uncoupled,2,24,9.92,98.12,1.0,HAD Motif I nucleophile neutralization; abolishes phospho-Asp intermediate
+D110E,110,D,E,Catalytic_Uncoupled,2,23,5.5,93.56,1.0,Claeys et al. 2019 Nature Plants: catalytically dead RA3 complements ra3 branching
+D110A,110,D,A,Catalytic_Uncoupled,2,23,5.5,93.56,1.0,HAD Motif I general acid/base Asp loss; pocket-facing cavity
+T112A,112,T,A,Catalytic_Uncoupled,2,24,10.43,97.69,1.0,HAD Motif I DXDXT Thr H-bond donor in catalytic loop
+S146A,146,S,A,Catalytic_Uncoupled,2,25,8.08,96.31,0.891,HAD Motif II substrate-binding loop Ser (8.08 Å to T6P)
+K278A,278,K,A,Catalytic_Uncoupled,2,25,13.5,96.62,1.0,HAD Motif III transition-state stabilizing Lys (9.35 Å to D108)
+D304N,304,D,N,Catalytic_Uncoupled,2,25,10.17,96.44,1.0,HAD Motif IV Mg2+-coordinating Asp neutralization (7.54 Å to D108)
+A335T,335,A,T,Core_Destabilizing,3,24,19.53,97.56,0.891,Klein et al. 2022 PNAS (ra3-rzl4): buried hydrophobic core steric clash
+G303V,303,G,V,Core_Destabilizing,3,30,11.49,98.12,1.0,"Buried Motif IV hinge Gly (CN10=30, pLDDT=98.12) bulky Val steric clash"
+M215R,215,M,R,Core_Destabilizing,3,21,19.11,97.0,0.769,Buried HAD core hydrophobic->Arg positive charge insertion
+F298D,298,F,D,Core_Destabilizing,3,23,26.75,96.5,0.732,Buried HAD core Phe298->Asp charge burial destabilization
+I302P,302,I,P,Core_Destabilizing,3,27,14.83,98.75,0.891,Buried beta-strand Ile302->Pro helix/strand breaker
+S68D,68,S,D,Decoupled_Editing_Target,1,9,15.9,41.09,0.9,Q1W5S8 N-term IDR S68-P69 MAPK/CDK phosphomimetic site (pLDDT=41.09)
+T27D,27,T,D,Decoupled_Editing_Target,1,6,39.47,27.64,0.43,Q1W5S8 N-term IDR R24-H25-F26-T27-S28 kinase motif (pLDDT=27.64)
+S67D,67,S,D,Decoupled_Editing_Target,1,11,14.36,46.75,0.535,Q1W5S8 N-term IDR Ser67 solvent-exposed regulatory patch
+K351A,351,K,A,Decoupled_Editing_Target,1,16,26.62,96.69,0.636,C-term NLS (350-356 RKLANKK) charge attenuation for nuclear partitioning
+A353S,353,A,S,Decoupled_Editing_Target,1,20,26.81,94.69,0.686,C-term NLS conservative polar substitution
+L352I,352,L,I,Decoupled_Editing_Target,1,19,25.91,96.0,0.891,C-term NLS conservative aliphatic substitution (BLOSUM62=+2)
+R148A,148,R,A,Moderate_or_Neutral,2,26,7.0,94.25,1.0,Active-site rim Arg148 (7.00 Å to T6P); moderate wall perturbation
+E240Q,240,E,Q,Moderate_or_Neutral,1,9,23.3,95.06,0.686,Surface-exposed HAD cap helix Glu240->Gln conservative substitution
+K275A,275,K,A,Moderate_or_Neutral,1,7,20.42,93.31,0.636,"Solvent-exposed surface Lys275 (CN10=7, 20.42 Å to T6P)"

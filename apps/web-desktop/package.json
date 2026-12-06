@@ -1,0 +1,27 @@
+{
+  "name": "@ra3-molstudio/web-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "max dev",
+    "build": "max build",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@umijs/max": "^4.3.0",
+    "antd": "^6.7.2",
+    "@ant-design/icons": "^6.3.1",
+    "@ant-design/pro-components": "^2.8.0",
+    "@ant-design/web3": "^1.20.0",
+    "@ant-design/web3-wagmi": "^1.20.0",
+    "@galacean/engine": "^1.6.0",
+    "@antv/g2": "^5.3.0",
+    "@antv/g6": "^5.0.40",
+    "@antv/s2": "^2.1.0",
+    "rc-motion": "^2.9.3",
+    "rc-queue-anim": "^2.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "valtio": "^2.1.0"
+  }
+}

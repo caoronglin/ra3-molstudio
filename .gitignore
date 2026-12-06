@@ -1,0 +1,9 @@
+.gotmp/
+services/mol-core-go/.gotmp/
+services/mol-core-go/dist/
+services/mol-core-go/dist_*/
+services/mol-core-go/bin/
+*.log
+*.tmp
+.DS_Store
+__pycache__/

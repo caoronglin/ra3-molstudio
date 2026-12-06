@@ -1,0 +1,45 @@
+# MolStudio v10 · PyMOL-Grade Pure-Go Structural Biology Platform & ZmRA3 Showcase
+
+> Zero-CGO Go 1.27.3 structural biology workbench (MyGo v0.11.1 local desktop GUI + OIDC 1.0 headless web server) with an interactive static 3D showcase for maize (*Zea mays*) **RAMOSA3 (ZmRA3, UniProt `Q1W5S8`)**.
+
+## Highlights
+
+- **PyMOL-Grade Minimalist UI (`RA3_MolStudio_v10_Pro.html`)**: 46px single top bar, 40px left floating PyMOL icon rail, interactive `PyMOL>` command line, real-time 3D WebGL viewport, 4 structured icon panels (`结构`, `突变`, `质控`, `数据`), and an Ant Design X (`RICH`) AI Copilot connected to `/mcp`.
+- **Dual Zero-CGO Deployment (`CGO_ENABLED=0`)**:
+  - **Local Desktop GUI (`cmd/desktop`)**: Built with `github.com/egoist/mygo` v0.11.1 — zero login, zero multi-tenant complexity, instant local project snapshots + native WebView.
+  - **Headless Web Server (`cmd/server`)**: Standard **OpenID Connect 1.0** (`.well-known/openid-configuration` discovery + PKCE S256 + ID Token validation + HttpOnly sessions + OIDC Sandbox mode) and single-level user projects.
+- **Biologically Verified Computation & Benchmark**:
+  - **v9.0 Mutation Decision Engine** (`internal/decision`): Grantham (1974) + BLOSUM62 + smooth logistic cavity attenuation; validated on 22 ZmRA3 mutations (`datasets/zmra3_mutation_benchmark_v9.json`) with **95.5% Accuracy**, **0.935 Macro-F1**, and **Spearman $\rho = 0.884$**.
+  - **Real Stereochemistry & HAD Audit** (`internal/qc/bio_audit.go`): `AF-Q1W5S8.pdb` Ramachandran Favored **96.1%** (Outliers 0.3%, `n=359`), peptide bond `1.335 Å`, HAD Motif I/III/IV (`D108–D110 6.52 Å`, `D108–K278 9.35 Å`, `D108–D304 7.54 Å`, `D108–D308 7.50 Å`, `D304–D308 6.86 Å`) — all `PASS`.
+- **GitHub Pages (`gh-pages` branch)**:
+  - `index.html`: Dedicated static interactive 3D showcase for **ZmRA3 (`Q1W5S8`)** with real `AF-Q1W5S8.pdb` coordinates, docked `T6P`, Ramachandran canvas, HAD audit, and 22-mutation interactive explorer.
+  - `studio.html`: Full **MolStudio v10** general-purpose PyMOL-grade workbench.
+  - `docs.html`: Platform user guide, OIDC 1.0 deployment guide, and `/mcp` reference.
+
+## Quick Start
+
+```bash
+# Run all 11 Go packages (unit tests + v9.0 22-mutation benchmark + OIDC E2E + MyGo UI render)
+cd services/mol-core-go
+go test -count=1 ./...
+
+# Launch local zero-login MyGo desktop GUI
+go run ./cmd/desktop
+
+# Launch headless OIDC 1.0 web server (OIDC Sandbox enabled by default when no issuer env is set)
+go run ./cmd/server -addr :8080
+```
+
+## Publish to GitHub & GitHub Pages
+
+```bash
+git remote add origin https://github.com/<your-username>/ra3-molstudio.git
+git push -u origin main
+git push -u origin gh-pages
+```
+
+Then in GitHub repository **Settings → Pages**, select **Deploy from a branch → `gh-pages` / `/ (root)`**.
+
+## Author
+
+- **曹荣麟 (Ronglin Cao)** · 西北农林科技大学 生命科学学院 生技2402 (`2024014209`)

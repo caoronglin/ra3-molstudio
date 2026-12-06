@@ -1,0 +1,19 @@
+=== RUN   TestEndToEndHTTPAPI
+--- PASS: TestEndToEndHTTPAPI (0.00s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/cmd/server	0.005s
+=== RUN   TestKabschRMSDRigidTransform
+--- PASS: TestKabschRMSDRigidTransform (0.00s)
+=== RUN   TestDetectPocketHBonds
+--- PASS: TestDetectPocketHBonds (0.00s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/internal/geom	0.003s
+=== RUN   TestParsePDBAndMMCIF
+--- PASS: TestParsePDBAndMMCIF (0.00s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/internal/parser	0.002s
+?   	ra3-molstudio/services/mol-core-go/internal/provenance	[no test files]
+=== RUN   TestPyMOLCompileAndExport
+--- PASS: TestPyMOLCompileAndExport (0.00s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/internal/pymol	0.001s
