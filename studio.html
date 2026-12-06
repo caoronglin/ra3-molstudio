@@ -343,7 +343,8 @@
                 <button id="btnRunDMS" class="icon-btn icon-btn-solid h-6 px-2 text-[11px]">扫描</button>
               </div>
             </div>
-            <canvas id="dmsCanvas" width="280" height="160" class="w-full rounded border border-[#f0f0f0] bg-white"></canvas>
+            <canvas id="dmsCanvas" width="280" height="160" class="w-full rounded border border-[#f0f0f0] bg-white cursor-crosshair" title="悬停查看突变详情 · 点击直接评估并定位3D残基"></canvas>
+            <div id="dmsHover" class="mono text-[10px] text-[rgba(0,0,0,0.55)]">悬停/点击热图任意格点：实时评估突变并定位三维残基</div>
             <div id="dmsTop" class="mono text-[11px] text-[#1677ff]">Top Pareto: L352I · A353S</div>
           </div>
         </div>
@@ -361,6 +362,24 @@
           </div>
           <canvas id="ramaCanvas" width="286" height="286" class="w-full rounded-lg border border-[#f0f0f0] bg-[#fafafa]"></canvas>
           <div id="qcMotifs" class="space-y-1"></div>
+          <div class="p-2 rounded-lg bg-[#fafafa] border border-[#f0f0f0] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[11px]">理化性质 (实时序列计算)</span>
+              <span id="bpLen" class="mono text-[10px] text-[rgba(0,0,0,0.45)]">361 aa</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1 mono text-center text-[11px]">
+              <div class="p-1 bg-white rounded border border-[#f0f0f0]"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">MW</div><div id="bpMW" class="font-bold">39.8 kDa</div></div>
+              <div class="p-1 bg-white rounded border border-[#f0f0f0]"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">pI</div><div id="bpPI" class="font-bold text-[#1677ff]">7.70</div></div>
+              <div class="p-1 bg-white rounded border border-[#f0f0f0]"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">GRAVY</div><div id="bpGravy" class="font-bold">-0.31</div></div>
+            </div>
+          </div>
+          <div class="p-2 rounded-lg bg-[#fafafa] border border-[#f0f0f0] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[11px]">Cα 接触矩阵 (≤10 Å 实时拓扑)</span>
+              <span id="cmInfo" class="mono text-[10px] text-[#1677ff]">点击格点测距</span>
+            </div>
+            <canvas id="contactCanvas" width="268" height="268" class="w-full rounded border border-[#f0f0f0] bg-white cursor-crosshair"></canvas>
+          </div>
         </div>
 
         <!-- TAB 4: Federated Databases + Docking + MCP -->
@@ -720,7 +739,7 @@
     $('hdrStructMeta').textContent = `${ca.length} aa`;
     $('objResCount').textContent = `${ca.length} aa`;
     $('distPill').classList.add('hidden');
-    buildScene(); renderSeq();
+    buildScene(); renderSeq(); updateBiophysics(); drawContactMap();
     toast(`已加载 ${name} (${ca.length} aa)`);
   }
 
@@ -728,8 +747,17 @@
     id = (id || '').trim().toUpperCase();
     if (!id) return;
     toast(`正在拉取 ${src.toUpperCase()}:${id}...`);
-    const url = src === 'pdb' ? `https://files.rcsb.org/download/${id}.pdb` : `https://alphafold.ebi.ac.uk/files/AF-${id}-F1-model_v4.pdb`;
     try {
+      let url = `https://files.rcsb.org/download/${id}.pdb`;
+      if (src !== 'pdb') {
+        const meta = await fetch(`https://alphafold.ebi.ac.uk/api/prediction/${id}`);
+        if (meta.ok) {
+          const arr = await meta.json();
+          url = (arr && arr[0] && arr[0].pdbUrl) ? arr[0].pdbUrl : `https://alphafold.ebi.ac.uk/files/AF-${id}-F1-model_v4.pdb`;
+        } else {
+          url = `https://alphafold.ebi.ac.uk/files/AF-${id}-F1-model_v4.pdb`;
+        }
+      }
       const r = await fetch(url);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       loadPDBText(`${src.toUpperCase()}:${id}`, await r.text());
@@ -767,6 +795,16 @@
       targetRotX = 0.2; targetRotY = 0.4; targetZoom = 68; S.distPair = null; $('distPill').classList.add('hidden'); buildScene();
     } else if (op === 'spin') {
       S.spin = !S.spin; $('btnSpin').classList.toggle('active', S.spin);
+    } else if (op === 'mutate' && parts[1]) {
+      document.querySelector('[data-tab="mut"]')?.click();
+      evalMutation(parts[1].toUpperCase());
+      toast(`mutate ${parts[1].toUpperCase()}`);
+    } else if (op === 'audit') {
+      document.querySelector('[data-tab="qc"]')?.click();
+      runBioAudit();
+      toast('已完成立体化学与接触矩阵审计');
+    } else if (op === 'clear') {
+      S.distPair = null; $('distPill').classList.add('hidden'); buildScene(); toast('已清除测距标注');
     } else {
       toast(`已执行: ${cmd}`);
     }
@@ -1022,7 +1060,103 @@
         <span class="flex items-center gap-1.5"><span>${m.distToRefAng || '—'} Å</span><span class="ant-tag ant-tag-green">${m.status}</span></span>
       </div>`).join('');
     drawRama(S.rama);
+    updateBiophysics();
+    drawContactMap();
   }
+
+  // --- LIVE BIOPHYSICS (MW, pI, GRAVY) & 10Å CONTACT MAP ---
+  const AA_MW = { A:89.09,R:174.20,N:132.12,D:133.10,C:121.16,Q:146.15,E:147.13,G:75.07,H:155.16,I:131.17,L:131.17,K:146.19,M:149.21,F:165.19,P:115.13,S:105.09,T:119.12,W:204.23,Y:181.19,V:117.15 };
+  function updateBiophysics() {
+    const seq = (S.seq || '').toUpperCase();
+    if (!seq.length) return;
+    let mw = 18.015, gravy = 0, n = 0;
+    const cnt = { D:0, E:0, C:0, Y:0, H:0, K:0, R:0 };
+    for (const ch of seq) {
+      if (AA_MW[ch]) { mw += AA_MW[ch] - 18.015; n++; }
+      if (AA_TABLE[ch]) gravy += AA_TABLE[ch][1];
+      if (cnt[ch] != null) cnt[ch]++;
+    }
+    const netQ = pH => {
+      const pos = 1/(1+Math.pow(10,pH-9.69)) + cnt.K/(1+Math.pow(10,pH-10.5)) + cnt.R/(1+Math.pow(10,pH-12.5)) + cnt.H/(1+Math.pow(10,pH-6.0));
+      const neg = 1/(1+Math.pow(10,2.34-pH)) + cnt.D/(1+Math.pow(10,3.9-pH)) + cnt.E/(1+Math.pow(10,4.2-pH)) + cnt.C/(1+Math.pow(10,8.3-pH)) + cnt.Y/(1+Math.pow(10,10.1-pH));
+      return pos - neg;
+    };
+    let lo = 1.0, hi = 14.0;
+    for (let it = 0; it < 28; it++) { const mid = (lo+hi)/2; if (netQ(mid) > 0) lo = mid; else hi = mid; }
+    $('bpLen').textContent = `${seq.length} aa`;
+    $('bpMW').textContent = `${(mw/1000).toFixed(2)} kDa`;
+    $('bpPI').textContent = ((lo+hi)/2).toFixed(2);
+    $('bpGravy').textContent = (n ? gravy/n : 0).toFixed(3);
+  }
+
+  function drawContactMap() {
+    const cv = $('contactCanvas');
+    if (!cv) return;
+    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    const ca = S.ca || [], N = ca.length;
+    if (N < 5) return;
+    const step = N > 400 ? Math.ceil(N / 260) : 1;
+    const px = W / N;
+    for (let i = 0; i < N; i += step) {
+      for (let j = i; j < N; j += step) {
+        const d = dist3(ca[i], ca[j]);
+        if (d <= 10.0) {
+          const alpha = d <= 6.0 ? 0.92 : (d <= 8.0 ? 0.58 : 0.28);
+          ctx.fillStyle = Math.abs(i - j) <= 4 ? `rgba(148,163,184,${alpha})` : `rgba(22,119,255,${alpha})`;
+          const sz = Math.max(1.2, px * step);
+          ctx.fillRect(i * px, j * px, sz, sz);
+          ctx.fillRect(j * px, i * px, sz, sz);
+        }
+      }
+    }
+    ctx.strokeStyle = '#e2e8f0'; ctx.strokeRect(0, 0, W, H);
+    cv.onclick = e => {
+      const rect = cv.getBoundingClientRect();
+      const r1 = Math.max(1, Math.min(N, Math.floor(((e.clientX - rect.left) / rect.width) * N) + 1));
+      const r2 = Math.max(1, Math.min(N, Math.floor(((e.clientY - rect.top) / rect.height) * N) + 1));
+      if (r1 !== r2) {
+        const d = dist3(ca[r1-1], ca[r2-1]).toFixed(2);
+        S.distPair = [r1, r2]; buildScene();
+        $('cmInfo').textContent = `${S.seq[r1-1]||''}${r1}–${S.seq[r2-1]||''}${r2}: ${d} Å`;
+        toast(`接触测距: ${r1}–${r2} = ${d} Å`);
+      }
+    };
+  }
+
+  // Interactive DMS canvas hover & click-to-evaluate
+  let _lastDMS = { st: 345, en: 356 };
+  const _origRunDMS = runDMS;
+  runDMS = async function() {
+    _lastDMS.st = parseInt($('dmsStart').value, 10) || 345;
+    _lastDMS.en = parseInt($('dmsEnd').value, 10) || 356;
+    await _origRunDMS();
+    const cv = $('dmsCanvas');
+    if (cv && !cv._bound) {
+      cv._bound = true;
+      const pick = e => {
+        const rect = cv.getBoundingClientRect();
+        const cols = Math.max(1, _lastDMS.en - _lastDMS.st + 1);
+        const col = Math.max(0, Math.min(cols - 1, Math.floor(((e.clientX - rect.left) / rect.width) * cols)));
+        const row = Math.max(0, Math.min(19, Math.floor(((e.clientY - rect.top) / rect.height) * 20)));
+        const pos = _lastDMS.st + col;
+        const wt = (S.seq || REAL_DEMO.seq)[pos - 1] || 'A';
+        const mt = B62_ORDER[row];
+        return `${wt}${pos}${mt}`;
+      };
+      cv.addEventListener('mousemove', e => {
+        const code = pick(e);
+        const m = evalMutationLocal(code);
+        if (m) $('dmsHover').textContent = `${m.mutation} · 解耦 ${m.decoupleOpportunity} · 风险 ${m.foldDestabRisk} · ΔΔG ${m.ddgKcalMol}`;
+      });
+      cv.addEventListener('click', e => {
+        const code = pick(e);
+        evalMutation(code);
+        toast(`已选中热图突变: ${code}`);
+      });
+    }
+  };
 
   // --- SERVERLESS RUNTIME BADGE & LOCAL AI COPILOT ---
   async function loadOIDC() {
