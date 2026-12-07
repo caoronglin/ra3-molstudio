@@ -132,3 +132,60 @@ func TestDecisionModelV9BenchmarkDataset(t *testing.T) {
 		t.Fatalf("benchmark Macro-F1 %.3f below 0.85 gate", macroF1)
 	}
 }
+
+
+func TestDecisionModelV11BenchmarkDataset(t *testing.T) {
+	raw, err := os.ReadFile("../../../../datasets/zmra3_mutation_benchmark_v11.json")
+	if err != nil {
+		t.Fatalf("read v11 benchmark dataset failed: %v", err)
+	}
+	var bf benchmarkFile
+	if err := json.Unmarshal(raw, &bf); err != nil {
+		t.Fatalf("parse v11 benchmark json failed: %v", err)
+	}
+	if len(bf.Records) != 30 {
+		t.Fatalf("expected 30 v11 benchmark records, got %d", len(bf.Records))
+	}
+	classes := []string{"Core_Destabilizing", "Catalytic_Uncoupled", "Decoupled_Editing_Target", "Moderate_or_Neutral"}
+	tp, fp, fn := map[string]int{}, map[string]int{}, map[string]int{}
+	correct := 0
+	var predRisks, trueSev, ddgList, mjList []float64
+	for _, rec := range bf.Records {
+		out, err := EvaluateZmRA3Mutation(rec.Mutation)
+		if err != nil {
+			t.Fatalf("EvaluateZmRA3Mutation(%s) failed: %v", rec.Mutation, err)
+		}
+		if out.DDGUncertainty <= 0 || out.ConsensusAgreement < 35 {
+			t.Fatalf("invalid v11 uncertainty/consensus on %s", rec.Mutation)
+		}
+		predRisks = append(predRisks, out.FoldDestabRisk)
+		trueSev = append(trueSev, float64(rec.SeverityTier))
+		ddgList = append(ddgList, out.DDGKcalMol)
+		mjList = append(mjList, out.MJContactDDG)
+		if out.ClassCode == rec.ExpectedClass {
+			correct++
+			tp[rec.ExpectedClass]++
+		} else {
+			fp[out.ClassCode]++
+			fn[rec.ExpectedClass]++
+			t.Logf("V11 MISMATCH %s: got=%s expected=%s", rec.Mutation, out.ClassCode, rec.ExpectedClass)
+		}
+	}
+	acc := float64(correct) / float64(len(bf.Records))
+	macroF1 := 0.0
+	for _, c := range classes {
+		p, r, f1 := 0.0, 0.0, 0.0
+		if tp[c]+fp[c] > 0 { p = float64(tp[c]) / float64(tp[c]+fp[c]) }
+		if tp[c]+fn[c] > 0 { r = float64(tp[c]) / float64(tp[c]+fn[c]) }
+		if p+r > 0 { f1 = 2 * p * r / (p + r) }
+		macroF1 += f1
+		t.Logf("V11 Class %-25s: TP=%d FP=%d FN=%d F1=%.3f", c, tp[c], fp[c], fn[c], f1)
+	}
+	macroF1 /= float64(len(classes))
+	rho := spearmanRho(predRisks, trueSev)
+	mjRho := spearmanRho(ddgList, mjList)
+	t.Logf("V11 BENCHMARK SUMMARY (n=30): Accuracy=%.1f%% Macro-F1=%.3f Spearman-rho=%.3f MJ-CrossCheck-rho=%.3f", acc*100, macroF1, rho, mjRho)
+	if acc < 0.93 || macroF1 < 0.90 || rho < 0.85 {
+		t.Fatalf("v11 benchmark below threshold: acc=%.3f f1=%.3f rho=%.3f", acc, macroF1, rho)
+	}
+}

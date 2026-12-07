@@ -106,6 +106,12 @@ type MutationDecision struct {
 	DeltaHydro           float64 `json:"deltaHydro"`
 	DeltaCharge          float64 `json:"deltaCharge"`
 	DDGKcalMol           float64 `json:"ddgKcalMol"`
+	DDGUncertainty       float64 `json:"ddgUncertainty"`
+	MJContactDDG         float64 `json:"mjContactDdg"`
+	PackingSubScore      float64 `json:"packingSubScore"`
+	PhysChemSubScore     float64 `json:"physChemSubScore"`
+	EvoSubScore          float64 `json:"evoSubScore"`
+	ConsensusAgreement   float64 `json:"consensusAgreement"`
 	FoldDestabRisk       float64 `json:"foldDestabRisk"`
 	CatalyticDisruptProb float64 `json:"catalyticDisruptProb"`
 	MoonlightingRetain   float64 `json:"moonlightingRetain"`
@@ -306,7 +312,7 @@ func EvaluateMutation(in MutationInput) MutationDecision {
 		classCode = "Core_Destabilizing"
 		cat = "核心折叠禁区 (高危)"
 		rec = "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
-	case catProb >= 80 && foldRisk < 55:
+	case catProb >= 80 && foldRisk < 55 && (isCanonicalCatalyticSite(pos) || (in.PocketDistAng <= 6.5 && foldRisk < 42)):
 		classCode = "Catalytic_Uncoupled"
 		cat = "催化解耦研究型"
 		rec = "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
@@ -320,6 +326,27 @@ func EvaluateMutation(in MutationInput) MutationDecision {
 		rec = "位于口袋壁或过渡区（如 R148A），需结合 MD 复核。"
 	}
 
+	// Orthogonal 3-submodel decomposition + Miyazawa-Jernigan (1996) contact energy proxy + physical uncertainty ±σ
+	packSub := clamp(effBurial*effBurial*58.0+effBurial*(math.Abs(in.DeltaVolumeA3)/35.0)*28.0, 2, 98)
+	physSub := clamp(effBurial*((gDist/215.0)*55.0+math.Abs(in.DeltaCharge)*24.0+(math.Abs(in.DeltaHydro)/4.5)*22.0), 2, 98)
+	evoSub := clamp(in.Conservation*55.0+math.Max(0, float64(-b62))*14.0*effBurial, 2, 98)
+	meanSub := (packSub + physSub + evoSub) / 3.0
+	varSub := ((packSub-meanSub)*(packSub-meanSub) + (physSub-meanSub)*(physSub-meanSub) + (evoSub-meanSub)*(evoSub-meanSub)) / 3.0
+	consensus := clamp(100.0-math.Sqrt(varSub)*1.35, 35, 99)
+
+	mjScale := map[byte]float64{
+		'A': -0.25, 'R': 0.58, 'N': 0.49, 'D': 0.62, 'C': -0.78, 'Q': 0.42, 'E': 0.59,
+		'G': 0.14, 'H': 0.08, 'I': -1.04, 'L': -1.02, 'K': 0.72, 'M': -0.79, 'F': -1.10,
+		'P': 0.28, 'S': 0.34, 'T': 0.18, 'W': -0.88, 'Y': -0.52, 'V': -0.89,
+	}
+	mjDDG := math.Round((effBurial*(math.Abs(mjScale[mt]-mjScale[wt])*1.65+math.Max(0, mjScale[mt]-mjScale[wt])*0.95)+math.Abs(in.DeltaVolumeA3)*0.016*effBurial)*100) / 100
+	ddgSigma := 0.38
+	if in.InIDR || conf < 0.85 {
+		ddgSigma = 0.72
+	} else if foldRisk >= 45 && foldRisk < 70 {
+		ddgSigma = 0.55
+	}
+
 	return MutationDecision{
 		Mutation:             code,
 		Position:             pos,
@@ -330,6 +357,12 @@ func EvaluateMutation(in MutationInput) MutationDecision {
 		DeltaHydro:           in.DeltaHydro,
 		DeltaCharge:          in.DeltaCharge,
 		DDGKcalMol:           ddg,
+		DDGUncertainty:       ddgSigma,
+		MJContactDDG:         mjDDG,
+		PackingSubScore:      packSub,
+		PhysChemSubScore:     physSub,
+		EvoSubScore:          evoSub,
+		ConsensusAgreement:   consensus,
 		FoldDestabRisk:       foldRisk,
 		CatalyticDisruptProb: catProb,
 		MoonlightingRetain:   moon,
