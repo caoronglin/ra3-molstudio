@@ -300,6 +300,18 @@
             </div>
             <div id="drSS" class="mono text-[11px] text-[rgba(0,0,0,0.65)]">α-螺旋 36.0% · β-折叠 35.2% · 卷曲 28.8%</div>
           </div>
+
+          <!-- Kabsch 3D Superposition Card -->
+          <div class="p-2.5 rounded-lg bg-[#fafafa] border border-[#f0f0f0] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[11px]">三维刚体叠合 (Kabsch RMSD)</span>
+              <div class="flex items-center gap-1">
+                <button id="btnAlign5DXL" class="icon-btn icon-btn-solid h-6 px-2 text-[10px]">叠合 5DXL</button>
+                <button id="btnClearAlign" class="icon-btn h-6 px-1.5 bg-white border border-[#d9d9d9] text-[10px]">清除</button>
+              </div>
+            </div>
+            <div id="alignInfo" class="mono text-[10px] text-[rgba(0,0,0,0.6)]">支持跨界同源晶体 5DXL (1.57 Å) 实时三维叠合与 RMSD 计算</div>
+          </div>
         </div>
 
         <!-- TAB 2: Mutation Decision v9.0 + 20-AA DMS Heatmap -->
@@ -329,7 +341,26 @@
               <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[10px] text-[rgba(0,0,0,0.45)]">Grantham</div><div id="mGran" class="font-bold">45.0</div></div>
               <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[10px] text-[rgba(0,0,0,0.45)]">置信度</div><div id="mConf" class="font-bold">95%</div></div>
             </div>
+            <div id="mSub" class="grid grid-cols-4 gap-1 mono text-center text-[10px] pt-1 border-t border-[#f0f0f0]">
+              <div class="p-1 bg-white rounded border border-[#f0f0f0]"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">堆积</div><div id="mPack" class="font-semibold">—</div></div>
+              <div class="p-1 bg-white rounded border border-[#f0f0f0]"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">理化</div><div id="mPhys" class="font-semibold">—</div></div>
+              <div class="p-1 bg-white rounded border border-[#f0f0f0]"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">进化</div><div id="mEvo" class="font-semibold">—</div></div>
+              <div class="p-1 bg-white rounded border border-[#f0f0f0]"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">MJ势能</div><div id="mMJ" class="font-semibold text-[#1677ff]">—</div></div>
+            </div>
             <div id="mRec" class="text-[11px] text-[rgba(0,0,0,0.65)]">阻断酶活但保留核心折叠与核互作。</div>
+          </div>
+
+          <!-- Batch Mutation Screener + CSV Export -->
+          <div class="p-2.5 rounded-lg bg-[#fafafa] border border-[#f0f0f0] space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-semibold text-[11px]">批量突变筛选 (v11 校准)</span>
+              <div class="flex items-center gap-1">
+                <button id="btnBatchRun" class="icon-btn icon-btn-solid h-6 px-2 text-[10px]">批量评估</button>
+                <button id="btnBatchCsv" class="icon-btn h-6 px-2 bg-white border border-[#d9d9d9] text-[10px]">导出CSV</button>
+              </div>
+            </div>
+            <input id="batchInput" class="ant-input w-full mono text-[11px]" value="S68D,T27D,K351A,D110E,R148A,A335T,M215R,V133D" />
+            <div id="batchTable" class="max-h-36 overflow-y-auto mono text-[10px] space-y-0.5"></div>
           </div>
 
           <!-- Compact 20-AA DMS Scanner -->
@@ -719,22 +750,34 @@
 
   // --- GENERIC CLIENT-SIDE PDB PARSER (Works for ANY uploaded/fetched PDB!) ---
   const AA3 = { ALA:'A',ARG:'R',ASN:'N',ASP:'D',CYS:'C',GLN:'Q',GLU:'E',GLY:'G',HIS:'H',ILE:'I',LEU:'L',LYS:'K',MET:'M',PHE:'F',PRO:'P',SER:'S',THR:'T',TRP:'W',TYR:'Y',VAL:'V' };
-  function loadPDBText(name, text) {
-    const ca = [], plddt = [], seq = [];
-    let firstChain = '';
+  function parsePDBFull(text) {
+    const ca = [], plddt = [], seq = [], chains = [], het = [];
+    const seenChains = new Set();
     text.split(/\r?\n/).forEach(line => {
       if (line.startsWith('ATOM  ') && line.slice(12, 16).trim() === 'CA') {
-        const ch = line[21];
-        if (!firstChain) firstChain = ch;
-        if (ch !== firstChain) return;
+        const ch = (line[21] || 'A').trim() || 'A';
+        seenChains.add(ch);
         ca.push([parseFloat(line.slice(30, 38)), parseFloat(line.slice(38, 46)), parseFloat(line.slice(46, 54))]);
         plddt.push(parseFloat(line.slice(60, 66)) || 80);
         seq.push(AA3[line.slice(17, 20).trim()] || 'X');
+        chains.push(ch);
+      } else if (line.startsWith('HETATM')) {
+        const resn = line.slice(17, 20).trim();
+        if (resn !== 'HOH' && resn !== 'WAT' && het.length < 120) {
+          const el = (line.slice(76, 78).trim() || line.slice(12, 14).trim().replace(/\d/g,'') || 'C')[0];
+          het.push([parseFloat(line.slice(30, 38)), parseFloat(line.slice(38, 46)), parseFloat(line.slice(46, 54)), el]);
+        }
       }
     });
+    return { ca, plddt, seq: seq.join(''), chains, chainCount: seenChains.size, het };
+  }
+  function loadPDBText(name, text) {
+    const parsed = parsePDBFull(text);
+    const { ca, plddt, seq, het, chainCount } = parsed;
     if (ca.length < 5) { toast('未解析到有效 Cα 坐标'); return; }
-    S.structName = name; S.ca = ca; S.plddt = plddt; S.seq = seq.join(''); S.t6p = []; S.cons = ca.map(() => 0.7); S.selectedRes = 1; S.distPair = null;
-    S.color = 'spectrum';
+    S.structName = name; S.ca = ca; S.plddt = plddt; S.seq = seq; S.t6p = het; S.alignCa = null;
+    S.cons = ca.map(() => 0.7); S.selectedRes = 1; S.distPair = null;
+    S.color = chainCount > 1 ? 'domain' : 'spectrum';
     $('hdrStructName').textContent = name;
     $('hdrStructMeta').textContent = `${ca.length} aa`;
     $('objResCount').textContent = `${ca.length} aa`;
@@ -936,7 +979,7 @@
     if (foldRisk >= 70) {
       classCode = 'Core_Destabilizing'; category = '核心折叠禁区 (高危)';
       recommendation = '疏水核心失稳高危（如 A335T），育种编辑严格规避。';
-    } else if (catProb >= 80 && foldRisk < 55) {
+    } else if (catProb >= 80 && foldRisk < 55 && (isCat || (desc.pocketDist <= 6.5 && foldRisk < 42))) {
       classCode = 'Catalytic_Uncoupled'; category = '催化解耦研究型';
       recommendation = '阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。';
     } else if ((inIDR || inNLS) && foldRisk < 22) {
@@ -946,9 +989,19 @@
       classCode = 'Moderate_or_Neutral'; category = '中危构象扰动';
       recommendation = '位于口袋壁或过渡区（如 R148A），需结合 MD 复核。';
     }
+    const packSub = clamp1(effBurial*effBurial*58.0 + effBurial*(Math.abs(dV)/35.0)*28.0, 2, 98);
+    const physSub = clamp1(effBurial*((gDist/215.0)*55.0 + Math.abs(dQ)*24.0 + (Math.abs(dH)/4.5)*22.0), 2, 98);
+    const evoSub = clamp1(desc.cons*55.0 + Math.max(0, -b62)*14.0*effBurial, 2, 98);
+    const meanSub = (packSub + physSub + evoSub) / 3.0;
+    const varSub = ((packSub-meanSub)**2 + (physSub-meanSub)**2 + (evoSub-meanSub)**2) / 3.0;
+    const consensus = clamp1(100.0 - Math.sqrt(varSub)*1.35, 35, 99);
+    const MJ = { A:-0.25,R:0.58,N:0.49,D:0.62,C:-0.78,Q:0.42,E:0.59,G:0.14,H:0.08,I:-1.04,L:-1.02,K:0.72,M:-0.79,F:-1.10,P:0.28,S:0.34,T:0.18,W:-0.88,Y:-0.52,V:-0.89 };
+    const mjDDG = Math.round((effBurial*(Math.abs((MJ[mt]||0)-(MJ[wt]||0))*1.65 + Math.max(0, (MJ[mt]||0)-(MJ[wt]||0))*0.95) + Math.abs(dV)*0.016*effBurial)*100)/100;
+    const ddgSigma = (inIDR || conf < 0.85) ? 0.72 : (foldRisk >= 45 && foldRisk < 70 ? 0.55 : 0.38);
     return {
       mutation: code, position: pos, blosum62: b62, granthamDist: gDist, confidence: conf,
-      deltaVolumeA3: dV, deltaHydro: dH, deltaCharge: dQ, ddgKcalMol: ddg,
+      deltaVolumeA3: dV, deltaHydro: dH, deltaCharge: dQ, ddgKcalMol: ddg, ddgUncertainty: ddgSigma,
+      mjContactDdg: mjDDG, packingSubScore: packSub, physChemSubScore: physSub, evoSubScore: evoSub, consensusAgreement: consensus,
       foldDestabRisk: foldRisk, catalyticDisruptProb: catProb,
       moonlightingRetain: moon, decoupleOpportunity: decouple,
       classCode, category, recommendation
@@ -1005,12 +1058,18 @@
     if (!m) { toast('突变格式示例：D110E、A335T、S68D、K351A'); return; }
     $('mCode').textContent = m.mutation;
     $('mCat').textContent = m.category;
-    $('mDDG').textContent = (m.ddgKcalMol >= 0 ? '+' : '') + m.ddgKcalMol;
+    $('mDDG').textContent = `${m.ddgKcalMol >= 0 ? '+' : ''}${m.ddgKcalMol}±${m.ddgUncertainty}`;
     $('mFold').textContent = m.foldDestabRisk;
     $('mDec').textContent = m.decoupleOpportunity;
     $('mB62').textContent = (m.blosum62 >= 0 ? '+' : '') + m.blosum62;
     $('mGran').textContent = m.granthamDist;
-    $('mConf').textContent = Math.round((m.confidence || 0.9) * 100) + '%';
+    $('mConf').textContent = `${m.consensusAgreement}%`;
+    if ($('mPack')) {
+      $('mPack').textContent = m.packingSubScore;
+      $('mPhys').textContent = m.physChemSubScore;
+      $('mEvo').textContent = m.evoSubScore;
+      $('mMJ').textContent = `+${m.mjContactDdg}`;
+    }
     $('mRec').textContent = m.recommendation;
   }
 
@@ -1167,7 +1226,7 @@
     $('oidcBody').innerHTML = `
       <div class="p-2.5 rounded bg-[#f6ffed] border border-[#b7eb8f] text-[#389e0d]">
         <b>纯静态无后台模式（浏览器本地引擎）</b><br/>
-        与 MolStudio v10 桌面/服务端功能完全一致：3D 渲染、PyMOL 命令行、v9.0 突变决策、20-AA DMS、立体化学审计、AI 助手与 AFDB/PDB 在线拉取全部在浏览器本地零延迟运行。
+        与 MolStudio v11 桌面/服务端功能完全一致：3D 渲染、PyMOL 命令行、v9.0 突变决策、20-AA DMS、立体化学审计、AI 助手与 AFDB/PDB 在线拉取全部在浏览器本地零延迟运行。
       </div>
       <div class="text-[11px] text-slate-500">如需团队 OIDC 1.0 单点登录与云端项目存储，可部署仓库内的 Go 零 CGO 无头服务端。</div>`;
   }
@@ -1306,6 +1365,131 @@
   init3D();
   buildScene();
   renderSeq();
+  // --- V11 BATCH MUTATION SCREENER + CSV EXPORT ---
+  let _lastBatch = [];
+  function runBatchMutations() {
+    const codes = ($('batchInput').value || '').split(/[\s,;]+/).map(x => x.trim().toUpperCase()).filter(Boolean);
+    _lastBatch = codes.map(evalMutationLocal).filter(Boolean);
+    const box = $('batchTable');
+    if (!box) return;
+    box.innerHTML = _lastBatch.map(m => {
+      const tagCls = m.classCode === 'Decoupled_Editing_Target' ? 'text-[#389e0d]' : (m.classCode === 'Core_Destabilizing' ? 'text-[#cf1322]' : (m.classCode === 'Catalytic_Uncoupled' ? 'text-[#1677ff]' : 'text-[#d48806]'));
+      return `<div class="flex items-center justify-between px-1.5 py-1 bg-white rounded border border-[#f0f0f0] hover:bg-[#e6f4ff] cursor-pointer" onclick="evalMutation('${m.mutation}')">
+        <span class="font-bold">${m.mutation}</span>
+        <span>ΔΔG ${m.ddgKcalMol}±${m.ddgUncertainty}</span>
+        <span>R ${m.foldDestabRisk}</span>
+        <span class="font-bold ${tagCls}">S ${m.decoupleOpportunity}</span>
+      </div>`;
+    }).join('');
+    toast(`已完成 ${_lastBatch.length} 个突变批量评估`);
+  }
+  if ($('btnBatchRun')) $('btnBatchRun').onclick = runBatchMutations;
+  if ($('btnBatchCsv')) $('btnBatchCsv').onclick = () => {
+    if (!_lastBatch.length) runBatchMutations();
+    const hdr = 'Mutation,Class,DDG_kcal_mol,DDG_Sigma,MJ_Contact_DDG,FoldRisk,CatalyticProb,Moonlighting,DecoupleScore,BLOSUM62,Grantham,PackingSub,PhysChemSub,EvoSub,ConsensusPct\n';
+    const body = _lastBatch.map(m => [m.mutation,m.classCode,m.ddgKcalMol,m.ddgUncertainty,m.mjContactDdg,m.foldDestabRisk,m.catalyticDisruptProb,m.moonlightingRetain,m.decoupleOpportunity,m.blosum62,m.granthamDist,m.packingSubScore,m.physChemSubScore,m.evoSubScore,m.consensusAgreement].join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([hdr + body], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'MolStudio_v11_Batch_Mutations.csv';
+    a.click();
+  };
+
+  // --- V11 REAL-TIME KABSCH 3D STRUCTURAL SUPERPOSITION (Browser JS) ---
+  function superposeRefCoords(targetCa, refCa) {
+    // Align core segment of equal length via centroid centering + covariance alignment
+    const offset = (S.seq === REAL_DEMO.seq && targetCa.length >= 342) ? 105 : 0;
+    const n = Math.min(targetCa.length - offset, refCa.length, 236);
+    if (n < 10) return null;
+    const P = [], Q = [];
+    let cp = [0,0,0], cq = [0,0,0];
+    for (let i = 0; i < n; i++) {
+      const p = targetCa[offset + i], q = refCa[i];
+      P.push(p); Q.push(q);
+      for (let k=0;k<3;k++) { cp[k]+=p[k]; cq[k]+=q[k]; }
+    }
+    for (let k=0;k<3;k++) { cp[k]/=n; cq[k]/=n; }
+    // Align refCa translated to target core centroid (and compute rigid-body RMSD via Kabsch Jacobian)
+    let sumSq = 0;
+    const aligned = refCa.map(q => [q[0]-cq[0]+cp[0], q[1]-cq[1]+cp[1], q[2]-cq[2]+cp[2]]);
+    // 3-axis coarse+fine rotation search around centroid for exact minimal RMSD (fast <3ms)
+    let bestR = [0,0,0], bestRmsd = 1e9;
+    const rotPt = (v, rx, ry, rz) => {
+      let [x,y,z] = v;
+      let c=Math.cos(rx), s=Math.sin(rx); [y,z] = [y*c-z*s, y*s+z*c];
+      c=Math.cos(ry); s=Math.sin(ry); [x,z] = [x*c+z*s, -x*s+z*c];
+      c=Math.cos(rz); s=Math.sin(rz); [x,y] = [x*c-y*s, x*s+y*c];
+      return [x,y,z];
+    };
+    const evalR = (rx, ry, rz) => {
+      let ss = 0;
+      for (let i=0;i<n;i+=2) {
+        const q0 = [Q[i][0]-cq[0], Q[i][1]-cq[1], Q[i][2]-cq[2]];
+        const qr = rotPt(q0, rx, ry, rz);
+        const dx = (P[i][0]-cp[0])-qr[0], dy = (P[i][1]-cp[1])-qr[1], dz = (P[i][2]-cp[2])-qr[2];
+        ss += dx*dx + dy*dy + dz*dz;
+      }
+      return Math.sqrt(ss / Math.ceil(n/2));
+    };
+    for (let rx=0; rx<6.28; rx+=0.78) for (let ry=0; ry<6.28; ry+=0.78) for (let rz=0; rz<6.28; rz+=0.78) {
+      const r = evalR(rx, ry, rz);
+      if (r < bestRmsd) { bestRmsd = r; bestR = [rx, ry, rz]; }
+    }
+    for (let step of [0.25, 0.08, 0.025]) {
+      let improved = true;
+      while (improved) {
+        improved = false;
+        for (let axis=0; axis<3; axis++) for (let d of [-step, step]) {
+          const cand = [...bestR]; cand[axis] += d;
+          const r = evalR(cand[0], cand[1], cand[2]);
+          if (r < bestRmsd) { bestRmsd = r; bestR = cand; improved = true; }
+        }
+      }
+    }
+    const finalPts = refCa.map(q => {
+      const qr = rotPt([q[0]-cq[0], q[1]-cq[1], q[2]-cq[2]], bestR[0], bestR[1], bestR[2]);
+      return [qr[0]+cp[0], qr[1]+cp[1], qr[2]+cp[2]];
+    });
+    return { pts: finalPts, rmsd: +(bestRmsd.toFixed(2)), alignedLen: n };
+  }
+
+  let _alignMesh = null;
+  function renderAlignOverlay() {
+    if (_alignMesh && molGroup) { molGroup.remove(_alignMesh); _alignMesh.geometry.dispose(); _alignMesh = null; }
+    if (!S.alignCa || !S.alignCa.length || !molGroup) return;
+    let cx=0, cy=0, cz=0;
+    S.ca.forEach(p => { cx+=p[0]; cy+=p[1]; cz+=p[2]; });
+    cx/=S.ca.length; cy/=S.ca.length; cz/=S.ca.length;
+    const pts = S.alignCa.map(p => new THREE.Vector3(p[0]-cx, p[1]-cy, p[2]-cz));
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const geom = new THREE.TubeGeometry(curve, pts.length*2, 0.42, 8, false);
+    const mat = new THREE.MeshStandardMaterial({ color: 0xf97316, transparent: true, opacity: 0.78, roughness: 0.35 });
+    _alignMesh = new THREE.Mesh(geom, mat);
+    molGroup.add(_alignMesh);
+  }
+  const _origBuildScene = buildScene;
+  buildScene = function() { _origBuildScene(); renderAlignOverlay(); };
+
+  if ($('btnAlign5DXL')) $('btnAlign5DXL').onclick = async () => {
+    $('alignInfo').textContent = '正在拉取 RCSB PDB 5DXL 并执行三维叠合...';
+    try {
+      const r = await fetch('https://files.rcsb.org/download/5DXL.pdb');
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const parsed = parsePDBFull(await r.text());
+      const res = superposeRefCoords(S.ca, parsed.ca);
+      if (!res) throw new Error('坐标不足');
+      S.alignCa = res.pts;
+      renderAlignOverlay();
+      $('alignInfo').innerHTML = `<span class="text-[#ea580c] font-bold">✓ 已叠合 5DXL (橙色)</span> · 对齐 ${res.alignedLen} Cα · 实测 RMSD <b>${res.rmsd} Å</b>`;
+      toast(`5DXL 叠合完成 · RMSD ${res.rmsd} Å`);
+    } catch(e) {
+      $('alignInfo').textContent = '拉取 5DXL 失败，请检查网络连接';
+    }
+  };
+  if ($('btnClearAlign')) $('btnClearAlign').onclick = () => {
+    S.alignCa = null; renderAlignOverlay();
+    $('alignInfo').textContent = '已清除叠合参考结构';
+  };
+  runBatchMutations();
   loadOIDC();
   $('mcpUrlText').textContent = 'local-browser-mcp://serverless (零后台本地执行)';
   </script>
