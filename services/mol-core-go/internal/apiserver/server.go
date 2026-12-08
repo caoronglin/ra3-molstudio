@@ -19,6 +19,7 @@ import (
 	"ra3-molstudio/services/mol-core-go/internal/provenance"
 	"ra3-molstudio/services/mol-core-go/internal/pymol"
 	"ra3-molstudio/services/mol-core-go/internal/qc"
+	"ra3-molstudio/services/mol-core-go/internal/tooluniverse"
 	"ra3-molstudio/services/mol-core-go/internal/workspace"
 )
 
@@ -79,6 +80,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/v1/parse", s.handleParse)
 	mux.HandleFunc("/api/v1/pymol/compile", s.handlePyMOLCompile)
 	mux.HandleFunc("/api/v1/pymol/export", s.handlePyMOLExport)
+	mux.HandleFunc("/api/v1/chimerax/export", s.handleChimeraXExport)
+	mux.HandleFunc("/api/v1/tooluniverse/tools", s.handleToolUniverseList)
+	mux.HandleFunc("/api/v1/tooluniverse/invoke", s.handleToolUniverseInvoke)
 	mux.HandleFunc("/api/v1/geom/rmsd", s.handleRMSD)
 	mux.HandleFunc("/api/v1/geom/interface", s.handleChainInterface)
 	mux.HandleFunc("/api/v1/geom/md-stats", s.handleMDStats)
@@ -141,8 +145,8 @@ func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 	cfg := s.authMgr.Config()
 	writeJSON(w, http.StatusOK, map[string]any{
 		"status":      "ok",
-		"service":     "ra3-molstudio-v9",
-		"version":     "9.0.0",
+		"service":     "ra3-molstudio-v12",
+		"version":     "12.0.0",
 		"mode":        s.mode,
 		"authMode":    map[bool]string{true: "oidc", false: "local"}[cfg.Enabled],
 		"oidcEnabled": cfg.Enabled,
@@ -650,7 +654,7 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodGet {
 		writeJSON(w, http.StatusOK, map[string]any{
 			"protocol": "MCP-JSONRPC-2.0",
-			"server":   "ra3-molstudio-v9",
+			"server":   "ra3-molstudio-v12",
 			"tools":    []string{"evaluate_mutation", "dms_matrix", "bio_audit", "msa_conservation", "db_registry"},
 		})
 		return
@@ -671,23 +675,24 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 			"jsonrpc": "2.0", "id": req.ID,
 			"result": map[string]any{
 				"protocolVersion": "2025-03-26",
-				"serverInfo":      map[string]string{"name": "ra3-molstudio-v9", "version": "9.0.0"},
+				"serverInfo":      map[string]string{"name": "ra3-molstudio-v12", "version": "12.0.0"},
 				"capabilities":    map[string]any{"tools": map[string]any{}},
 			},
 		})
 	case "tools/list":
-		writeJSON(w, http.StatusOK, map[string]any{
-			"jsonrpc": "2.0", "id": req.ID,
-			"result": map[string]any{
-				"tools": []map[string]any{
+		mcpTools := []map[string]any{
 					{"name": "evaluate_mutation", "description": "Evaluate any ZmRA3 point mutation with real AF-Q1W5S8 3D burial, T6P pocket distance, ClustalO conservation, and BLOSUM62"},
 					{"name": "dms_matrix", "description": "Run 20-AA in-silico Deep Mutational Scanning on the real Q1W5S8 sequence and return Pareto-optimal breeding targets"},
 					{"name": "bio_audit", "description": "Run real Ramachandran (phi/psi), peptide bond, and HAD Motif I-IV 3D stereochemical authenticity audit on ZmRA3 or custom PDB"},
 					{"name": "msa_conservation", "description": "Compute Shannon entropy evolutionary conservation from a FASTA/CLUSTAL alignment"},
 					{"name": "db_registry", "description": "List all 8 federated structural biology databases"},
-				},
-			},
-		})
+					{"name": "export_chimerax_cxc", "description": "Export reproducible UCSF ChimeraX .cxc visualization script with lighting and silhouettes"},
+					{"name": "tooluniverse_list", "description": "List all 12 Harvard Zitnik Lab ToolUniverse structural_biology_tools.json tools"},
+				}
+		for _, tu := range tooluniverse.ListTools("") {
+			mcpTools = append(mcpTools, map[string]any{"name": tu.Name, "description": "[ToolUniverse] " + tu.Description})
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"jsonrpc": "2.0", "id": req.ID, "result": map[string]any{"tools": mcpTools}})
 	case "tools/call":
 		name, _ := req.Params["name"].(string)
 		args, _ := req.Params["arguments"].(map[string]any)
@@ -726,9 +731,30 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			out = res
+		case "export_chimerax_cxc":
+			structID, _ := args["structureId"].(string)
+			if structID == "" { structID = "AF-Q1W5S8-F1" }
+			lighting, _ := args["lighting"].(string)
+			if lighting == "" { lighting = "soft" }
+			silh, _ := args["silhouettes"].(bool)
+			out = map[string]string{"format": "chimerax-cxc", "script": pymol.ExportCXC(pymol.SceneExportRequest{StructureID: structID, BgColor: "white", Lighting: lighting, Silhouettes: silh, ShowCartoon: true, ShowHBonds: true})}
+		case "tooluniverse_list":
+			q, _ := args["q"].(string)
+			out = tooluniverse.ListTools(q)
 		default:
-			writeJSON(w, http.StatusOK, map[string]any{"jsonrpc": "2.0", "id": req.ID, "error": map[string]any{"code": -32601, "message": "unknown tool: " + name}})
-			return
+			if _, ok := tooluniverse.FindTool(name); ok {
+				pdbText, _ := args["pdb"].(string)
+				if strings.TrimSpace(pdbText) == "" { pdbText = defaultZmRA3PDB }
+				res, err := tooluniverse.Invoke(name, args, pdbText)
+				if err != nil {
+					writeJSON(w, http.StatusOK, map[string]any{"jsonrpc": "2.0", "id": req.ID, "error": map[string]any{"code": -32602, "message": err.Error()}})
+					return
+				}
+				out = res
+			} else {
+				writeJSON(w, http.StatusOK, map[string]any{"jsonrpc": "2.0", "id": req.ID, "error": map[string]any{"code": -32601, "message": "unknown tool: " + name}})
+				return
+			}
 		}
 		raw, _ := json.Marshal(out)
 		writeJSON(w, http.StatusOK, map[string]any{
@@ -738,4 +764,50 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 	default:
 		writeJSON(w, http.StatusOK, map[string]any{"jsonrpc": "2.0", "id": req.ID, "error": map[string]any{"code": -32601, "message": "method not found"}})
 	}
+}
+
+func (s *Server) handleChimeraXExport(w http.ResponseWriter, r *http.Request) {
+	var req pymol.SceneExportRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]string{
+		"format": "chimerax-cxc",
+		"script": pymol.ExportCXC(req),
+	})
+}
+
+func (s *Server) handleToolUniverseList(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query().Get("q")
+	tools := tooluniverse.ListTools(q)
+	writeJSON(w, http.StatusOK, map[string]any{
+		"source":     "Harvard Zitnik Lab ToolUniverse",
+		"configFile": tooluniverse.ConfigFilePath,
+		"docsUrl":    tooluniverse.OfficialDocsURL,
+		"count":      len(tools),
+		"tools":      tools,
+	})
+}
+
+func (s *Server) handleToolUniverseInvoke(w http.ResponseWriter, r *http.Request) {
+	var body struct {
+		Name      string         `json:"name"`
+		Arguments map[string]any `json:"arguments"`
+		PDB       string         `json:"pdb"`
+	}
+	if err := json.NewDecoder(io.LimitReader(r.Body, 25<<20)).Decode(&body); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
+		return
+	}
+	pdbText := body.PDB
+	if strings.TrimSpace(pdbText) == "" {
+		pdbText = defaultZmRA3PDB
+	}
+	res, err := tooluniverse.Invoke(body.Name, body.Arguments, pdbText)
+	if err != nil {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, res)
 }
