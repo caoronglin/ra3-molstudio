@@ -30,6 +30,29 @@ go run ./cmd/desktop
 go run ./cmd/server -addr :8080
 ```
 
+## Downloads (预编译二进制)
+
+二进制**不进 git 树**（`.gitignore` 排除 `dist_v*/` 与 `bin/`），全部以附件形式挂在 GitHub Release 上：
+
+| 版本 | 地址 | 内容 |
+|---|---|---|
+| 1.0.0 | <https://github.com/caoronglin/ra3-molstudio/releases/tag/v1.0.0> | 43 个可执行文件（v3 ~ v10 各代 × linux-amd64 / darwin-arm64 / windows-amd64）+ `SHA256SUMS.txt` |
+
+```bash
+# 命令行一次性拉齐（gh CLI）
+gh release download v1.0.0 --repo caoronglin/ra3-molstudio
+
+# 或用 curl 直取最新服务端
+curl -LO https://github.com/caoronglin/ra3-molstudio/releases/download/v1.0.0/molstudio-server-v10-linux-amd64
+chmod +x molstudio-server-v10-linux-amd64 && ./molstudio-server-v10-linux-amd64 -addr :8080
+```
+
+`dist_v10` 是当前一代，`dist_v3` ~ `dist_v9` 仅作回归对照。校验：
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
 ## Live Site & Repository
 
 | 入口 | 地址 |
