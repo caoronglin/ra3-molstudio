@@ -30,15 +30,38 @@ go run ./cmd/desktop
 go run ./cmd/server -addr :8080
 ```
 
-## Publish to GitHub & GitHub Pages
+## Live Site & Repository
+
+| 入口 | 地址 |
+|---|---|
+| 仓库 | <https://github.com/caoronglin/ra3-molstudio> |
+| 静态站点 | <https://caoronglin.github.io/ra3-molstudio/> |
+| ZmRA3 展示页 | <https://caoronglin.github.io/ra3-molstudio/index.html> |
+| 通用工作台 | <https://caoronglin.github.io/ra3-molstudio/studio.html> |
+| 文档 | <https://caoronglin.github.io/ra3-molstudio/docs.html> |
+
+### 分支职责
+
+| 分支 | 内容 | 触发 |
+|---|---|---|
+| `main` | Go 源码（11 个包）、前端源码、数据集、`docs/`、`assets/brand/` | CI：`go test ./...` + 6 个零 CGO 交叉编译产物 |
+| `gh-pages` | 三个自包含 HTML + 图标/OG 资源 + `.nojekyll` | GitHub Pages 直接发布（`build_type: legacy`，源 `gh-pages /`） |
+
+CI 不参与发布：`main` 上只做测试与交叉编译，站点内容变更必须落到 `gh-pages`。
 
 ```bash
-git remote add origin https://github.com/<your-username>/ra3-molstudio.git
-git push -u origin main
-git push -u origin gh-pages
+# 首次克隆后拉全两个分支
+git clone https://github.com/caoronglin/ra3-molstudio.git && cd ra3-molstudio
+git branch -a
+
+# 发布站点更新
+git checkout gh-pages
+# 修改 index.html / studio.html / docs.html
+git commit -am "deploy(gh-pages): <what changed>"
+git push origin gh-pages
 ```
 
-Then in GitHub repository **Settings → Pages**, select **Deploy from a branch → `gh-pages` / `/ (root)`**.
+Pages 设置（如需重建）：**Settings → Pages → Deploy from a branch → `gh-pages` / `/ (root)`**。品牌图标与分享卡片随 `gh-pages` 根目录发布，源文件见 `assets/brand/`。
 
 ## Author
 
