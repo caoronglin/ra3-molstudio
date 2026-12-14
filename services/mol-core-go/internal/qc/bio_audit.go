@@ -43,6 +43,14 @@ type HADMotifCheck struct {
 	Status     string  `json:"status"`
 }
 
+type ClashPair struct {
+	ResA        int     `json:"resA"`
+	ResB        int     `json:"resB"`
+	AtomA       string  `json:"atomA"`
+	AtomB       string  `json:"atomB"`
+	DistanceAng float64 `json:"distanceAng"`
+}
+
 type BioAuditReport struct {
 	TotalResidues       int             `json:"totalResidues"`
 	RamaEvaluated       int             `json:"ramaEvaluated"`
@@ -57,6 +65,14 @@ type BioAuditReport struct {
 	ChiralityChecked    int             `json:"chiralityChecked"`
 	ChiralityOutliers   int             `json:"chiralityOutliers"`
 	ChiralityOutlierRes []int           `json:"chiralityOutlierResidues,omitempty"`
+	OmegaEvaluated      int             `json:"omegaEvaluated"`
+	CisProPeptides      int             `json:"cisProPeptides"`
+	CisNonProPeptides   int             `json:"cisNonProPeptides"`
+	CisNonProResidues   []int           `json:"cisNonProResidues,omitempty"`
+	OmegaOutliers       int             `json:"omegaOutliers"`
+	SevereClashes       int             `json:"severeClashes"`
+	Clashscore          float64         `json:"clashscore"`
+	ClashPairs          []ClashPair     `json:"clashPairs,omitempty"`
 	MeanPLDDT           float64         `json:"meanPlddt"`
 	HADMotifs           []HADMotifCheck `json:"hadMotifs"`
 	AuthenticityScore   float64         `json:"authenticityScore"`
@@ -209,6 +225,8 @@ func RunBioAudit(pdbText string) BioAuditReport {
 	pepCount, pepOut, caCount, breaks, plddtCount := 0, 0, 0, 0, 0
 	chiralityChecked, chiralityOutliers := 0, 0
 	var chiralityOutlierRes []int
+	omegaEvaluated, cisPro, cisNonPro, cisNonProHighConf, omegaOut := 0, 0, 0, 0, 0
+	var cisNonProRes []int
 
 	seqBytes := make([]byte, n)
 	bySeq := make(map[int]BackboneResidue, n)
@@ -237,6 +255,25 @@ func RunBioAudit(pdbText string) BioAuditReport {
 				caCount++
 				if d > 4.25 || d < 2.8 {
 					breaks++
+				}
+			}
+			if res[i-1].HasCA && res[i-1].HasC && r.HasN && r.HasCA {
+				omega := dihedralDeg(res[i-1].CA, res[i-1].C, r.N, r.CA)
+				absOm := math.Abs(omega)
+				omegaEvaluated++
+				if absOm < 90.0 {
+					if r.Res1 == 'P' {
+						cisPro++
+					} else {
+						cisNonPro++
+						cisNonProRes = append(cisNonProRes, r.ResSeq)
+						// Experimental structures have pLDDT==0; AlphaFold folded core has pLDDT>=70.
+						if r.PLDDT == 0 || r.PLDDT >= 70.0 {
+							cisNonProHighConf++
+						}
+					}
+				} else if absOm < 150.0 {
+					omegaOut++
 				}
 			}
 		}
@@ -394,14 +431,25 @@ func RunBioAudit(pdbText string) BioAuditReport {
 	}
 	score += math.Min(20.0, float64(passMotifs)*7.0)
 	score = math.Min(100, score)
+	severeClashes, clashscore, clashPairs := detectBackboneClashes(res)
 	if chiralityOutliers > 0 {
 		score -= math.Min(40, float64(chiralityOutliers)*2.0)
+	}
+	if severeClashes > 0 {
+		score -= math.Min(35, float64(severeClashes)*2.5)
+	}
+	if cisNonProHighConf > 0 {
+		score -= math.Min(20, float64(cisNonProHighConf)*3.0)
+	} else if cisNonPro > 3 {
+		score -= math.Min(15, float64(cisNonPro-3)*2.0)
 	}
 	score = math.Round(math.Max(0, score)*10) / 10
 
 	verdict := "立体化学与生物学真实性通过 (科研发表级)"
 	if chiralityOutliers > 0 {
 		verdict = "检测到 D-氨基酸/镜像手性或坐标严重异常；该结构不能视为天然 L-蛋白"
+	} else if severeClashes >= 5 {
+		verdict = "检测到严重主链立体碰撞 (Steric Clashes)，坐标存在物理重叠异常"
 	} else if score < 70 {
 		verdict = "检测到几何异常或非 HAD 家族蛋白，建议复核结构"
 	} else if score < 88 {
@@ -422,10 +470,101 @@ func RunBioAudit(pdbText string) BioAuditReport {
 		ChiralityChecked:    chiralityChecked,
 		ChiralityOutliers:   chiralityOutliers,
 		ChiralityOutlierRes: chiralityOutlierRes,
+		OmegaEvaluated:      omegaEvaluated,
+		CisProPeptides:      cisPro,
+		CisNonProPeptides:   cisNonPro,
+		CisNonProResidues:   cisNonProRes,
+		OmegaOutliers:       omegaOut,
+		SevereClashes:       severeClashes,
+		Clashscore:          clashscore,
+		ClashPairs:          clashPairs,
 		MeanPLDDT:           meanPlddt,
 		HADMotifs:           motifs,
 		AuthenticityScore:   score,
 		Verdict:             verdict,
 		RamaPoints:          ramaPts,
 	}
+}
+
+type backboneAtom struct {
+	name  string
+	coord [3]float64
+}
+
+func residueHeavyAtoms(r BackboneResidue) []backboneAtom {
+	atoms := make([]backboneAtom, 0, 4)
+	if r.HasN {
+		atoms = append(atoms, backboneAtom{"N", r.N})
+	}
+	if r.HasCA {
+		atoms = append(atoms, backboneAtom{"CA", r.CA})
+	}
+	if r.HasC {
+		atoms = append(atoms, backboneAtom{"C", r.C})
+	}
+	if r.HasCB {
+		atoms = append(atoms, backboneAtom{"CB", r.CB})
+	}
+	return atoms
+}
+
+// detectBackboneClashes detects non-adjacent backbone heavy-atom overlaps (< 2.2 Å)
+// and computes a MolProbity-style clashscore (severe clashes per 1,000 heavy atoms).
+func detectBackboneClashes(res []BackboneResidue) (int, float64, []ClashPair) {
+	n := len(res)
+	if n < 3 {
+		return 0, 0, nil
+	}
+	allAtoms := make([][]backboneAtom, n)
+	totalAtoms := 0
+	for i, r := range res {
+		a := residueHeavyAtoms(r)
+		allAtoms[i] = a
+		totalAtoms += len(a)
+	}
+	severe := 0
+	var pairs []ClashPair
+	for i := 0; i < n; i++ {
+		if !res[i].HasCA {
+			continue
+		}
+		for j := i + 1; j < n; j++ {
+			if !res[j].HasCA {
+				continue
+			}
+			seqGap := res[j].ResSeq - res[i].ResSeq
+			if seqGap < 0 {
+				seqGap = -seqGap
+			}
+			if seqGap < 2 {
+				continue
+			}
+			// Fast Cα bounding check
+			if vecDist(res[i].CA, res[j].CA) > 8.0 {
+				continue
+			}
+			for _, a := range allAtoms[i] {
+				for _, b := range allAtoms[j] {
+					d := vecDist(a.coord, b.coord)
+					if d < 2.2 {
+						severe++
+						if len(pairs) < 20 {
+							pairs = append(pairs, ClashPair{
+								ResA:        res[i].ResSeq,
+								ResB:        res[j].ResSeq,
+								AtomA:       a.name,
+								AtomB:       b.name,
+								DistanceAng: math.Round(d*100) / 100,
+							})
+						}
+					}
+				}
+			}
+		}
+	}
+	clashscore := 0.0
+	if totalAtoms > 0 {
+		clashscore = math.Round((float64(severe)*1000.0/float64(totalAtoms))*10) / 10
+	}
+	return severe, clashscore, pairs
 }

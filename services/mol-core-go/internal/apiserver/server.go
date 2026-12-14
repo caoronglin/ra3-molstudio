@@ -144,6 +144,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/v1/decision/dms-matrix", s.handleDMSMatrix)
 	mux.HandleFunc("/api/v1/geom/superpose", s.handleSuperpose)
 	mux.HandleFunc("/api/v1/qc/druggability", s.handleDruggability)
+	mux.HandleFunc("/api/v1/qc/detect-pockets", s.handleDetectPockets)
 	mux.HandleFunc("/api/v1/qc/bio-audit", s.handleBioAudit)
 	mux.HandleFunc("/api/v1/structures/zmra3.pdb", s.handleDefaultZmRA3PDB)
 	mux.HandleFunc("/mcp", s.handleMCP)
@@ -776,6 +777,36 @@ func (s *Server) handleDruggability(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, qc.AnalyzeDruggability(body.Atoms, body.ResNames, *body.PocketCenter, body.PocketRadius))
 }
 
+func (s *Server) handleDetectPockets(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeJSON(w, http.StatusMethodNotAllowed, map[string]string{"error": "POST required"})
+		return
+	}
+	var body struct {
+		PDB  string `json:"pdb"`
+		TopK int    `json:"topK"`
+	}
+	err := decodeJSONBody(r, &body)
+	if err != nil && !errors.Is(err, io.EOF) {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
+		return
+	}
+	pdbText := strings.TrimSpace(body.PDB)
+	if pdbText == "" {
+		pdbText = defaultZmRA3PDB
+		SetInputBytes(w, []byte(defaultZmRA3PDB))
+	}
+	pockets := qc.DetectPocketsFromPDB(pdbText, body.TopK)
+	if len(pockets) == 0 {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "no valid protein cavities detected (at least 12 Cα residues required)"})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"pocketCount": len(pockets),
+		"pockets":     pockets,
+	})
+}
+
 func (s *Server) handleDefaultZmRA3PDB(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "chemical/x-pdb; charset=utf-8")
 	_, _ = w.Write([]byte(defaultZmRA3PDB))
@@ -827,7 +858,7 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{
 			"protocol": "MCP-JSONRPC-2.0",
 			"server":   version.ServiceName,
-			"tools":    []string{"evaluate_mutation", "dms_matrix", "bio_audit", "msa_conservation", "db_registry"},
+			"tools":    []string{"evaluate_mutation", "dms_matrix", "bio_audit", "detect_pockets", "msa_conservation", "db_registry"},
 		})
 		return
 	}
@@ -856,6 +887,7 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 			{"name": "evaluate_mutation", "description": "Evaluate any ZmRA3 point mutation with real AF-Q1W5S8 3D burial, T6P pocket distance, ClustalO conservation, and BLOSUM62"},
 			{"name": "dms_matrix", "description": "Run 20-AA in-silico Deep Mutational Scanning on the real Q1W5S8 sequence and return Pareto-optimal breeding targets"},
 			{"name": "bio_audit", "description": "Run real Ramachandran (phi/psi), peptide bond, and HAD Motif I-IV 3D stereochemical authenticity audit on ZmRA3 or custom PDB"},
+			{"name": "detect_pockets", "description": "Automatically detect putative ligand-binding cavities on any PDB protein using 3D Cα burial concavity and physicochemical lining"},
 			{"name": "msa_conservation", "description": "Compute Shannon entropy evolutionary conservation from a FASTA/CLUSTAL alignment"},
 			{"name": "db_registry", "description": "List all 8 federated structural biology databases"},
 			{"name": "export_chimerax_cxc", "description": "Export reproducible UCSF ChimeraX .cxc visualization script with lighting and silhouettes"},
@@ -885,6 +917,16 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 				pdbText = defaultZmRA3PDB
 			}
 			out = qc.RunBioAudit(pdbText)
+		case "detect_pockets":
+			pdbText, _ := args["pdb"].(string)
+			if strings.TrimSpace(pdbText) == "" {
+				pdbText = defaultZmRA3PDB
+			}
+			topK := 3
+			if v, ok := args["topK"].(float64); ok && int(v) > 0 {
+				topK = int(v)
+			}
+			out = qc.DetectPocketsFromPDB(pdbText, topK)
 		case "msa_conservation":
 			aln, _ := args["alignment"].(string)
 			out = msa.ComputeConservation(aln)

@@ -30,7 +30,9 @@ type SuperposeMetrics struct {
 	TMByMobile     float64       `json:"tmByMobile"`
 	TMByTarget     float64       `json:"tmByTarget"`
 	GDTTS          float64       `json:"gdtTs"`
+	LDDT           float64       `json:"lddt"`
 	PerResDist     []float64     `json:"perResDist"`
+	PerResLDDT     []float64     `json:"perResLddt,omitempty"`
 	Pairs          []ResiduePair `json:"pairs,omitempty"`
 	Iterations     int           `json:"iterations"`
 	Method         string        `json:"method"`
@@ -584,6 +586,7 @@ func buildMetrics(mobile, target []ResidueCA, pairs []indexPair, transformed []V
 	if len(target) < minLen {
 		minLen = len(target)
 	}
+	lddt, perResLddt := computeLDDT(mobile, target, pairs)
 	return SuperposeMetrics{
 		AlignedPairs:   n,
 		Coverage:       math.Round(float64(n)/float64(minLen)*1000) / 1000,
@@ -598,7 +601,9 @@ func buildMetrics(mobile, target []ResidueCA, pairs []indexPair, transformed []V
 		TMByMobile:     math.Round(tmByMobile*10000) / 10000,
 		TMByTarget:     math.Round(tmByTarget*10000) / 10000,
 		GDTTS:          math.Round((float64(c1+c2+c4+c8)/(4.0*float64(n)))*1000) / 1000,
+		LDDT:           lddt,
 		PerResDist:     perRes,
+		PerResLDDT:     perResLddt,
 		Pairs:          outPairs,
 	}
 }
@@ -870,4 +875,53 @@ func minInt(a, b int) int {
 		return a
 	}
 	return b
+}
+
+// computeLDDT computes superposition-free Cα-LDDT (inclusion radius R0 = 15 Å,
+// thresholds 0.5 / 1.0 / 2.0 / 4.0 Å) across aligned residue pairs.
+func computeLDDT(mobile, target []ResidueCA, pairs []indexPair) (float64, []float64) {
+	n := len(pairs)
+	if n == 0 {
+		return 0, nil
+	}
+	perRes := make([]float64, n)
+	sumScore := 0.0
+	validRes := 0
+	for i := 0; i < n; i++ {
+		mi, ti := pairs[i].m, pairs[i].t
+		pmi, pti := mobile[mi].Coord, target[ti].Coord
+		neighbors := 0
+		preserved := 0.0
+		for j := 0; j < n; j++ {
+			if i == j {
+				continue
+			}
+			dt := distance(pti, target[pairs[j].t].Coord)
+			if dt >= 15.0 {
+				continue
+			}
+			dm := distance(pmi, mobile[pairs[j].m].Coord)
+			diff := math.Abs(dm - dt)
+			neighbors++
+			if diff < 0.5 {
+				preserved += 1.0
+			} else if diff < 1.0 {
+				preserved += 0.75
+			} else if diff < 2.0 {
+				preserved += 0.50
+			} else if diff < 4.0 {
+				preserved += 0.25
+			}
+		}
+		if neighbors > 0 {
+			sc := preserved / float64(neighbors)
+			perRes[i] = math.Round(sc*10000) / 10000
+			sumScore += sc
+			validRes++
+		}
+	}
+	if validRes == 0 {
+		return 0, perRes
+	}
+	return math.Round((sumScore/float64(validRes))*10000) / 10000, perRes
 }

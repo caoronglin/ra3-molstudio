@@ -10,9 +10,9 @@
     holdout_test.go:421: CLASS Catalytic_Uncoupled        support=8 TP=6 FP=4 FN=2 P=0.600 R=0.750 F1=0.667
     holdout_test.go:421: CLASS Decoupled_Editing_Target   support=7 TP=5 FP=0 FN=2 P=1.000 R=0.714 F1=0.833
     holdout_test.go:421: CLASS Moderate_or_Neutral        support=8 TP=4 FP=3 FN=4 P=0.571 R=0.500 F1=0.533
---- PASS: TestHoldoutDatasetAndReport (0.00s)
+--- PASS: TestHoldoutDatasetAndReport (0.01s)
 === RUN   TestDecisionVectorsGoAndGeneratedJavaScriptMatch
     web_vectors_test.go:158: decision parity: 100 valid vectors, 9 invalid vectors, 7220 generated JS entries
 --- PASS: TestDecisionVectorsGoAndGeneratedJavaScriptMatch (0.07s)
 PASS
-ok  	ra3-molstudio/services/mol-core-go/internal/decision	0.079s
+ok  	ra3-molstudio/services/mol-core-go/internal/decision	0.087s

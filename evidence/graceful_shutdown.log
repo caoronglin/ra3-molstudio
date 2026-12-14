@@ -1,6 +1,6 @@
 === RUN   TestGracefulShutdownCompletesInflightRequest
-2026/12/14 15:32:40 received terminated; shutting down gracefully
-    main_test.go:156: PASS SIGTERM-style shutdown completed in 139ms and in-flight request returned HTTP 200
+2026/12/14 16:09:11 received terminated; shutting down gracefully
+    main_test.go:156: PASS SIGTERM-style shutdown completed in 135ms and in-flight request returned HTTP 200
 --- PASS: TestGracefulShutdownCompletesInflightRequest (0.14s)
 PASS
-ok  	ra3-molstudio/services/mol-core-go/cmd/server	0.147s
+ok  	ra3-molstudio/services/mol-core-go/cmd/server	0.142s
