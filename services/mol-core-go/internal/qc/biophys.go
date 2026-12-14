@@ -59,7 +59,7 @@ func ComputeSequenceProps(seq string) SeqProps {
 }
 
 type CA struct {
-	ResSeq  int     `json:"resSeq"`
+	ResSeq  int `json:"resSeq"`
 	X, Y, Z float64
 }
 

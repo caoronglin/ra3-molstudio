@@ -11,19 +11,19 @@ type Vec3 [3]float64
 
 // AlignmentResult Kabsch 刚体叠合结果
 type AlignmentResult struct {
-	Pairs      int          `json:"pairs"`
-	RMSD       float64      `json:"rmsd"`
-	Rotation   [3][3]float64 `json:"rotation"`
-	Translation Vec3        `json:"translation"`
+	Pairs       int           `json:"pairs"`
+	RMSD        float64       `json:"rmsd"`
+	Rotation    [3][3]float64 `json:"rotation"`
+	Translation Vec3          `json:"translation"`
 }
 
 // HBondResult 口袋氢键检测结果
 type HBondResult struct {
-	ProteinRes   string  `json:"proteinRes"`
-	ProteinAtom  string  `json:"proteinAtom"`
-	LigandRes    string  `json:"ligandRes"`
-	LigandAtom   string  `json:"ligandAtom"`
-	DistanceAng  float64 `json:"distanceAng"`
+	ProteinRes  string  `json:"proteinRes"`
+	ProteinAtom string  `json:"proteinAtom"`
+	LigandRes   string  `json:"ligandRes"`
+	LigandAtom  string  `json:"ligandAtom"`
+	DistanceAng float64 `json:"distanceAng"`
 }
 
 // KabschRMSD 使用四元数特征值法（Horn/Kabsch 等价）精确计算两组三维点集的最小刚体叠合 RMSD
@@ -157,9 +157,9 @@ func maxEigenvector4x4(a [4][4]float64) [4]float64 {
 func quatToMatrix(q [4]float64) [3][3]float64 {
 	w, x, y, z := q[0], q[1], q[2], q[3]
 	return [3][3]float64{
-		{1 - 2*(y*y+z*z), 2*(x*y - w*z), 2*(x*z + w*y)},
-		{2*(x*y + w*z), 1 - 2*(x*x+z*z), 2*(y*z - w*x)},
-		{2*(x*z - w*y), 2*(y*z + w*x), 1 - 2*(x*x+y*y)},
+		{1 - 2*(y*y+z*z), 2 * (x*y - w*z), 2 * (x*z + w*y)},
+		{2 * (x*y + w*z), 1 - 2*(x*x+z*z), 2 * (y*z - w*x)},
+		{2 * (x*z - w*y), 2 * (y*z + w*x), 1 - 2*(x*x+y*y)},
 	}
 }
 

@@ -3,9 +3,9 @@ package geom
 import "math"
 
 type ChainAtom struct {
-	Chain   string  `json:"chain"`
-	ResSeq  int     `json:"resSeq"`
-	ResName string  `json:"resName"`
+	Chain   string `json:"chain"`
+	ResSeq  int    `json:"resSeq"`
+	ResName string `json:"resName"`
 	X, Y, Z float64
 }
 

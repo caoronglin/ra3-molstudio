@@ -22,6 +22,7 @@ type ToolSpec struct {
 	DocsURL         string   `json:"docsUrl"`
 	MolStudioBridge string   `json:"molStudioBridge"`
 	LiveExecutable  bool     `json:"liveExecutable"`
+	ExecutionMode   string   `json:"executionMode"`
 	Tags            []string `json:"tags"`
 	ExampleQuery    string   `json:"exampleQuery"`
 	CLICommand      string   `json:"cliCommand"`
@@ -54,7 +55,8 @@ var structuralBiologyTools = []ToolSpec{
 		PipInstall:      "pip install ase",
 		DocsURL:         OfficialDocsURL + "#get_ase_info",
 		MolStudioBridge: "生成当前蛋白催化口袋 QM/MM 截断集群的 ASE Atoms 几何建模脚本",
-		LiveExecutable:  true,
+		LiveExecutable:  false,
+		ExecutionMode:   "proxy",
 		Tags:            []string{"atomistic", "simulation", "geometry", "relaxation"},
 		ExampleQuery:    `{"name": "get_ase_info", "arguments": {"include_examples": true}}`,
 		CLICommand:      `tu run get_ase_info --args '{"include_examples": true}'`,
@@ -71,7 +73,8 @@ var structuralBiologyTools = []ToolSpec{
 		PipInstall:      "pip install biopandas",
 		DocsURL:         OfficialDocsURL + "#get_biopandas_info",
 		MolStudioBridge: "原生实时计算当前结构的 ATOM/HETATM DataFrame 统计、链长、B-factor/pLDDT 与包围盒",
-		LiveExecutable:  true,
+		LiveExecutable:  false,
+		ExecutionMode:   "proxy",
 		Tags:            []string{"pdb", "dataframe", "parsing", "bfactor"},
 		ExampleQuery:    `{"name": "get_biopandas_info", "arguments": {"include_examples": true}}`,
 		CLICommand:      `tu run get_biopandas_info --args '{"include_examples": true}'`,
@@ -88,7 +91,8 @@ var structuralBiologyTools = []ToolSpec{
 		PipInstall:      "pip install descriptastorus",
 		DocsURL:         OfficialDocsURL + "#get_descriptastorus_info",
 		MolStudioBridge: "输出配体（默认 T6P: C12H23O14P）理化描述符、Lipinski/TPSA 与 RDKit 计算模板",
-		LiveExecutable:  true,
+		LiveExecutable:  false,
+		ExecutionMode:   "proxy",
 		Tags:            []string{"ligand", "descriptors", "rdkit", "fingerprint"},
 		ExampleQuery:    `{"name": "get_descriptastorus_info", "arguments": {"include_examples": true}}`,
 		CLICommand:      `tu run get_descriptastorus_info --args '{"include_examples": true}'`,
@@ -104,8 +108,9 @@ var structuralBiologyTools = []ToolSpec{
 		ZhDescription:   "DiffDock：基于扩散模型的盲分子对接工具，无需预先指定口袋网格即可预测配体结合构象。",
 		PipInstall:      "git clone https://github.com/gcorso/DiffDock",
 		DocsURL:         OfficialDocsURL + "#get_diffdock_info",
-		MolStudioBridge: "导出当前受体 PDB + T6P SMILES 的 DiffDock 盲对接配置并与 Vina (-8.09 kcal/mol) 对照",
-		LiveExecutable:  true,
+		MolStudioBridge: "导出当前受体 PDB + T6P SMILES 的 DiffDock 盲对接配置并与 AutoDock Vina 对照",
+		LiveExecutable:  false,
+		ExecutionMode:   "proxy",
 		Tags:            []string{"docking", "diffusion", "ligand", "pocket"},
 		ExampleQuery:    `{"name": "get_diffdock_info", "arguments": {"include_examples": true}}`,
 		CLICommand:      `tu run get_diffdock_info --args '{"include_examples": true}'`,
@@ -122,7 +127,8 @@ var structuralBiologyTools = []ToolSpec{
 		PipInstall:      "pip install freesasa",
 		DocsURL:         OfficialDocsURL + "#get_freesasa_info",
 		MolStudioBridge: "原生实时计算当前 PDB 逐残基近似 SASA (Å²) 与暴露/包埋比例统计",
-		LiveExecutable:  true,
+		LiveExecutable:  false,
+		ExecutionMode:   "proxy",
 		Tags:            []string{"sasa", "surface", "burial", "solvent"},
 		ExampleQuery:    `{"name": "get_freesasa_info", "arguments": {}}`,
 		CLICommand:      `tu run get_freesasa_info`,
@@ -139,7 +145,8 @@ var structuralBiologyTools = []ToolSpec{
 		PipInstall:      "conda install -c acellera htmd",
 		DocsURL:         OfficialDocsURL + "#get_htmd_info",
 		MolStudioBridge: "生成针对当前结构的 HTMD proteinPrepare + 自适应 MD 体系构建模板",
-		LiveExecutable:  true,
+		LiveExecutable:  false,
+		ExecutionMode:   "proxy",
 		Tags:            []string{"md", "high-throughput", "msm", "sampling"},
 		ExampleQuery:    `{"name": "get_htmd_info", "arguments": {}}`,
 		CLICommand:      `tu run get_htmd_info`,
@@ -156,7 +163,8 @@ var structuralBiologyTools = []ToolSpec{
 		PipInstall:      "pip install MDAnalysis",
 		DocsURL:         OfficialDocsURL + "#get_mdanalysis_info",
 		MolStudioBridge: "原生实时计算当前结构的回转半径 Rg (Å)、10 Å Cα 接触密度与末端距离",
-		LiveExecutable:  true,
+		LiveExecutable:  false,
+		ExecutionMode:   "proxy",
 		Tags:            []string{"md", "trajectory", "rmsd", "rg"},
 		ExampleQuery:    `{"name": "get_mdanalysis_info", "arguments": {"include_examples": true}}`,
 		CLICommand:      `tu run get_mdanalysis_info --args '{"include_examples": true}'`,
@@ -173,7 +181,8 @@ var structuralBiologyTools = []ToolSpec{
 		PipInstall:      "pip install mdtraj",
 		DocsURL:         OfficialDocsURL + "#get_mdtraj_info",
 		MolStudioBridge: "原生实时计算当前结构的接触图密度与关键催化距离几何指标",
-		LiveExecutable:  true,
+		LiveExecutable:  false,
+		ExecutionMode:   "proxy",
 		Tags:            []string{"md", "dssp", "contacts", "trajectory"},
 		ExampleQuery:    `{"name": "get_mdtraj_info", "arguments": {}}`,
 		CLICommand:      `tu run get_mdtraj_info`,
@@ -190,7 +199,8 @@ var structuralBiologyTools = []ToolSpec{
 		PipInstall:      "pip install nglview",
 		DocsURL:         OfficialDocsURL + "#get_nglview_info",
 		MolStudioBridge: "同步导出当前 MolStudio / ChimeraX 着色与视角对应的 NGLview Jupyter 代码",
-		LiveExecutable:  true,
+		LiveExecutable:  false,
+		ExecutionMode:   "proxy",
 		Tags:            []string{"visualization", "webgl", "jupyter", "3d"},
 		ExampleQuery:    `{"name": "get_nglview_info", "arguments": {}}`,
 		CLICommand:      `tu run get_nglview_info`,
@@ -207,7 +217,8 @@ var structuralBiologyTools = []ToolSpec{
 		PipInstall:      "conda install -c conda-forge openmm",
 		DocsURL:         OfficialDocsURL + "#get_openmm_info",
 		MolStudioBridge: "生成当前结构的 OpenMM AMBER14 + TIP3P 100 ns GPU 分子动力学运行脚本",
-		LiveExecutable:  true,
+		LiveExecutable:  false,
+		ExecutionMode:   "proxy",
 		Tags:            []string{"openmm", "md", "gpu", "amber"},
 		ExampleQuery:    `{"name": "get_openmm_info", "arguments": {"include_examples": true}}`,
 		CLICommand:      `tu run get_openmm_info --args '{"include_examples": true}'`,
@@ -223,8 +234,9 @@ var structuralBiologyTools = []ToolSpec{
 		ZhDescription:   "PyRosetta：Rosetta 大分子建模、能量打分与突变折叠自由能 ΔΔG 预测 Python 接口（学术授权）。",
 		PipInstall:      "pip install pyrosetta-installer",
 		DocsURL:         OfficialDocsURL + "#get_pyrosetta_info",
-		MolStudioBridge: "直连 MolStudio v11 三子模型 + Miyazawa-Jernigan ΔΔG 实时评估引擎（零许可依赖）",
-		LiveExecutable:  true,
+		MolStudioBridge: "直连 MolStudio 三子模型 + Miyazawa-Jernigan ΔΔG 实时评估引擎（零许可依赖）",
+		LiveExecutable:  false,
+		ExecutionMode:   "proxy",
 		Tags:            []string{"rosetta", "ddg", "design", "mutation"},
 		ExampleQuery:    `{"name": "get_pyrosetta_info", "arguments": {}}`,
 		CLICommand:      `tu run get_pyrosetta_info`,
@@ -241,7 +253,8 @@ var structuralBiologyTools = []ToolSpec{
 		PipInstall:      "pip install pyscf",
 		DocsURL:         OfficialDocsURL + "#get_pyscf_info",
 		MolStudioBridge: "生成活性中心（如 D108/D110-Mg²⁺-T6P）B3LYP/6-31G* DFT 单点能计算脚本",
-		LiveExecutable:  true,
+		LiveExecutable:  false,
+		ExecutionMode:   "proxy",
 		Tags:            []string{"qm", "dft", "quantum", "catalysis"},
 		ExampleQuery:    `{"name": "get_pyscf_info", "arguments": {}}`,
 		CLICommand:      `tu run get_pyscf_info`,
@@ -277,13 +290,30 @@ func FindTool(name string) (ToolSpec, bool) {
 	return ToolSpec{}, false
 }
 
+func argFloat(args map[string]any, key string) (float64, bool) {
+	if args == nil {
+		return 0, false
+	}
+	switch v := args[key].(type) {
+	case float64:
+		return v, true
+	case int:
+		return float64(v), true
+	default:
+		return 0, false
+	}
+}
+
 // Invoke executes the ToolUniverse PackageTool specification and runs the live MolStudio native bridge on pdbText.
 func Invoke(name string, args map[string]any, pdbText string) (InvokeResult, error) {
 	spec, ok := FindTool(name)
 	if !ok {
 		return InvokeResult{}, fmt.Errorf("unknown ToolUniverse structural biology tool: %s", name)
 	}
-	parsed, _ := parser.ParsePDB("active", strings.NewReader(pdbText))
+	parsed, parseErr := parser.ParsePDB("active", strings.NewReader(pdbText))
+	if parseErr != nil {
+		parsed = nil
+	}
 	var caAtoms []parser.Atom
 	atomCount := 0
 	if parsed != nil {
@@ -349,11 +379,11 @@ func Invoke(name string, args map[string]any, pdbText string) (InvokeResult, err
 	}
 
 	metrics := map[string]any{
-		"residues":      nRes,
-		"atoms":         atomCount,
-		"meanBOrPLDDT":  math.Round(meanB*100) / 100,
-		"radiusOfGyrA":  math.Round(rg*100) / 100,
-		"contacts10A":   contacts,
+		"residues":     nRes,
+		"atoms":        atomCount,
+		"meanBOrPLDDT": math.Round(meanB*100) / 100,
+		"radiusOfGyrA": math.Round(rg*100) / 100,
+		"contacts10A":  contacts,
 	}
 	summary := fmt.Sprintf("ToolUniverse %s (%s) 已就绪并完成当前结构 (%d aa) 原生桥接。", spec.Name, spec.Package, nRes)
 	snippet := fmt.Sprintf("from tooluniverse import ToolUniverse\ntu = ToolUniverse()\ntu.load_tools()\nres = tu.run(%s)\nprint(res)", spec.ExampleQuery)
@@ -370,27 +400,52 @@ func Invoke(name string, args map[string]any, pdbText string) (InvokeResult, err
 		summary = fmt.Sprintf("BioPandas DataFrame 摘要：%d 原子，%d 残基，均值 pLDDT/B = %.2f，质心 (%.2f, %.2f, %.2f)。", atomCount, nRes, meanB, cx, cy, cz)
 		snippet = "from biopandas.pdb import PandasPdb\nppdb = PandasPdb().read_pdb('AF-Q1W5S8.pdb')\nprint(ppdb.df['ATOM'][['residue_name','residue_number','b_factor']].head())"
 	case "get_pyrosetta_info":
-		mutCode := "D110E"
+		mutCode := ""
 		if args != nil {
-			if m, ok := args["mutation"].(string); ok && strings.TrimSpace(m) != "" {
+			if m, ok := args["mutation"].(string); ok {
 				mutCode = strings.TrimSpace(m)
 			}
 		}
-		_, pos, _, err := decision.ParseMutationCode(mutCode)
-		cn10, pdist, cons, inIDR, inNLS := 23, 5.5, 0.96, false, false
-		if err == nil && pos >= 1 && pos <= 361 {
-			site := decision.ZmRA3RealProfile[pos]
-			cn10, pdist, cons = site.CN10, site.PocketDistAng, site.Conservation
-			inIDR = pos <= 95
-			inNLS = pos >= 350 && pos <= 356
+		if mutCode == "" {
+			summary = "PyRosetta 外部包未执行（proxy）：未提供 mutation，因此不报告 ΔΔG。"
+			break
 		}
-		if eval, err := decision.EvaluateAnyMutation(mutCode, cn10, pdist, cons, inIDR, inNLS); err == nil {
+		wt, pos, _, parseErr := decision.ParseMutationCode(mutCode)
+		cn10, pdist, cons := 0, 0.0, 0.0
+		inIDR, inNLS := false, false
+		var plddt *float64
+		complete := parseErr == nil
+		if parseErr == nil && pos >= 1 && pos <= 361 {
+			site := decision.ZmRA3RealProfile[pos]
+			if site.AA != wt {
+				complete = false
+			} else {
+				cn10, pdist, cons = site.CN10, site.PocketDistAng, site.Conservation
+				inIDR, inNLS = pos <= 95, pos >= 350 && pos <= 356
+				plddt = &site.PLDDT
+			}
+		} else if parseErr == nil {
+			cn, okCN := argFloat(args, "burialCn10")
+			pd, okPD := argFloat(args, "pocketDistAng")
+			cs, okCons := argFloat(args, "conservation")
+			complete = okCN && okPD && okCons
+			cn10, pdist, cons = int(cn), pd, cs
+			inIDR, _ = args["inIdr"].(bool)
+			inNLS, _ = args["inNls"].(bool)
+			if pl, ok := argFloat(args, "plddt"); ok {
+				plddt = &pl
+			}
+		}
+		if eval, err := decision.EvaluateAnyMutationWithPLDDT(mutCode, cn10, pdist, cons, inIDR, inNLS, plddt); err == nil && complete {
 			metrics["mutation"] = eval.Mutation
 			metrics["predictedDDG"] = eval.DDGKcalMol
 			metrics["uncertaintySigma"] = eval.DDGUncertainty
 			metrics["mjContactDDG"] = eval.MJContactDDG
 			metrics["riskClass"] = eval.ClassCode
-			summary = fmt.Sprintf("PyRosetta → MolStudio v11 零许可 ΔΔG 桥接：%s 预测 ΔΔG = %.2f ± %.2f kcal/mol (MJ=%.2f, %s)。", eval.Mutation, eval.DDGKcalMol, eval.DDGUncertainty, eval.MJContactDDG, eval.ClassCode)
+			metrics["externalPyRosettaInvoked"] = false
+			summary = fmt.Sprintf("PyRosetta 外部包未执行；这是 MolStudio 几何代理 ΔΔG：%s 预测 ΔΔG = %.2f ± %.2f kcal/mol (MJ=%.2f, %s)。", eval.Mutation, eval.DDGKcalMol, eval.DDGUncertainty, eval.MJContactDDG, eval.ClassCode)
+		} else {
+			summary = "PyRosetta proxy 无法评估：突变无效、野生型不匹配，或缺少完整的 burialCn10/pocketDistAng/conservation；不使用合成默认描述子。"
 		}
 		snippet = "import pyrosetta\npyrosetta.init()\npose = pyrosetta.pose_from_pdb('AF-Q1W5S8.pdb')\nsfxn = pyrosetta.get_fa_scorefxn()\nprint('REU:', sfxn(pose))"
 	case "get_mdanalysis_info", "get_mdtraj_info":
@@ -402,9 +457,11 @@ func Invoke(name string, args map[string]any, pdbText string) (InvokeResult, err
 		}
 	case "get_diffdock_info":
 		metrics["ligand"] = "T6P (C12H23O14P)"
-		metrics["vinaAffinityKcalMol"] = -8.09
+		metrics["dockingPerformed"] = false
+		metrics["affinityKcalMol"] = nil
 		metrics["pocketCenter"] = []float64{4.56, 5.36, -3.55}
-		summary = "DiffDock 盲对接配置就绪：受体 AF-Q1W5S8.pdb + 配体 T6P，参照 Vina 对接中心 (4.56, 5.36, -3.55)，亲和力 -8.09 kcal/mol。"
+		metrics["pocketCenterSource"] = "legacy-reference-coordinates-not-a-docked-pose"
+		summary = "DiffDock 外部包未执行（proxy）：仅生成 AF-Q1W5S8 + T6P 的调用模板；没有对接构象，因此不报告亲和力数值。"
 		snippet = "python -m inference --protein_path AF-Q1W5S8.pdb --ligand_description 'O=P(O)(O)OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O' --out_dir results/t6p_diffdock"
 	case "get_descriptastorus_info":
 		metrics["ligand"] = "Trehalose-6-phosphate (T6P)"
@@ -425,8 +482,8 @@ func Invoke(name string, args map[string]any, pdbText string) (InvokeResult, err
 
 	return InvokeResult{
 		Tool:          spec,
-		Source:        "ToolUniverse packages/structural_biology_tools.json + MolStudio v12 Native Bridge",
-		Status:        "ok",
+		Source:        "MolStudio native geometric proxy; the external ToolUniverse/Python package was not invoked",
+		Status:        "proxy-ok",
 		NativeSummary: summary,
 		Metrics:       metrics,
 		PythonSnippet: snippet,

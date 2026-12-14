@@ -28,7 +28,7 @@ func TestInvokeAllStructuralBiologyTools(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Invoke(%s) failed: %v", spec.Name, err)
 		}
-		if res.Status != "ok" || res.Tool.Name != spec.Name {
+		if res.Status != "proxy-ok" || res.Tool.Name != spec.Name || res.Tool.LiveExecutable || res.Tool.ExecutionMode != "proxy" {
 			t.Fatalf("unexpected result for %s: %+v", spec.Name, res)
 		}
 		if res.PythonSnippet == "" || res.NativeSummary == "" {

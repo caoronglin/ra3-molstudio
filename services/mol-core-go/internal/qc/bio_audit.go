@@ -17,9 +17,11 @@ type BackboneResidue struct {
 	HasN   bool
 	HasCA  bool
 	HasC   bool
+	HasCB  bool
 	N      [3]float64
 	CA     [3]float64
 	C      [3]float64
+	CB     [3]float64
 }
 
 type RamaPoint struct {
@@ -31,14 +33,14 @@ type RamaPoint struct {
 }
 
 type HADMotifCheck struct {
-	Motif       string  `json:"motif"`
-	Pattern     string  `json:"pattern"`
-	Range       string  `json:"range"`
-	Sequence    string  `json:"sequence"`
-	Found       bool    `json:"found"`
-	DistToRefÅ  float64 `json:"distToRefAng,omitempty"`
-	ExpectedÅ   string  `json:"expectedAng,omitempty"`
-	Status      string  `json:"status"`
+	Motif      string  `json:"motif"`
+	Pattern    string  `json:"pattern"`
+	Range      string  `json:"range"`
+	Sequence   string  `json:"sequence"`
+	Found      bool    `json:"found"`
+	DistToRefÅ float64 `json:"distToRefAng,omitempty"`
+	ExpectedÅ  string  `json:"expectedAng,omitempty"`
+	Status     string  `json:"status"`
 }
 
 type BioAuditReport struct {
@@ -52,6 +54,9 @@ type BioAuditReport struct {
 	PeptideBondOutliers int             `json:"peptideBondOutliers"`
 	CAContinuityMeanÅ   float64         `json:"caContinuityMeanAng"`
 	ChainBreaks         int             `json:"chainBreaks"`
+	ChiralityChecked    int             `json:"chiralityChecked"`
+	ChiralityOutliers   int             `json:"chiralityOutliers"`
+	ChiralityOutlierRes []int           `json:"chiralityOutlierResidues,omitempty"`
 	MeanPLDDT           float64         `json:"meanPlddt"`
 	HADMotifs           []HADMotifCheck `json:"hadMotifs"`
 	AuthenticityScore   float64         `json:"authenticityScore"`
@@ -123,7 +128,7 @@ func ParseBackboneFromPDB(pdbText string) []BackboneResidue {
 			continue
 		}
 		atom := strings.TrimSpace(line[12:16])
-		if atom != "N" && atom != "CA" && atom != "C" {
+		if atom != "N" && atom != "CA" && atom != "C" && atom != "CB" {
 			continue
 		}
 		altLoc := line[16]
@@ -172,6 +177,9 @@ func ParseBackboneFromPDB(pdbText string) []BackboneResidue {
 		case "C":
 			rec.C = [3]float64{x, y, z}
 			rec.HasC = true
+		case "CB":
+			rec.CB = [3]float64{x, y, z}
+			rec.HasCB = true
 		}
 	}
 	keys := make([]int, 0, len(bySeq))
@@ -199,6 +207,8 @@ func RunBioAudit(pdbText string) BioAuditReport {
 	fav, allow, outl := 0, 0, 0
 	var pepSum, caSum, plddtSum float64
 	pepCount, pepOut, caCount, breaks, plddtCount := 0, 0, 0, 0, 0
+	chiralityChecked, chiralityOutliers := 0, 0
+	var chiralityOutlierRes []int
 
 	seqBytes := make([]byte, n)
 	bySeq := make(map[int]BackboneResidue, n)
@@ -208,6 +218,9 @@ func RunBioAudit(pdbText string) BioAuditReport {
 		if r.HasCA {
 			plddtSum += r.PLDDT
 			plddtCount++
+		}
+		if i > 0 && res[i-1].ResSeq+1 != r.ResSeq {
+			breaks++
 		}
 		if i > 0 && res[i-1].ResSeq+1 == r.ResSeq {
 			if res[i-1].HasC && r.HasN {
@@ -224,6 +237,23 @@ func RunBioAudit(pdbText string) BioAuditReport {
 				caCount++
 				if d > 4.25 || d < 2.8 {
 					breaks++
+				}
+			}
+		}
+		if r.HasN && r.HasCA && r.HasC && r.HasCB {
+			nx, ny, nz := r.N[0]-r.CA[0], r.N[1]-r.CA[1], r.N[2]-r.CA[2]
+			cx, cy, cz := r.C[0]-r.CA[0], r.C[1]-r.CA[1], r.C[2]-r.CA[2]
+			bx, by, bz := r.CB[0]-r.CA[0], r.CB[1]-r.CA[1], r.CB[2]-r.CA[2]
+			// For L-amino acids in PDB N/CA/C/CB order this signed
+			// triple product is positive. Mirror/D-amino-acid centers
+			// flip sign and are rejected independent of Rama regions.
+			ax, ay, az := ny*cz-nz*cy, nz*cx-nx*cz, nx*cy-ny*cx
+			vol := ax*bx + ay*by + az*bz
+			if math.Abs(vol) > 1e-6 {
+				chiralityChecked++
+				if vol < 0 {
+					chiralityOutliers++
+					chiralityOutlierRes = append(chiralityOutlierRes, r.ResSeq)
 				}
 			}
 		}
@@ -363,10 +393,16 @@ func RunBioAudit(pdbText string) BioAuditReport {
 		}
 	}
 	score += math.Min(20.0, float64(passMotifs)*7.0)
-	score = math.Round(math.Min(100, score)*10) / 10
+	score = math.Min(100, score)
+	if chiralityOutliers > 0 {
+		score -= math.Min(40, float64(chiralityOutliers)*2.0)
+	}
+	score = math.Round(math.Max(0, score)*10) / 10
 
 	verdict := "立体化学与生物学真实性通过 (科研发表级)"
-	if score < 70 {
+	if chiralityOutliers > 0 {
+		verdict = "检测到 D-氨基酸/镜像手性或坐标严重异常；该结构不能视为天然 L-蛋白"
+	} else if score < 70 {
 		verdict = "检测到几何异常或非 HAD 家族蛋白，建议复核结构"
 	} else if score < 88 {
 		verdict = "立体化学良好，部分区域需结合实验电子密度复核"
@@ -383,6 +419,9 @@ func RunBioAudit(pdbText string) BioAuditReport {
 		PeptideBondOutliers: pepOut,
 		CAContinuityMeanÅ:   caMean,
 		ChainBreaks:         breaks,
+		ChiralityChecked:    chiralityChecked,
+		ChiralityOutliers:   chiralityOutliers,
+		ChiralityOutlierRes: chiralityOutlierRes,
 		MeanPLDDT:           meanPlddt,
 		HADMotifs:           motifs,
 		AuthenticityScore:   score,

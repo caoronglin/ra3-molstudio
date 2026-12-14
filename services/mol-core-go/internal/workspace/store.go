@@ -49,7 +49,7 @@ func NewStore(dataDir string) (*Store, error) {
 		return nil, err
 	}
 	s := &Store{
-		filePath: filepath.Join(dataDir, "ra3_projects_v9.json"),
+		filePath: filepath.Join(dataDir, "ra3_projects.json"),
 		state: stateFile{
 			Projects: map[string]*Project{},
 			Items:    map[string][]*Item{},
@@ -57,7 +57,11 @@ func NewStore(dataDir string) (*Store, error) {
 		},
 	}
 	if raw, err := os.ReadFile(s.filePath); err == nil && len(raw) > 0 {
-		_ = json.Unmarshal(raw, &s.state)
+		if err := json.Unmarshal(raw, &s.state); err != nil {
+			return nil, fmt.Errorf("parse project state %s: %w", s.filePath, err)
+		}
+	} else if err != nil && !os.IsNotExist(err) {
+		return nil, err
 	}
 	if s.state.Projects == nil {
 		s.state.Projects = map[string]*Project{}
@@ -89,7 +93,7 @@ func (s *Store) seedDefaults() {
 				ProjectID: "proj_zmra3_core",
 				Kind:      "audit",
 				Title:     "AF-Q1W5S8 立体化学与 HAD 基序审计",
-				Summary:   "Ramachandran 优势区 96.1% · 肽键 1.335 Å · Motif I/III/IV PASS",
+				Summary:   "Ramachandran 三区、肽键几何与 HAD Motif I/III/IV 审计；数值见质控面板及其输入哈希",
 				CreatedBy: "local:researcher",
 				CreatedAt: now,
 			},

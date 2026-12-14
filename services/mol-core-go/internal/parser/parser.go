@@ -26,17 +26,17 @@ type Atom struct {
 
 // Structure 表示面向前端 GPU 渲染的紧凑结构对象（含 SoA 坐标数组）
 type Structure struct {
-	ID           string    `json:"id"`
-	Format       string    `json:"format"`
-	AtomCount    int       `json:"atomCount"`
-	ResidueCount int       `json:"residueCount"`
-	LigandCount  int       `json:"ligandCount"`
-	MeanPLDDT    float64   `json:"meanPlddt"`
+	ID           string     `json:"id"`
+	Format       string     `json:"format"`
+	AtomCount    int        `json:"atomCount"`
+	ResidueCount int        `json:"residueCount"`
+	LigandCount  int        `json:"ligandCount"`
+	MeanPLDDT    float64    `json:"meanPlddt"`
 	Center       [3]float64 `json:"center"`
-	Radius       float64   `json:"radius"`
-	Atoms        []Atom    `json:"atoms"`
-	CoordsXYZ    []float32 `json:"coordsXyz"`
-	BFactors     []float32 `json:"bfactors"`
+	Radius       float64    `json:"radius"`
+	Atoms        []Atom     `json:"atoms"`
+	CoordsXYZ    []float32  `json:"coordsXyz"`
+	BFactors     []float32  `json:"bfactors"`
 }
 
 // ParseAuto 根据内容特征自动分派 PDB / PDBQT 或 mmCIF 解析器
