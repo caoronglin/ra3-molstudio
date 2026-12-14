@@ -1,0 +1,154 @@
+== MolStudio 13.0.0 reproducibility verification ==
+repo: /tmp/ra3-git-clean
+go version go1.27.3 linux/amd64
+== [1/11] gofmt (must be empty) ==
+== [2/11] go vet ==
+== [3/11] race tests + coverage ==
+ok  	ra3-molstudio/services/mol-core-go/cmd/desktop	1.334s	coverage: 46.3% of statements
+ok  	ra3-molstudio/services/mol-core-go/cmd/server	1.303s	coverage: 21.9% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/apiserver	1.132s	coverage: 75.1% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/auth	1.285s	coverage: 80.8% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/dbhub	1.028s	coverage: 86.8% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/decision	2.088s	coverage: 93.4% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/geom	8.079s	coverage: 95.2% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/msa	1.021s	coverage: 90.2% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/parser	1.021s	coverage: 84.4% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/provenance	1.019s	coverage: 91.4% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/pymol	1.027s	coverage: 78.1% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/qc	1.132s	coverage: 94.5% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/tooluniverse	1.024s	coverage: 83.6% of statements
+?   	ra3-molstudio/services/mol-core-go/internal/version	[no test files]
+ok  	ra3-molstudio/services/mol-core-go/internal/workspace	1.027s	coverage: 88.6% of statements
+total:										(statements)				82.8%
+== [4/11] per-package coverage thresholds ==
+ok  	ra3-molstudio/services/mol-core-go/internal/apiserver	0.046s	coverage: 75.1% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/decision	0.079s	coverage: 93.4% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/geom	0.230s	coverage: 95.2% of statements
+PASS: apiserver coverage 75.1% >= 70.0%
+PASS: decision coverage 93.4% >= 90.0%
+PASS: geom coverage 95.2% >= 95.0%
+PASS: total coverage 82.8% >= 80%
+== [5/11] acceptance-focused verbose evidence ==
+=== RUN   TestSuperposeInvariance
+    superpose_invariance_test.go:54: PASS identity: pairs=361 RMSD=0.0000 Å TM=1.000000
+    superpose_invariance_test.go:69: PASS N-terminal +10 offset: pairs=351 RMSD=0.0000 Å TM=0.9723
+    superpose_invariance_test.go:83: PASS input-order invariance: pairs=361 RMSD=0.0000 Å TM=1.0000 deltaTM=0.000000
+--- PASS: TestSuperposeInvariance (0.13s)
+=== RUN   TestSuperposeMatchesUSalignFixture
+    superpose_invariance_test.go:127: US-align gold: pairs=246 RMSD=4.64 TM_mobile=0.52175 TM_target=0.66330
+    superpose_invariance_test.go:128: MolStudio:     pairs=235 RMSD=4.57 TM_mobile=0.5163 TM_target=0.6585
+--- PASS: TestSuperposeMatchesUSalignFixture (0.07s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/internal/geom	0.206s
+=== RUN   TestHoldoutDatasetAndReport
+    holdout_test.go:414: ESM-2 external predictor: facebook/esm2_t6_8M_UR50D; Spearman(score,severityTier)=-0.311
+    holdout_test.go:415: HOLDOUT n=30 4-class acc=73.3% Wilson95=[55.5%,85.8%] macroF1=0.742
+    holdout_test.go:416: HOLDOUT binary acc=83.3% Wilson95=[66.4%,92.7%] macroF1=0.824 TP=16 FP=2 TN=9 FN=3
+    holdout_test.go:418: BASELINE majority-class       acc=63.3% macroF1=0.388 TP=19 FP=11 TN=0 FN=0
+    holdout_test.go:418: BASELINE blosum62-threshold   acc=63.3% macroF1=0.630 TP=11 FP=3 TN=8 FN=8
+    holdout_test.go:418: BASELINE grantham-threshold   acc=56.7% macroF1=0.566 TP=9 FP=3 TN=8 FN=10
+    holdout_test.go:418: BASELINE esm2-masked-marginal acc=76.7% macroF1=0.744 TP=16 FP=4 TN=7 FN=3
+    holdout_test.go:421: CLASS Core_Destabilizing         support=7 TP=7 FP=1 FN=0 P=0.875 R=1.000 F1=0.933
+    holdout_test.go:421: CLASS Catalytic_Uncoupled        support=8 TP=6 FP=4 FN=2 P=0.600 R=0.750 F1=0.667
+    holdout_test.go:421: CLASS Decoupled_Editing_Target   support=7 TP=5 FP=0 FN=2 P=1.000 R=0.714 F1=0.833
+    holdout_test.go:421: CLASS Moderate_or_Neutral        support=8 TP=4 FP=3 FN=4 P=0.571 R=0.500 F1=0.533
+--- PASS: TestHoldoutDatasetAndReport (0.00s)
+=== RUN   TestDecisionVectorsGoAndGeneratedJavaScriptMatch
+    web_vectors_test.go:158: decision parity: 100 valid vectors, 9 invalid vectors, 7220 generated JS entries
+--- PASS: TestDecisionVectorsGoAndGeneratedJavaScriptMatch (0.06s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/internal/decision	0.071s
+=== RUN   TestIDTokenRejectsForgedSignature
+=== RUN   TestIDTokenRejectsForgedSignature/wrong-signature
+=== RUN   TestIDTokenRejectsForgedSignature/wrong-issuer
+=== RUN   TestIDTokenRejectsForgedSignature/wrong-audience
+=== RUN   TestIDTokenRejectsForgedSignature/unknown-kid
+=== RUN   TestIDTokenRejectsForgedSignature/malformed
+=== RUN   TestIDTokenRejectsForgedSignature/alg-none
+--- PASS: TestIDTokenRejectsForgedSignature (0.16s)
+    --- PASS: TestIDTokenRejectsForgedSignature/wrong-signature (0.00s)
+    --- PASS: TestIDTokenRejectsForgedSignature/wrong-issuer (0.00s)
+    --- PASS: TestIDTokenRejectsForgedSignature/wrong-audience (0.00s)
+    --- PASS: TestIDTokenRejectsForgedSignature/unknown-kid (0.00s)
+    --- PASS: TestIDTokenRejectsForgedSignature/malformed (0.00s)
+    --- PASS: TestIDTokenRejectsForgedSignature/alg-none (0.00s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/internal/auth	0.175s
+=== RUN   TestIDTokenForgeryRejectedAtHTTPCallback
+    forged_token_test.go:135: 
+        ID Token forgery HTTP callback evidence
+        endpoint: GET /api/v1/auth/oidc/callback?state=<fresh>&code=forged
+        alg-none: HTTP 401 {"error":"id_token alg \"none\" is not allowed (want RS256 or ES256)"}
+        wrong-signature: HTTP 401 {"error":"id_token RSA signature verification failed"}
+        wrong-issuer: HTTP 401 {"error":"id_token issuer mismatch: got \"https://evil.example\" want \"http://127.0.0.1:38987\""}
+        unknown-kid: HTTP 401 {"error":"id_token kid \"unknown-key\" not found in JWKS"}
+        valid-control: HTTP 302 (signature/iss/aud/nonce accepted)
+--- PASS: TestIDTokenForgeryRejectedAtHTTPCallback (0.12s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/cmd/server	0.138s
+=== RUN   TestGracefulShutdownCompletesInflightRequest
+2026/12/14 07:18:29 received terminated; shutting down gracefully
+    main_test.go:156: PASS SIGTERM-style shutdown completed in 136ms and in-flight request returned HTTP 200
+--- PASS: TestGracefulShutdownCompletesInflightRequest (0.14s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/cmd/server	0.159s
+=== RUN   TestSnapshotHashExcludesTimestampAndDetectsTampering
+--- PASS: TestSnapshotHashExcludesTimestampAndDetectsTampering (0.00s)
+=== RUN   TestVerifyReceipt
+--- PASS: TestVerifyReceipt (0.00s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/internal/provenance	0.009s
+=== RUN   TestBioAuditAdversarialSyntheticStructures
+    bio_audit_adversarial_test.go:112: adversarial: normal score=100.0 chirality=0; mirror score=38.2 chirality=338; noise score=15.8 breaks=360 peptideOut=360; gap breaks=1; stretched peptideOut=1; removedCB checked=327; localD chirality=6
+--- PASS: TestBioAuditAdversarialSyntheticStructures (0.01s)
+=== RUN   TestRunBioAuditRealZmRA3And5DXL
+    bio_audit_test.go:14: AF-Q1W5S8 BioAudit: res=361 ramaFav=96.1% allow=3.6% out=0.3% pep=1.335Å(out=0) ca=3.835Å(breaks=0) score=100.0 verdict=立体化学与生物学真实性通过 (科研发表级)
+    bio_audit_test.go:18: chirality checked=338 outliers=0 first=[]
+    bio_audit_test.go:20:   Motif HAD Motif I (亲核/酸碱催化环): DYDGT (108-112) dist=6.52Å [PASS]
+    bio_audit_test.go:20:   Motif HAD Motif IV (Mg²⁺ 配位环): GDDRTD (303-308) dist=7.54Å [PASS]
+    bio_audit_test.go:20:   Motif HAD Motif III (过渡态稳定赖氨酸): K (K278) dist=9.35Å [PASS]
+    bio_audit_test.go:38: 5DXL Crystal BioAudit: res=272 ramaFav=98.4% pep=1.330Å score=85.0
+--- PASS: TestRunBioAuditRealZmRA3And5DXL (0.00s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/internal/qc	0.024s
+== [6/11] six zero-CGO platform builds ==
+-- linux/amd64
+-- linux/arm64
+-- darwin/amd64
+-- darwin/arm64
+-- windows/amd64
+-- windows/arm64
+total 159M
+-rwxr-xr-x 1 root root 17M Dec 14 07:18 molstudio-desktop-darwin-amd64
+-rwxr-xr-x 1 root root 16M Dec 14 07:18 molstudio-desktop-darwin-arm64
+-rwxr-xr-x 1 root root 17M Dec 14 07:18 molstudio-desktop-linux-amd64
+-rwxr-xr-x 1 root root 15M Dec 14 07:18 molstudio-desktop-linux-arm64
+-rwxr-xr-x 1 root root 17M Dec 14 07:18 molstudio-desktop-windows-amd64.exe
+-rwxr-xr-x 1 root root 16M Dec 14 07:18 molstudio-desktop-windows-arm64.exe
+-rwxr-xr-x 1 root root 11M Dec 14 07:18 molstudio-server-darwin-amd64
+-rwxr-xr-x 1 root root 11M Dec 14 07:18 molstudio-server-darwin-arm64
+-rwxr-xr-x 1 root root 11M Dec 14 07:18 molstudio-server-linux-amd64
+-rwxr-xr-x 1 root root 11M Dec 14 07:18 molstudio-server-linux-arm64
+-rwxr-xr-x 1 root root 11M Dec 14 07:18 molstudio-server-windows-amd64.exe
+-rwxr-xr-x 1 root root 11M Dec 14 07:18 molstudio-server-windows-arm64.exe
+== [7/11] frontend single-source idempotence + offline gates ==
+web build 13.0.0: 2473744 bytes, sha256=57dab87954e215195fc0385cf101763ce4fa347203ff7b084c6e376333adfada, 4 identical outputs
+0fb4e9697d248acc9336b5770dbcb474  docs/index.html
+0fb4e9697d248acc9336b5770dbcb474  services/mol-core-go/cmd/server/web/index.html
+0fb4e9697d248acc9336b5770dbcb474  services/mol-core-go/cmd/desktop/web/index.html
+https:// occurrences: 0; CDN occurrences: 0
+== [8/11] data generator idempotence ==
+generated ../../services/mol-core-go/internal/decision/zmra3_data.go (361 residues, 36 T6P atoms)
+generated 7220 decision entries, 109 parity vectors, offline audit snapshot
+== [9/11] source grep gates ==
+== [10/11] source size ==
+source working-tree bytes (excluding .git/dist/evidence): 13798077
+== [11/11] summary ==
+version=13.0.0
+totalCoverage=82.8
+frontendMD5=0fb4e9697d248acc9336b5770dbcb474
+sourceBytes=13798077
+usalign: see usalign_zmra3_5dxl.txt and superpose_invariance.log
+holdout: see benchmark_holdout.log and benchmark_holdout.json
+forged-token HTTP: see oidc_forged_http.log
+MAKE VERIFY PASS

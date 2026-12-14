@@ -1,5 +1,5 @@
-# Multi-stage minimal container for RA3·MolStudio v4.1
-FROM golang:1.23-alpine AS builder
+# Multi-stage minimal container for RA3·MolStudio
+FROM golang:1.27-alpine AS builder
 WORKDIR /src
 COPY services/mol-core-go ./services/mol-core-go
 WORKDIR /src/services/mol-core-go

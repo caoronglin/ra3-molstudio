@@ -1,0 +1,7 @@
+version=13.0.0
+totalCoverage=82.8
+frontendMD5=7e3a4edcf4e76a98341ec69dd27f9683
+sourceBytes=20868904
+usalign: see usalign_zmra3_5dxl.txt and superpose_invariance.log
+holdout: see benchmark_holdout.log and benchmark_holdout.json
+forged-token HTTP: see oidc_forged_http.log

@@ -1,0 +1,15 @@
+ok  	ra3-molstudio/services/mol-core-go/cmd/desktop	1.170s	coverage: 46.3% of statements
+ok  	ra3-molstudio/services/mol-core-go/cmd/server	1.260s	coverage: 21.9% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/apiserver	1.143s	coverage: 74.9% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/auth	1.277s	coverage: 80.8% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/dbhub	1.015s	coverage: 86.8% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/decision	2.348s	coverage: 93.4% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/geom	10.710s	coverage: 95.2% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/msa	1.016s	coverage: 92.2% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/parser	1.015s	coverage: 84.4% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/provenance	1.016s	coverage: 91.4% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/pymol	1.015s	coverage: 78.1% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/qc	1.153s	coverage: 94.5% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/tooluniverse	1.017s	coverage: 83.6% of statements
+?   	ra3-molstudio/services/mol-core-go/internal/version	[no test files]
+ok  	ra3-molstudio/services/mol-core-go/internal/workspace	1.018s	coverage: 88.6% of statements

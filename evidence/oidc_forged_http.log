@@ -1,0 +1,12 @@
+=== RUN   TestIDTokenForgeryRejectedAtHTTPCallback
+    forged_token_test.go:135: 
+        ID Token forgery HTTP callback evidence
+        endpoint: GET /api/v1/auth/oidc/callback?state=<fresh>&code=forged
+        alg-none: HTTP 401 {"error":"id_token alg \"none\" is not allowed (want RS256 or ES256)"}
+        wrong-signature: HTTP 401 {"error":"id_token RSA signature verification failed"}
+        wrong-issuer: HTTP 401 {"error":"id_token issuer mismatch: got \"https://evil.example\" want \"http://127.0.0.1:45197\""}
+        unknown-kid: HTTP 401 {"error":"id_token kid \"unknown-key\" not found in JWKS"}
+        valid-control: HTTP 302 (signature/iss/aud/nonce accepted)
+--- PASS: TestIDTokenForgeryRejectedAtHTTPCallback (0.14s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/cmd/server	0.140s

@@ -1,0 +1,10 @@
+GET /api/v1/health
+{"authMode":"oidc","docsUrl":"/docs","mcpUrl":"/mcp","mode":"headless-oidc-web","oidcEnabled":true,"sandboxEnabled":false,"sandboxMode":false,"secureCookie":false,"service":"ra3-molstudio","status":"ok","version":"13.0.0"}
+
+POST dev-login (sandbox disabled)
+HTTP 403
+{"error":"sandbox login is disabled; restart on loopback with -enable-sandbox and no -oidc-issuer"}
+
+GET /manifest.json
+{"background_color":"#f5f5f5","display":"standalone","name":"RA3·MolStudio v13.0.0","short_name":"MolStudio","start_url":"/","theme_color":"#1677ff","version":"13.0.0"}
+

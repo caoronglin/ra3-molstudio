@@ -1,0 +1,784 @@
+{
+  "schemaVersion": "",
+  "dataset": "ZmRA3_External_Holdout_v1",
+  "split": "holdout",
+  "datasetSha256": "c41b1668e0cea7518048540fe27eee8967b5d2fd37cc52601b2feaa2f0ad36a5",
+  "n": 30,
+  "labelsFixedBeforeModelScores": true,
+  "fourClassLabels": [
+    "Core_Destabilizing",
+    "Catalytic_Uncoupled",
+    "Decoupled_Editing_Target",
+    "Moderate_or_Neutral"
+  ],
+  "confusion4x4": [
+    [
+      7,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      6,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      5,
+      2
+    ],
+    [
+      0,
+      4,
+      0,
+      4
+    ]
+  ],
+  "fourClassMetrics": [
+    {
+      "class": "Core_Destabilizing",
+      "support": 7,
+      "tp": 7,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.875,
+      "recall": 1,
+      "f1": 0.9333
+    },
+    {
+      "class": "Catalytic_Uncoupled",
+      "support": 8,
+      "tp": 6,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1": 0.6667
+    },
+    {
+      "class": "Decoupled_Editing_Target",
+      "support": 7,
+      "tp": 5,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "recall": 0.7143,
+      "f1": 0.8333
+    },
+    {
+      "class": "Moderate_or_Neutral",
+      "support": 8,
+      "tp": 4,
+      "fp": 3,
+      "fn": 4,
+      "precision": 0.5714,
+      "recall": 0.5,
+      "f1": 0.5333
+    }
+  ],
+  "fourClassAccuracy": 0.7333,
+  "fourClassMacroF1": 0.7417,
+  "fourClassAccuracyWilson95": {
+    "low": 0.5555,
+    "high": 0.8582,
+    "n": 30
+  },
+  "binary": {
+    "positive": "disruptive",
+    "negative": "neutral",
+    "tp": 16,
+    "fp": 2,
+    "tn": 9,
+    "fn": 3,
+    "accuracy": 0.8333,
+    "accuracyWilson95": {
+      "low": 0.6644,
+      "high": 0.9266,
+      "n": 30
+    },
+    "macroF1": 0.8238,
+    "positiveF1": 0.8649,
+    "negativeF1": 0.7826,
+    "perClass": [
+      {
+        "class": "disruptive",
+        "support": 19,
+        "tp": 16,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.8889,
+        "recall": 0.8421,
+        "f1": 0.8649
+      },
+      {
+        "class": "neutral",
+        "support": 11,
+        "tp": 9,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0.75,
+        "recall": 0.8182,
+        "f1": 0.7826
+      }
+    ],
+    "confusion": {
+      "expected_disruptive__predicted_disruptive": 16,
+      "expected_disruptive__predicted_neutral": 3,
+      "expected_neutral__predicted_disruptive": 2,
+      "expected_neutral__predicted_neutral": 9
+    }
+  },
+  "baselines": [
+    {
+      "name": "majority-class",
+      "rule": "always disruptive (training-free prevalence baseline)",
+      "binary": {
+        "positive": "disruptive",
+        "negative": "neutral",
+        "tp": 19,
+        "fp": 11,
+        "tn": 0,
+        "fn": 0,
+        "accuracy": 0.6333,
+        "accuracyWilson95": {
+          "low": 0.4551,
+          "high": 0.7813,
+          "n": 30
+        },
+        "macroF1": 0.3878,
+        "positiveF1": 0.7755,
+        "negativeF1": 0,
+        "perClass": [
+          {
+            "class": "disruptive",
+            "support": 19,
+            "tp": 19,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.6333,
+            "recall": 1,
+            "f1": 0.7755
+          },
+          {
+            "class": "neutral",
+            "support": 11,
+            "tp": 0,
+            "fp": 0,
+            "fn": 11,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          }
+        ],
+        "confusion": {
+          "expected_disruptive__predicted_disruptive": 19,
+          "expected_neutral__predicted_disruptive": 11
+        }
+      }
+    },
+    {
+      "name": "blosum62-threshold",
+      "rule": "disruptive iff BLOSUM62(wt,mut) \u003c= -1; threshold fixed before holdout evaluation",
+      "binary": {
+        "positive": "disruptive",
+        "negative": "neutral",
+        "tp": 11,
+        "fp": 3,
+        "tn": 8,
+        "fn": 8,
+        "accuracy": 0.6333,
+        "accuracyWilson95": {
+          "low": 0.4551,
+          "high": 0.7813,
+          "n": 30
+        },
+        "macroF1": 0.6297,
+        "positiveF1": 0.6667,
+        "negativeF1": 0.5926,
+        "perClass": [
+          {
+            "class": "disruptive",
+            "support": 19,
+            "tp": 11,
+            "fp": 3,
+            "fn": 8,
+            "precision": 0.7857,
+            "recall": 0.5789,
+            "f1": 0.6667
+          },
+          {
+            "class": "neutral",
+            "support": 11,
+            "tp": 8,
+            "fp": 8,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.7273,
+            "f1": 0.5926
+          }
+        ],
+        "confusion": {
+          "expected_disruptive__predicted_disruptive": 11,
+          "expected_disruptive__predicted_neutral": 8,
+          "expected_neutral__predicted_disruptive": 3,
+          "expected_neutral__predicted_neutral": 8
+        }
+      }
+    },
+    {
+      "name": "grantham-threshold",
+      "rule": "external Grantham (1974) physicochemical distance; disruptive iff distance \u003e= 100 (radical substitution)",
+      "binary": {
+        "positive": "disruptive",
+        "negative": "neutral",
+        "tp": 9,
+        "fp": 3,
+        "tn": 8,
+        "fn": 10,
+        "accuracy": 0.5667,
+        "accuracyWilson95": {
+          "low": 0.392,
+          "high": 0.7262,
+          "n": 30
+        },
+        "macroF1": 0.5661,
+        "positiveF1": 0.5806,
+        "negativeF1": 0.5517,
+        "perClass": [
+          {
+            "class": "disruptive",
+            "support": 19,
+            "tp": 9,
+            "fp": 3,
+            "fn": 10,
+            "precision": 0.75,
+            "recall": 0.4737,
+            "f1": 0.5806
+          },
+          {
+            "class": "neutral",
+            "support": 11,
+            "tp": 8,
+            "fp": 10,
+            "fn": 3,
+            "precision": 0.4444,
+            "recall": 0.7273,
+            "f1": 0.5517
+          }
+        ],
+        "confusion": {
+          "expected_disruptive__predicted_disruptive": 9,
+          "expected_disruptive__predicted_neutral": 10,
+          "expected_neutral__predicted_disruptive": 3,
+          "expected_neutral__predicted_neutral": 8
+        }
+      }
+    },
+    {
+      "name": "esm2-masked-marginal",
+      "rule": "facebook/esm2_t6_8M_UR50D zero-shot masked-marginal logP(mut)-logP(wt); disruptive iff score \u003c 0, fixed before holdout evaluation; fixture only, no network",
+      "binary": {
+        "positive": "disruptive",
+        "negative": "neutral",
+        "tp": 16,
+        "fp": 4,
+        "tn": 7,
+        "fn": 3,
+        "accuracy": 0.7667,
+        "accuracyWilson95": {
+          "low": 0.5907,
+          "high": 0.8821,
+          "n": 30
+        },
+        "macroF1": 0.7436,
+        "positiveF1": 0.8205,
+        "negativeF1": 0.6667,
+        "perClass": [
+          {
+            "class": "disruptive",
+            "support": 19,
+            "tp": 16,
+            "fp": 4,
+            "fn": 3,
+            "precision": 0.8,
+            "recall": 0.8421,
+            "f1": 0.8205
+          },
+          {
+            "class": "neutral",
+            "support": 11,
+            "tp": 7,
+            "fp": 3,
+            "fn": 4,
+            "precision": 0.7,
+            "recall": 0.6364,
+            "f1": 0.6667
+          }
+        ],
+        "confusion": {
+          "expected_disruptive__predicted_disruptive": 16,
+          "expected_disruptive__predicted_neutral": 3,
+          "expected_neutral__predicted_disruptive": 4,
+          "expected_neutral__predicted_neutral": 7
+        }
+      }
+    }
+  ],
+  "esm2SpearmanSeverity": -0.3108,
+  "predictions": [
+    {
+      "mutation": "D108E",
+      "esm2Score": -6.568941,
+      "expectedClass": "Catalytic_Uncoupled",
+      "predictedClass": "Catalytic_Uncoupled",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 23.2,
+      "catalyticDisruptProb": 97,
+      "blosum62": 2,
+      "granthamDist": 44.6,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "D110N",
+      "esm2Score": -4.368528,
+      "expectedClass": "Catalytic_Uncoupled",
+      "predictedClass": "Catalytic_Uncoupled",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 19.5,
+      "catalyticDisruptProb": 99,
+      "blosum62": 1,
+      "granthamDist": 23,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "D304A",
+      "esm2Score": -6.731032,
+      "expectedClass": "Catalytic_Uncoupled",
+      "predictedClass": "Catalytic_Uncoupled",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 36.7,
+      "catalyticDisruptProb": 99,
+      "blosum62": -2,
+      "granthamDist": 125.7,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "D304E",
+      "esm2Score": -5.628712,
+      "expectedClass": "Moderate_or_Neutral",
+      "predictedClass": "Catalytic_Uncoupled",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 23.2,
+      "catalyticDisruptProb": 97,
+      "blosum62": 2,
+      "granthamDist": 44.6,
+      "caseType": "conflict_or_neutral",
+      "correctClass": false,
+      "correctBinary": true
+    },
+    {
+      "mutation": "D308N",
+      "esm2Score": -7.118064,
+      "expectedClass": "Catalytic_Uncoupled",
+      "predictedClass": "Catalytic_Uncoupled",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 20.8,
+      "catalyticDisruptProb": 99,
+      "blosum62": 1,
+      "granthamDist": 23,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "F234D",
+      "esm2Score": -0.677526,
+      "expectedClass": "Core_Destabilizing",
+      "predictedClass": "Core_Destabilizing",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 98,
+      "catalyticDisruptProb": 52.9,
+      "blosum62": -3,
+      "granthamDist": 176.5,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "G303A",
+      "esm2Score": -4.580078,
+      "expectedClass": "Moderate_or_Neutral",
+      "predictedClass": "Moderate_or_Neutral",
+      "expectedBinary": "neutral",
+      "predictedBinary": "neutral",
+      "foldDestabRisk": 56.4,
+      "catalyticDisruptProb": 54.3,
+      "blosum62": 0,
+      "granthamDist": 60,
+      "caseType": "conflict_or_neutral",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "I204D",
+      "esm2Score": 0.579289,
+      "expectedClass": "Core_Destabilizing",
+      "predictedClass": "Core_Destabilizing",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 98,
+      "catalyticDisruptProb": 84.2,
+      "blosum62": -3,
+      "granthamDist": 168.1,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "I204L",
+      "esm2Score": 0.808095,
+      "expectedClass": "Moderate_or_Neutral",
+      "predictedClass": "Moderate_or_Neutral",
+      "expectedBinary": "neutral",
+      "predictedBinary": "neutral",
+      "foldDestabRisk": 60.2,
+      "catalyticDisruptProb": 4,
+      "blosum62": 2,
+      "granthamDist": 4.9,
+      "caseType": "conservative_control",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "I270D",
+      "esm2Score": -3.033413,
+      "expectedClass": "Core_Destabilizing",
+      "predictedClass": "Core_Destabilizing",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 98,
+      "catalyticDisruptProb": 51.6,
+      "blosum62": -3,
+      "granthamDist": 168.1,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "K278Q",
+      "esm2Score": -5.773395,
+      "expectedClass": "Catalytic_Uncoupled",
+      "predictedClass": "Catalytic_Uncoupled",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 27.9,
+      "catalyticDisruptProb": 99,
+      "blosum62": 1,
+      "granthamDist": 53.2,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "K278R",
+      "esm2Score": -2.838757,
+      "expectedClass": "Moderate_or_Neutral",
+      "predictedClass": "Catalytic_Uncoupled",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 17.5,
+      "catalyticDisruptProb": 97,
+      "blosum62": 2,
+      "granthamDist": 26,
+      "caseType": "conflict_or_neutral",
+      "correctClass": false,
+      "correctBinary": true
+    },
+    {
+      "mutation": "K355A",
+      "esm2Score": 0.406589,
+      "expectedClass": "Decoupled_Editing_Target",
+      "predictedClass": "Decoupled_Editing_Target",
+      "expectedBinary": "neutral",
+      "predictedBinary": "neutral",
+      "foldDestabRisk": 16.2,
+      "catalyticDisruptProb": 4,
+      "blosum62": -1,
+      "granthamDist": 105.6,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "K356A",
+      "esm2Score": 0.298823,
+      "expectedClass": "Decoupled_Editing_Target",
+      "predictedClass": "Decoupled_Editing_Target",
+      "expectedBinary": "neutral",
+      "predictedBinary": "neutral",
+      "foldDestabRisk": 16.2,
+      "catalyticDisruptProb": 4,
+      "blosum62": -1,
+      "granthamDist": 105.6,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "L211R",
+      "esm2Score": -1.90406,
+      "expectedClass": "Core_Destabilizing",
+      "predictedClass": "Core_Destabilizing",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 98,
+      "catalyticDisruptProb": 84.2,
+      "blosum62": -2,
+      "granthamDist": 101.9,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "L259R",
+      "esm2Score": -3.320679,
+      "expectedClass": "Core_Destabilizing",
+      "predictedClass": "Core_Destabilizing",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 77.1,
+      "catalyticDisruptProb": 70.6,
+      "blosum62": -2,
+      "granthamDist": 101.9,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "P141S",
+      "esm2Score": -0.960356,
+      "expectedClass": "Decoupled_Editing_Target",
+      "predictedClass": "Moderate_or_Neutral",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "neutral",
+      "foldDestabRisk": 63.1,
+      "catalyticDisruptProb": 4,
+      "blosum62": -1,
+      "granthamDist": 73.4,
+      "caseType": "literature_supported",
+      "correctClass": false,
+      "correctBinary": false
+    },
+    {
+      "mutation": "P175S",
+      "esm2Score": 0.577196,
+      "expectedClass": "Decoupled_Editing_Target",
+      "predictedClass": "Moderate_or_Neutral",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "neutral",
+      "foldDestabRisk": 52.9,
+      "catalyticDisruptProb": 4,
+      "blosum62": -1,
+      "granthamDist": 73.4,
+      "caseType": "literature_supported",
+      "correctClass": false,
+      "correctBinary": false
+    },
+    {
+      "mutation": "R238K",
+      "esm2Score": -0.316376,
+      "expectedClass": "Moderate_or_Neutral",
+      "predictedClass": "Moderate_or_Neutral",
+      "expectedBinary": "neutral",
+      "predictedBinary": "neutral",
+      "foldDestabRisk": 20.7,
+      "catalyticDisruptProb": 4,
+      "blosum62": 2,
+      "granthamDist": 26,
+      "caseType": "conservative_control",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "R306K",
+      "esm2Score": -0.107774,
+      "expectedClass": "Moderate_or_Neutral",
+      "predictedClass": "Moderate_or_Neutral",
+      "expectedBinary": "neutral",
+      "predictedBinary": "neutral",
+      "foldDestabRisk": 13.3,
+      "catalyticDisruptProb": 44.8,
+      "blosum62": 2,
+      "granthamDist": 26,
+      "caseType": "conservative_control",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "R350A",
+      "esm2Score": 0.241087,
+      "expectedClass": "Decoupled_Editing_Target",
+      "predictedClass": "Decoupled_Editing_Target",
+      "expectedBinary": "neutral",
+      "predictedBinary": "neutral",
+      "foldDestabRisk": 16.8,
+      "catalyticDisruptProb": 4,
+      "blosum62": -1,
+      "granthamDist": 111.3,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "S146T",
+      "esm2Score": 0.656298,
+      "expectedClass": "Moderate_or_Neutral",
+      "predictedClass": "Catalytic_Uncoupled",
+      "expectedBinary": "neutral",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 22.7,
+      "catalyticDisruptProb": 93.6,
+      "blosum62": 1,
+      "granthamDist": 57.7,
+      "caseType": "conflict_or_neutral",
+      "correctClass": false,
+      "correctBinary": false
+    },
+    {
+      "mutation": "S167N",
+      "esm2Score": -1.277816,
+      "expectedClass": "Catalytic_Uncoupled",
+      "predictedClass": "Moderate_or_Neutral",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "neutral",
+      "foldDestabRisk": 37.2,
+      "catalyticDisruptProb": 78.2,
+      "blosum62": 1,
+      "granthamDist": 46.2,
+      "caseType": "literature_supported",
+      "correctClass": false,
+      "correctBinary": false
+    },
+    {
+      "mutation": "S28A",
+      "esm2Score": 0.764153,
+      "expectedClass": "Decoupled_Editing_Target",
+      "predictedClass": "Decoupled_Editing_Target",
+      "expectedBinary": "neutral",
+      "predictedBinary": "neutral",
+      "foldDestabRisk": 6.1,
+      "catalyticDisruptProb": 4,
+      "blosum62": 1,
+      "granthamDist": 99.1,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "S68A",
+      "esm2Score": 0.844925,
+      "expectedClass": "Decoupled_Editing_Target",
+      "predictedClass": "Decoupled_Editing_Target",
+      "expectedBinary": "neutral",
+      "predictedBinary": "neutral",
+      "foldDestabRisk": 6.1,
+      "catalyticDisruptProb": 4,
+      "blosum62": 1,
+      "granthamDist": 99.1,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "T112S",
+      "esm2Score": -4.531457,
+      "expectedClass": "Moderate_or_Neutral",
+      "predictedClass": "Catalytic_Uncoupled",
+      "expectedBinary": "neutral",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 23.7,
+      "catalyticDisruptProb": 97,
+      "blosum62": 1,
+      "granthamDist": 57.7,
+      "caseType": "conflict_or_neutral",
+      "correctClass": false,
+      "correctBinary": false
+    },
+    {
+      "mutation": "T112V",
+      "esm2Score": -3.325126,
+      "expectedClass": "Catalytic_Uncoupled",
+      "predictedClass": "Catalytic_Uncoupled",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 29.1,
+      "catalyticDisruptProb": 97,
+      "blosum62": 0,
+      "granthamDist": 69.5,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "V145D",
+      "esm2Score": -9.063116,
+      "expectedClass": "Catalytic_Uncoupled",
+      "predictedClass": "Core_Destabilizing",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 84.5,
+      "catalyticDisruptProb": 50.3,
+      "blosum62": -3,
+      "granthamDist": 152,
+      "caseType": "motif_inferred",
+      "correctClass": false,
+      "correctBinary": true
+    },
+    {
+      "mutation": "V207E",
+      "esm2Score": 0.163623,
+      "expectedClass": "Core_Destabilizing",
+      "predictedClass": "Core_Destabilizing",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 86.8,
+      "catalyticDisruptProb": 76.9,
+      "blosum62": -2,
+      "granthamDist": 121.3,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    },
+    {
+      "mutation": "V232D",
+      "esm2Score": -2.037013,
+      "expectedClass": "Core_Destabilizing",
+      "predictedClass": "Core_Destabilizing",
+      "expectedBinary": "disruptive",
+      "predictedBinary": "disruptive",
+      "foldDestabRisk": 73.5,
+      "catalyticDisruptProb": 51.7,
+      "blosum62": -3,
+      "granthamDist": 152,
+      "caseType": "motif_inferred",
+      "correctClass": true,
+      "correctBinary": true
+    }
+  ],
+  "interpretation": "Holdout results are reported without an accuracy gate. Labels are literature/motif inferred, not direct ZmRA3 assays for most records; neutral refers to the folded catalytic core, not organismal phenotype."
+}

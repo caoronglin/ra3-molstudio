@@ -1,0 +1,6 @@
+=== RUN   TestSnapshotHashExcludesTimestampAndDetectsTampering
+--- PASS: TestSnapshotHashExcludesTimestampAndDetectsTampering (0.00s)
+=== RUN   TestVerifyReceipt
+--- PASS: TestVerifyReceipt (0.00s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/internal/provenance	0.002s

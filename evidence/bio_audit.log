@@ -1,0 +1,13 @@
+=== RUN   TestBioAuditAdversarialSyntheticStructures
+    bio_audit_adversarial_test.go:112: adversarial: normal score=100.0 chirality=0; mirror score=38.2 chirality=338; noise score=15.8 breaks=360 peptideOut=360; gap breaks=1; stretched peptideOut=1; removedCB checked=327; localD chirality=6
+--- PASS: TestBioAuditAdversarialSyntheticStructures (0.02s)
+=== RUN   TestRunBioAuditRealZmRA3And5DXL
+    bio_audit_test.go:14: AF-Q1W5S8 BioAudit: res=361 ramaFav=96.1% allow=3.6% out=0.3% pep=1.335Å(out=0) ca=3.835Å(breaks=0) score=100.0 verdict=立体化学与生物学真实性通过 (科研发表级)
+    bio_audit_test.go:18: chirality checked=338 outliers=0 first=[]
+    bio_audit_test.go:20:   Motif HAD Motif I (亲核/酸碱催化环): DYDGT (108-112) dist=6.52Å [PASS]
+    bio_audit_test.go:20:   Motif HAD Motif IV (Mg²⁺ 配位环): GDDRTD (303-308) dist=7.54Å [PASS]
+    bio_audit_test.go:20:   Motif HAD Motif III (过渡态稳定赖氨酸): K (K278) dist=9.35Å [PASS]
+    bio_audit_test.go:38: 5DXL Crystal BioAudit: res=272 ramaFav=98.4% pep=1.330Å score=85.0
+--- PASS: TestRunBioAuditRealZmRA3And5DXL (0.00s)
+PASS
+ok  	ra3-molstudio/services/mol-core-go/internal/qc	0.023s

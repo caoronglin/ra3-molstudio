@@ -1,0 +1,250 @@
+{
+  "model": "facebook/esm2_t6_8M_UR50D",
+  "revision": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+  "n": 30,
+  "spearmanScoreVsSeverity": -0.3108,
+  "spearmanPValue": 0.09462468992171036,
+  "note": "External zero-shot predictor; score threshold 0 was not tuned on holdout labels. Correlation is descriptive, not evidence of calibrated clinical/breeding utility.",
+  "rows": [
+    {
+      "mutation": "D108E",
+      "position": 108,
+      "score": -6.568941,
+      "severityTier": 2,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Catalytic_Uncoupled"
+    },
+    {
+      "mutation": "D110N",
+      "position": 110,
+      "score": -4.368528,
+      "severityTier": 2,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Catalytic_Uncoupled"
+    },
+    {
+      "mutation": "T112V",
+      "position": 112,
+      "score": -3.325126,
+      "severityTier": 2,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Catalytic_Uncoupled"
+    },
+    {
+      "mutation": "V145D",
+      "position": 145,
+      "score": -9.063116,
+      "severityTier": 2,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Catalytic_Uncoupled"
+    },
+    {
+      "mutation": "S167N",
+      "position": 167,
+      "score": -1.277816,
+      "severityTier": 2,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Catalytic_Uncoupled"
+    },
+    {
+      "mutation": "K278Q",
+      "position": 278,
+      "score": -5.773395,
+      "severityTier": 2,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Catalytic_Uncoupled"
+    },
+    {
+      "mutation": "D304A",
+      "position": 304,
+      "score": -6.731032,
+      "severityTier": 2,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Catalytic_Uncoupled"
+    },
+    {
+      "mutation": "D308N",
+      "position": 308,
+      "score": -7.118064,
+      "severityTier": 2,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Catalytic_Uncoupled"
+    },
+    {
+      "mutation": "I204D",
+      "position": 204,
+      "score": 0.579289,
+      "severityTier": 3,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Core_Destabilizing"
+    },
+    {
+      "mutation": "V207E",
+      "position": 207,
+      "score": 0.163623,
+      "severityTier": 3,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Core_Destabilizing"
+    },
+    {
+      "mutation": "L211R",
+      "position": 211,
+      "score": -1.90406,
+      "severityTier": 3,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Core_Destabilizing"
+    },
+    {
+      "mutation": "V232D",
+      "position": 232,
+      "score": -2.037013,
+      "severityTier": 3,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Core_Destabilizing"
+    },
+    {
+      "mutation": "F234D",
+      "position": 234,
+      "score": -0.677526,
+      "severityTier": 3,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Core_Destabilizing"
+    },
+    {
+      "mutation": "L259R",
+      "position": 259,
+      "score": -3.320679,
+      "severityTier": 3,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Core_Destabilizing"
+    },
+    {
+      "mutation": "I270D",
+      "position": 270,
+      "score": -3.033413,
+      "severityTier": 3,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Core_Destabilizing"
+    },
+    {
+      "mutation": "S28A",
+      "position": 28,
+      "score": 0.764153,
+      "severityTier": 1,
+      "expectedBinary": "neutral",
+      "expectedClass": "Decoupled_Editing_Target"
+    },
+    {
+      "mutation": "S68A",
+      "position": 68,
+      "score": 0.844925,
+      "severityTier": 1,
+      "expectedBinary": "neutral",
+      "expectedClass": "Decoupled_Editing_Target"
+    },
+    {
+      "mutation": "P141S",
+      "position": 141,
+      "score": -0.960356,
+      "severityTier": 2,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Decoupled_Editing_Target"
+    },
+    {
+      "mutation": "P175S",
+      "position": 175,
+      "score": 0.577196,
+      "severityTier": 2,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Decoupled_Editing_Target"
+    },
+    {
+      "mutation": "R350A",
+      "position": 350,
+      "score": 0.241087,
+      "severityTier": 1,
+      "expectedBinary": "neutral",
+      "expectedClass": "Decoupled_Editing_Target"
+    },
+    {
+      "mutation": "K355A",
+      "position": 355,
+      "score": 0.406589,
+      "severityTier": 1,
+      "expectedBinary": "neutral",
+      "expectedClass": "Decoupled_Editing_Target"
+    },
+    {
+      "mutation": "K356A",
+      "position": 356,
+      "score": 0.298823,
+      "severityTier": 1,
+      "expectedBinary": "neutral",
+      "expectedClass": "Decoupled_Editing_Target"
+    },
+    {
+      "mutation": "T112S",
+      "position": 112,
+      "score": -4.531457,
+      "severityTier": 1,
+      "expectedBinary": "neutral",
+      "expectedClass": "Moderate_or_Neutral"
+    },
+    {
+      "mutation": "S146T",
+      "position": 146,
+      "score": 0.656298,
+      "severityTier": 1,
+      "expectedBinary": "neutral",
+      "expectedClass": "Moderate_or_Neutral"
+    },
+    {
+      "mutation": "G303A",
+      "position": 303,
+      "score": -4.580078,
+      "severityTier": 1,
+      "expectedBinary": "neutral",
+      "expectedClass": "Moderate_or_Neutral"
+    },
+    {
+      "mutation": "D304E",
+      "position": 304,
+      "score": -5.628712,
+      "severityTier": 2,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Moderate_or_Neutral"
+    },
+    {
+      "mutation": "K278R",
+      "position": 278,
+      "score": -2.838757,
+      "severityTier": 2,
+      "expectedBinary": "disruptive",
+      "expectedClass": "Moderate_or_Neutral"
+    },
+    {
+      "mutation": "R306K",
+      "position": 306,
+      "score": -0.107774,
+      "severityTier": 0,
+      "expectedBinary": "neutral",
+      "expectedClass": "Moderate_or_Neutral"
+    },
+    {
+      "mutation": "R238K",
+      "position": 238,
+      "score": -0.316376,
+      "severityTier": 0,
+      "expectedBinary": "neutral",
+      "expectedClass": "Moderate_or_Neutral"
+    },
+    {
+      "mutation": "I204L",
+      "position": 204,
+      "score": 0.808095,
+      "severityTier": 1,
+      "expectedBinary": "neutral",
+      "expectedClass": "Moderate_or_Neutral"
+    }
+  ]
+}

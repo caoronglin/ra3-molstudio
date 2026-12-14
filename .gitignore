@@ -7,3 +7,9 @@ services/mol-core-go/bin/
 *.tmp
 .DS_Store
 __pycache__/
+
+# v13 reproducibility outputs
+/dist/
+/bin/
+evidence/coverage.out
+!evidence/*.log

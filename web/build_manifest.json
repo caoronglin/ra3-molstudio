@@ -1,0 +1,19 @@
+{
+  "version": "13.0.0",
+  "outputSha256": "f0a330730d4aba14197749c7d4d667e0315b7987b9d487fdf7ade0158058ce32",
+  "outputBytes": 2473725,
+  "inputSha256": {
+    "web/decision_snapshot.js": "19306cdc997d769e2c1cdbc403aafafeb5830a428a9a4948bf7d8b89603364e9",
+    "web/offline_snapshot.js": "4c3ce5273b87fd3f23ecfa5f05fb625affded9cd9bcfcfc9dd752dc021e7a483",
+    "web/template.html": "05c4507589bc0c7c9e99fc15dd86db7c17706ece129307a5f0bd984b87f13b97",
+    "web/vendor/lucide.min.js": "1b22c6c04a1c69b75a41c64c7ea992657e8f628dabd6324984ffc61c3761a56a",
+    "web/vendor/tailwind.min.js": "c508b02b18473e0e40cad96602e58bc01f33d37f767b001336a79fcd82191d89",
+    "web/vendor/three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+  },
+  "outputs": [
+    "web/index.html",
+    "services/mol-core-go/cmd/server/web/index.html",
+    "services/mol-core-go/cmd/desktop/web/index.html",
+    "docs/index.html"
+  ]
+}

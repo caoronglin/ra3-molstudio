@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RA3·MolStudio 13.0.0 · 文档与复现</title>
+<style>
+body{margin:0;background:#f5f5f5;color:rgba(0,0,0,.88);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:900px;margin:32px auto;padding:0 20px 60px}
+header{background:#fff;border:1px solid #f0f0f0;border-radius:12px;padding:24px 28px;margin-bottom:18px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:17px;margin:26px 0 8px}
+.tag{display:inline-block;background:#e6f4ff;color:#0958d9;border:1px solid #91caff;border-radius:6px;padding:1px 8px;font:12px ui-monospace,monospace}
+.card{background:#fff;border:1px solid #f0f0f0;border-radius:10px;padding:18px 24px;margin:14px 0}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}code{background:#f5f5f5;border-radius:4px;padding:1px 5px}
+pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:auto;font-size:12px}
+a{color:#1677ff;text-decoration:none}a:hover{text-decoration:underline}
+.warn{background:#fffbe6;border-color:#ffe58f;color:#874d00}
+ul{padding-left:22px}.muted{color:rgba(0,0,0,.55)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="tag">v13.0.0</span>
+  <h1>RA3·MolStudio 可复现结构分析工作台</h1>
+  <p class="muted">数字可溯源、叠合先建立对应关系、基准使用外部留出集、OIDC 验签、一条命令复现。</p>
+  <p><a href="/">← 返回 3D 工作台</a> · <a href="index.html">离线 index.html</a></p>
+</header>
+
+<div class="card warn">
+  <b>先看限制：</b>Holdout 四分类准确率为 73.3%（Wilson 95% CI 55.6%–85.8%），二分类为 83.3%（66.4%–92.7%）。多数 holdout 标签是文献/基序推断，不是 ZmRA3 直接实验；历史保守度为估计值，T6P 参考坐标不是对接 pose。完整不利结果见仓库 <code>ACCEPTANCE.md</code> 与 <code>evidence/benchmark_holdout.json</code>。
+</div>
+
+<div class="card">
+<h2>一条命令验证</h2>
+<pre>make verify
+# 或
+bash verify.sh</pre>
+<p>覆盖 gofmt、go vet、race、覆盖率、六平台构建、叠合不变性、US-align fixture、holdout 统计、伪造 token、前端同源/离线、生成器幂等与体积门禁。原始输出写入 <code>evidence/</code>。</p>
+</div>
+
+<div class="card">
+<h2>启动与鉴权</h2>
+<pre>cd services/mol-core-go
+go run ./cmd/server -addr 127.0.0.1:8080
+
+# sandbox 默认关闭，且只允许 loopback
+go run ./cmd/server -addr 127.0.0.1:8080 -enable-sandbox</pre>
+<p><code>/mcp</code>、项目接口和 snapshot 写接口默认要求会话；只读计算接口可匿名。完整白名单见仓库 <code>docs/USER_GUIDE.md</code>。ID Token 通过 JWKS 校验 RS256/ES256 签名、<code>kid</code>、<code>iss</code>、<code>aud</code>、<code>exp</code> 与 <code>nonce</code>。</p>
+</div>
+
+<div class="card">
+<h2>主要文档</h2>
+<ul>
+  <li><code>docs/METHODS.md</code>：NW 对应、Kabsch、迭代精修、TM/GDT、决策模型与 Wilson 统计</li>
+  <li><code>docs/DATA_PROVENANCE.md</code>：PDB、T6P、保守度、5DXL、US-align 与数据集 sha256</li>
+  <li><code>docs/TEST_SPEC_AND_BENCHMARK.md</code>：门禁、dev/train-fit 与 holdout 协议</li>
+  <li><code>docs/USER_GUIDE.md</code>：匿名白名单、HTTP 限制、MCP、离线快照与 ToolUniverse proxy 说明</li>
+  <li><code>CHANGELOG.md</code>：v9 → v13 的公开数字更正记录</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>离线使用</h2>
+<p>双击 <code>docs/index.html</code> 即可使用内置 3D 与序列。后端不可用时，未载入快照的分析面板显示 <code>—</code>；点击「载入随包离线快照」后才显示明确标注为离线的预计算结果。每个数值旁的「来源」提供函数名、输入 sha256、版本、UTC 时间与离线标记。</p>
+<p class="muted">无 WebGL 的环境会显示 3D 不可用提示，其余面板仍可操作。</p>
+</div>
+</main>
+</body>
+</html>

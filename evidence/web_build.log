@@ -1,0 +1,5 @@
+web build 13.0.0: 2473725 bytes, sha256=f0a330730d4aba14197749c7d4d667e0315b7987b9d487fdf7ade0158058ce32, 4 identical outputs
+7e3a4edcf4e76a98341ec69dd27f9683  docs/index.html
+7e3a4edcf4e76a98341ec69dd27f9683  services/mol-core-go/cmd/server/web/index.html
+7e3a4edcf4e76a98341ec69dd27f9683  services/mol-core-go/cmd/desktop/web/index.html
+https:// occurrences: 0; CDN occurrences: 0

@@ -1,0 +1,40 @@
+{
+  "initial": {
+    "banner": "show",
+    "hdr": "—",
+    "alRmsd": "—",
+    "drScore": "—",
+    "qcRama": "—",
+    "bpMW": "—",
+    "mDDG": "—"
+  },
+  "webglCanvas": true,
+  "mutation": {
+    "code": "D110E",
+    "ddg": "+0.59±0.38",
+    "fold": "21.8"
+  },
+  "provenance": "计算函数\tdecision.EvaluateZmRA3Mutation\n输入 sha256\t0x92e67944d5a34516ade9e5fc3c0a788ac13fcc6ee9189ec71b916dfe000db921\n后端/快照版本\t13.0.0\nUTC 时间\t2026-12-14T00:00:00Z\n离线快照\t是\n状态/备注\tGo 模型预计算快照；conservation 为 estimated-legacy，并非 MSA 实测",
+  "offlineSnapshot": {
+    "rama": "96.1%",
+    "drug": "67.1",
+    "mw": "39.77 kDa"
+  },
+  "alignment": {
+    "rmsd": "4.57 Å",
+    "tm": "0.6585",
+    "gdt": "0.54",
+    "info": "alignedPairs=235 · coverage=0.864 · RMSD=4.57 Å · TM(target)=0.6585 · TM(mobile)=0.5163 · Needleman-Wunsch BLOSUM62 affine-gap + iterative-Kabsch"
+  },
+  "plddtColoredGeometry": 1,
+  "sources": {
+    "mDDG": "计算函数\tdecision.EvaluateZmRA3Mutation\n输入 sha256\t0x92e67944d5a34516ade9e5fc3c0a788ac13fcc6ee9189ec71b916dfe000db921\n后端/快照版本\t13.0.0\nUTC 时间\t2026-12-14T00:00:00Z\n离线快照\t是\n状态/备注\tGo 模型预计算快照；conservation 为 estimated-legacy，并非 MSA 实测",
+    "alRmsd": "计算函数\tgeom.SuperposeResidues\n输入 sha256\t0x4c3f20460613f3a79b1584853966cd89e5aa4d3cd8a84ea1be2efca1996417f6\n后端/快照版本\t13.0.0\nUTC 时间\t2026-12-14T00:00:00Z\n离线快照\t是\n状态/备注\tZmRA3↔5DXL 离线结果与 US-align fixture 对拍；真实序列对应与迭代精修结果",
+    "drScore": "计算函数\tqc.AnalyzeDruggability\n输入 sha256\t0x03f5bd3ac8b444de324a7d5a6f7a829382c80fa1ac440d6f68b519fc912a5e06\n后端/快照版本\t13.0.0\nUTC 时间\t2026-12-14T00:00:00Z\n离线快照\t是\n状态/备注\t随包 Go 预计算快照；时间戳为版本封存时间，不参与输入哈希",
+    "qcRama": "计算函数\tqc.RunBioAudit\n输入 sha256\t0xdb605de7c8bde6be98990b8c854ca5c60fdd94f21f77d26946c72c040a3ab701\n后端/快照版本\t13.0.0\nUTC 时间\t2026-12-14T00:00:00Z\n离线快照\t是\n状态/备注\t随包 Go 预计算快照；时间戳为版本封存时间，不参与输入哈希",
+    "bpMW": "计算函数\tqc.ComputeSequenceProps\n输入 sha256\t0xdb605de7c8bde6be98990b8c854ca5c60fdd94f21f77d26946c72c040a3ab701\n后端/快照版本\t13.0.0\nUTC 时间\t2026-12-14T00:00:00Z\n离线快照\t是\n状态/备注\t随包 Go 预计算快照；时间戳为版本封存时间，不参与输入哈希"
+  },
+  "version": "13.0.0",
+  "httpsAttributes": [],
+  "httpsScripts": []
+}
