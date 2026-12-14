@@ -1,7 +1,7 @@
 {
-  "dataset": "ZmRA3_Mutation_Benchmark_v9",
+  "dataset": "ZmRA3_Mutation_Benchmark_Dev30",
   "uniprot": "Q1W5S8",
-  "count": 22,
+  "count": 30,
   "records": [
     {
       "mutation": "D108A",
@@ -288,6 +288,112 @@
       "plddt": 93.31,
       "conservation": 0.636,
       "provenance": "Solvent-exposed surface Lys275 (CN10=7, 20.42 Å to T6P)"
+    },
+    {
+      "mutation": "V133D",
+      "position": 133,
+      "wildType": "V",
+      "mutant": "D",
+      "expectedClass": "Core_Destabilizing",
+      "severityTier": 3,
+      "cn10": 25,
+      "pocketDistAng": 19.43,
+      "plddt": 98.2,
+      "conservation": 0.89,
+      "provenance": "Buried beta-strand hydrophobic core Val->Asp charge burial"
+    },
+    {
+      "mutation": "L162P",
+      "position": 162,
+      "wildType": "L",
+      "mutant": "P",
+      "expectedClass": "Core_Destabilizing",
+      "severityTier": 3,
+      "cn10": 23,
+      "pocketDistAng": 19.96,
+      "plddt": 96.2,
+      "conservation": 1.0,
+      "provenance": "Buried alpha-helix invariant Leu->Pro helix breaker"
+    },
+    {
+      "mutation": "S68E",
+      "position": 68,
+      "wildType": "S",
+      "mutant": "E",
+      "expectedClass": "Decoupled_Editing_Target",
+      "severityTier": 0,
+      "cn10": 9,
+      "pocketDistAng": 15.9,
+      "plddt": 41.1,
+      "conservation": 0.55,
+      "provenance": "Alternative phosphomimetic Glu at N-term IDR MAPK/CDK S-P site"
+    },
+    {
+      "mutation": "E127Q",
+      "position": 127,
+      "wildType": "E",
+      "mutant": "Q",
+      "expectedClass": "Moderate_or_Neutral",
+      "severityTier": 1,
+      "cn10": 10,
+      "pocketDistAng": 20.31,
+      "plddt": 97.3,
+      "conservation": 0.61,
+      "provenance": "Solvent-exposed surface helix conservative Glu->Gln"
+    },
+    {
+      "mutation": "E199D",
+      "position": 199,
+      "wildType": "E",
+      "mutant": "D",
+      "expectedClass": "Moderate_or_Neutral",
+      "severityTier": 1,
+      "cn10": 11,
+      "pocketDistAng": 23.94,
+      "plddt": 94.6,
+      "conservation": 0.65,
+      "provenance": "Exposed surface loop conservative Glu->Asp"
+    },
+    {
+      "mutation": "S217T",
+      "position": 217,
+      "wildType": "S",
+      "mutant": "T",
+      "expectedClass": "Moderate_or_Neutral",
+      "severityTier": 1,
+      "cn10": 10,
+      "pocketDistAng": 23.58,
+      "plddt": 94.5,
+      "conservation": 0.55,
+      "provenance": "Solvent-exposed surface Ser->Thr control"
+    },
+    {
+      "mutation": "R254K",
+      "position": 254,
+      "wildType": "R",
+      "mutant": "K",
+      "expectedClass": "Moderate_or_Neutral",
+      "severityTier": 1,
+      "cn10": 10,
+      "pocketDistAng": 24.66,
+      "plddt": 96.4,
+      "conservation": 0.61,
+      "provenance": "Surface charge-preserving Arg->Lys control"
+    },
+    {
+      "mutation": "E255Q",
+      "position": 255,
+      "wildType": "E",
+      "mutant": "Q",
+      "expectedClass": "Moderate_or_Neutral",
+      "severityTier": 1,
+      "cn10": 10,
+      "pocketDistAng": 25.84,
+      "plddt": 95.6,
+      "conservation": 0.51,
+      "provenance": "Solvent-exposed surface Glu->Gln control"
     }
-  ]
+  ],
+  "split": "dev",
+  "usage": "train-fit / model-development only; in-sample metrics are not evidence of holdout generalization"
 }

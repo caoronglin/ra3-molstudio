@@ -37,3 +37,9 @@ func TestEvaluateMutationsV3(t *testing.T) {
 		t.Fatalf("expected S68D ranked first under balanced weights, got %+v", ranked)
 	}
 }
+
+func TestBLOSUMOrderExposedForGeneratedAssets(t *testing.T) {
+	if BLOSUMOrderForWeb() != "ARNDCQEGHILKMFPSTWYV" {
+		t.Fatalf("unexpected amino-acid order: %s", BLOSUMOrderForWeb())
+	}
+}

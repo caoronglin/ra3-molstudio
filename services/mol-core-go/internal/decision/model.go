@@ -52,6 +52,9 @@ func GranthamDistance(wt, mt byte) float64 {
 // Standard NCBI BLOSUM62 evolutionary log-odds matrix (order: ARNDCQEGHILKMFPSTWYV).
 const blosumOrder = "ARNDCQEGHILKMFPSTWYV"
 
+// BLOSUMOrderForWeb exposes the canonical amino-acid order for generated assets.
+func BLOSUMOrderForWeb() string { return blosumOrder }
+
 var blosum62Rows = [20][20]int{
 	{4, -1, -2, -2, 0, -1, -1, 0, -2, -1, -1, -1, -1, -2, -1, 1, 0, -3, -2, 0},
 	{-1, 5, 0, -2, -3, 1, 0, -2, 0, -3, -2, 2, -1, -3, -2, -1, -1, -3, -2, -3},
@@ -94,14 +97,20 @@ type MutationInput struct {
 	DeltaCharge   float64 `json:"deltaCharge"`
 	InIDR         bool    `json:"inIdr"`
 	InNLS         bool    `json:"inNls"`
+	// PLDDT must be supplied by the caller for non-Q1W5S8 structures. A nil
+	// value makes confidence explicitly unavailable instead of borrowing the
+	// ZmRA3 AlphaFold B-factor.
+	PLDDT *float64 `json:"plddt,omitempty"`
 }
 
 type MutationDecision struct {
 	Mutation             string  `json:"mutation"`
+	DescriptorSource     string  `json:"descriptorSource"`
 	Position             int     `json:"position"`
 	BLOSUM62             int     `json:"blosum62"`
 	GranthamDist         float64 `json:"granthamDist"`
 	Confidence           float64 `json:"confidence"`
+	ConfidenceAvailable  bool    `json:"confidenceAvailable"`
 	DeltaVolumeA3        float64 `json:"deltaVolumeA3"`
 	DeltaHydro           float64 `json:"deltaHydro"`
 	DeltaCharge          float64 `json:"deltaCharge"`
@@ -176,6 +185,16 @@ func ParseMutationCode(code string) (wt byte, pos int, mt byte, err error) {
 }
 
 func EvaluateAnyMutation(code string, cn10 int, pocketDist, cons float64, inIDR, inNLS bool) (MutationDecision, error) {
+	return evaluateAnyMutation(code, cn10, pocketDist, cons, inIDR, inNLS, nil)
+}
+
+// EvaluateAnyMutationWithPLDDT is the explicit-input form used by the HTTP
+// API. plddt=nil means unavailable, never a silent ZmRA3 default.
+func EvaluateAnyMutationWithPLDDT(code string, cn10 int, pocketDist, cons float64, inIDR, inNLS bool, plddt *float64) (MutationDecision, error) {
+	return evaluateAnyMutation(code, cn10, pocketDist, cons, inIDR, inNLS, plddt)
+}
+
+func evaluateAnyMutation(code string, cn10 int, pocketDist, cons float64, inIDR, inNLS bool, plddt *float64) (MutationDecision, error) {
 	wt, pos, mt, err := ParseMutationCode(code)
 	if err != nil {
 		return MutationDecision{}, err
@@ -191,6 +210,7 @@ func EvaluateAnyMutation(code string, cn10 int, pocketDist, cons float64, inIDR,
 		DeltaCharge:   math.Round((p2.Charge-p1.Charge)*10) / 10,
 		InIDR:         inIDR,
 		InNLS:         inNLS,
+		PLDDT:         plddt,
 	}
 	res := EvaluateMutation(in)
 	res.Position = pos
@@ -199,7 +219,7 @@ func EvaluateAnyMutation(code string, cn10 int, pocketDist, cons float64, inIDR,
 
 // EvaluateZmRA3Mutation automatically populates exact AF-Q1W5S8.pdb & ClustalO descriptors for pos 1..361.
 func EvaluateZmRA3Mutation(code string) (MutationDecision, error) {
-	_, pos, _, err := ParseMutationCode(code)
+	wt, pos, _, err := ParseMutationCode(code)
 	if err != nil {
 		return MutationDecision{}, err
 	}
@@ -207,7 +227,15 @@ func EvaluateZmRA3Mutation(code string) (MutationDecision, error) {
 		return MutationDecision{}, fmt.Errorf("position %d out of ZmRA3 range [1..361]", pos)
 	}
 	site := ZmRA3RealProfile[pos]
-	return EvaluateAnyMutation(code, site.CN10, site.PocketDistAng, site.Conservation, pos <= 95, pos >= 350 && pos <= 356)
+	if site.AA != wt {
+		return MutationDecision{}, fmt.Errorf("wild-type residue mismatch for %s: Q1W5S8 position %d is %c, not %c", code, pos, site.AA, wt)
+	}
+	plddt := site.PLDDT
+	res, err := EvaluateAnyMutationWithPLDDT(code, site.CN10, site.PocketDistAng, site.Conservation, pos <= 95, pos >= 350 && pos <= 356, &plddt)
+	if err == nil {
+		res.DescriptorSource = ZmRA3ConservationSource
+	}
+	return res, err
 }
 
 // isCanonicalCatalyticSite checks HAD Motif I (108-112 DYDGT), Motif II (146), Motif III (278), Motif IV (304/308).
@@ -215,7 +243,7 @@ func isCanonicalCatalyticSite(pos int) bool {
 	return (pos >= 108 && pos <= 112) || pos == 146 || pos == 278 || pos == 304 || pos == 308
 }
 
-// EvaluateMutation runs the v9.0 calibrated biophysical + evolutionary (BLOSUM62 + Grantham + smooth cavity attenuation) decision model.
+// EvaluateMutation runs the calibrated biophysical + evolutionary (BLOSUM62 + Grantham + smooth cavity attenuation) decision model.
 func EvaluateMutation(in MutationInput) MutationDecision {
 	code := strings.ToUpper(strings.TrimSpace(in.Mutation))
 	wt, pos, mt, parseErr := ParseMutationCode(code)
@@ -292,13 +320,15 @@ func EvaluateMutation(in MutationInput) MutationDecision {
 	}
 	decouple := clamp((100.0-foldRisk)*0.52+(100.0-catProb)*0.30+bonus, 2, 98)
 
-	// Model confidence grounded in structural pLDDT & motif annotation
-	conf := 0.86
-	if pos >= 1 && pos <= 361 {
-		plddt := ZmRA3RealProfile[pos].PLDDT
-		if plddt >= 90 {
+	// Model confidence is available only when the caller supplied a real
+	// per-residue pLDDT/B-factor. There is deliberately no 0.86/85 fallback.
+	conf := 0.0
+	confAvailable := false
+	if in.PLDDT != nil && *in.PLDDT > 0 {
+		confAvailable = true
+		if *in.PLDDT >= 90 {
 			conf = 0.95
-		} else if plddt >= 70 {
+		} else if *in.PLDDT >= 70 {
 			conf = 0.88
 		} else {
 			conf = 0.82
@@ -341,7 +371,7 @@ func EvaluateMutation(in MutationInput) MutationDecision {
 	}
 	mjDDG := math.Round((effBurial*(math.Abs(mjScale[mt]-mjScale[wt])*1.65+math.Max(0, mjScale[mt]-mjScale[wt])*0.95)+math.Abs(in.DeltaVolumeA3)*0.016*effBurial)*100) / 100
 	ddgSigma := 0.38
-	if in.InIDR || conf < 0.85 {
+	if in.InIDR || !confAvailable || conf < 0.85 {
 		ddgSigma = 0.72
 	} else if foldRisk >= 45 && foldRisk < 70 {
 		ddgSigma = 0.55
@@ -349,10 +379,12 @@ func EvaluateMutation(in MutationInput) MutationDecision {
 
 	return MutationDecision{
 		Mutation:             code,
+		DescriptorSource:     "caller-supplied-descriptors",
 		Position:             pos,
 		BLOSUM62:             b62,
 		GranthamDist:         gDist,
 		Confidence:           conf,
+		ConfidenceAvailable:  confAvailable,
 		DeltaVolumeA3:        in.DeltaVolumeA3,
 		DeltaHydro:           in.DeltaHydro,
 		DeltaCharge:          in.DeltaCharge,
@@ -393,10 +425,13 @@ func ScanZmRA3Profile() []ResidueProfilePoint {
 		if site.AA == 'A' {
 			probeMut = 'T'
 		}
-		res, _ := EvaluateAnyMutation(
+		res, err := EvaluateAnyMutation(
 			fmt.Sprintf("%c%d%c", site.AA, pos, probeMut),
 			site.CN10, site.PocketDistAng, site.Conservation, inIDR, inNLS,
 		)
+		if err != nil {
+			continue
+		}
 		out = append(out, ResidueProfilePoint{
 			Position:            pos,
 			WildType:            string(site.AA),

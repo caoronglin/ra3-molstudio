@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "generator": "scripts/gen_zmra3_profile",
+  "deterministic": true,
+  "inputSha256": {
+    "services/mol-core-go/internal/apiserver/data/AF-Q1W5S8.pdb": "db605de7c8bde6be98990b8c854ca5c60fdd94f21f77d26946c72c040a3ab701",
+    "services/mol-core-go/internal/decision/testdata/T6P_legacy_ref.pdb": "453e0f362a8f2eb5a5a8702cf9a20cbee7170f02a1abcd3de5ec21c26cf3d9aa",
+    "services/mol-core-go/internal/decision/testdata/conservation_estimated.tsv": "80d5475f6d026c49f78bc32ba0918d841fbadb43891845c6786e9f6b87be829e"
+  },
+  "algorithms": {
+    "cn10": "count of other Cα atoms with Euclidean distance \u003c= 10.0 Å",
+    "conservation": "read from conservation_estimated.tsv; NOT computed from an MSA",
+    "plddt": "PDB B-factor field of the Cα atom (AlphaFold pLDDT); rounded to 0.01",
+    "pocketDistAng": "Euclidean Cα distance to the unweighted centroid of all atoms in T6P_legacy_ref.pdb; rounded to 0.01 Å",
+    "sequence": "one-letter amino acid from each ATOM Cα residue, ascending PDB residue number"
+  },
+  "conservationStatus": "estimated-legacy",
+  "residueCount": 361,
+  "t6pAtomCount": 36
+}

@@ -1,14 +1,20 @@
 package auth
 
 import (
+	"crypto"
+	"crypto/ecdsa"
+	"crypto/elliptic"
 	"crypto/hmac"
 	"crypto/rand"
+	"crypto/rsa"
 	"crypto/sha256"
+	"crypto/subtle"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
+	"math/big"
 	"net/http"
 	"net/url"
 	"strings"
@@ -19,13 +25,16 @@ import (
 // OIDCConfig configures standard OpenID Connect 1.0 (Authorization Code + PKCE S256).
 // When Enabled is false (e.g. local MyGo desktop), the app runs in zero-login local researcher mode.
 type OIDCConfig struct {
-	Enabled      bool   `json:"oidcEnabled"`
-	Issuer       string `json:"issuer"`
-	ClientID     string `json:"clientId"`
-	ClientSecret string `json:"-"`
-	RedirectURI  string `json:"redirectUri"`
-	Scopes       string `json:"scopes"`
-	SessionKey   string `json:"-"`
+	Enabled        bool   `json:"oidcEnabled"`
+	Issuer         string `json:"issuer"`
+	ClientID       string `json:"clientId"`
+	ClientSecret   string `json:"-"`
+	RedirectURI    string `json:"redirectUri"`
+	Scopes         string `json:"scopes"`
+	SessionKey     string `json:"-"`
+	JWKSURI        string `json:"jwksUri,omitempty"`
+	SecureCookie   bool   `json:"secureCookie"`
+	SandboxEnabled bool   `json:"sandboxEnabled"`
 }
 
 // DiscoveryDoc represents the subset of /.well-known/openid-configuration needed for OIDC 1.0.
@@ -63,6 +72,11 @@ type Manager struct {
 	disc    *DiscoveryDoc
 	pending map[string]pendingAuth
 	client  *http.Client
+
+	jwksMu      sync.Mutex
+	jwksKeys    map[string]jwkKey
+	jwksFetched time.Time
+	jwksLastURI string
 }
 
 const SessionCookieName = "ra3_oidc_session"
@@ -73,13 +87,16 @@ func NewManager(cfg OIDCConfig) *Manager {
 	}
 	if strings.TrimSpace(cfg.SessionKey) == "" {
 		buf := make([]byte, 32)
-		_, _ = rand.Read(buf)
+		if _, err := rand.Read(buf); err != nil {
+			panic("crypto/rand unavailable: " + err.Error())
+		}
 		cfg.SessionKey = base64.RawURLEncoding.EncodeToString(buf)
 	}
 	return &Manager{
-		cfg:     cfg,
-		pending: make(map[string]pendingAuth),
-		client:  &http.Client{Timeout: 12 * time.Second},
+		cfg:      cfg,
+		pending:  make(map[string]pendingAuth),
+		client:   &http.Client{Timeout: 12 * time.Second},
+		jwksKeys: make(map[string]jwkKey),
 	}
 }
 
@@ -106,7 +123,9 @@ func LocalUser() UserClaims {
 
 func randomToken(nBytes int) string {
 	b := make([]byte, nBytes)
-	_, _ = rand.Read(b)
+	if _, err := rand.Read(b); err != nil {
+		panic("crypto/rand unavailable: " + err.Error())
+	}
 	return base64.RawURLEncoding.EncodeToString(b)
 }
 
@@ -229,59 +248,83 @@ func (m *Manager) ExchangeCode(state, code string) (UserClaims, error) {
 	if tokResp.IDToken == "" {
 		return UserClaims{}, errors.New("missing id_token in token response")
 	}
-	claims, nonce, err := ParseIDTokenClaims(tokResp.IDToken)
+	expectedIssuer := strings.TrimRight(strings.TrimSpace(doc.Issuer), "/")
+	if expectedIssuer == "" {
+		expectedIssuer = strings.TrimRight(strings.TrimSpace(cfg.Issuer), "/")
+	}
+	jwksURI := doc.JWKSURI
+	if strings.TrimSpace(cfg.JWKSURI) != "" {
+		jwksURI = cfg.JWKSURI
+	}
+	claims, err := m.verifyIDTokenAt(tokResp.IDToken, expectedIssuer, cfg.ClientID, pend.Nonce, jwksURI)
 	if err != nil {
 		return UserClaims{}, err
 	}
 	if claims.Sub == "" {
 		return UserClaims{}, errors.New("id_token missing sub claim")
 	}
-	if claims.Exp > 0 && time.Now().Unix() > claims.Exp {
-		return UserClaims{}, errors.New("id_token expired")
-	}
-	if cfg.ClientID != "" && claims.Aud != "" && claims.Aud != cfg.ClientID {
-		return UserClaims{}, errors.New("id_token audience mismatch")
-	}
-	if nonce != "" && pend.Nonce != "" && nonce != pend.Nonce {
-		return UserClaims{}, errors.New("id_token nonce mismatch")
-	}
 	claims.Mode = "oidc"
 	return claims, nil
 }
 
-// ParseIDTokenClaims decodes the payload of a standard JWT ID Token.
-func ParseIDTokenClaims(idToken string) (UserClaims, string, error) {
+// VerifyIDToken validates signature, alg/kid allowlist, issuer, audience,
+// expiration and nonce using the issuer's JWKS. It is safe to call directly
+// from tests and custom grant flows.
+func (m *Manager) VerifyIDToken(idToken, expectedNonce string) (UserClaims, error) {
+	cfg := m.Config()
+	doc, err := m.Discover()
+	if err != nil {
+		return UserClaims{}, err
+	}
+	issuer := strings.TrimRight(strings.TrimSpace(doc.Issuer), "/")
+	if issuer == "" {
+		issuer = strings.TrimRight(strings.TrimSpace(cfg.Issuer), "/")
+	}
+	return m.verifyIDTokenAt(idToken, issuer, cfg.ClientID, expectedNonce, doc.JWKSURI)
+}
+
+type idTokenPayload struct {
+	Sub     string `json:"sub"`
+	Name    string `json:"name"`
+	Email   string `json:"email"`
+	Picture string `json:"picture"`
+	Iss     string `json:"iss"`
+	Aud     any    `json:"aud"`
+	Iat     int64  `json:"iat"`
+	Exp     int64  `json:"exp"`
+	Nonce   string `json:"nonce"`
+}
+
+func decodeIDTokenPayload(idToken string) (header map[string]any, payload idTokenPayload, signingInput, signature string, err error) {
 	parts := strings.Split(idToken, ".")
-	if len(parts) != 3 {
-		return UserClaims{}, "", errors.New("malformed JWT id_token")
+	if len(parts) != 3 || parts[0] == "" || parts[1] == "" {
+		return nil, payload, "", "", errors.New("malformed JWT id_token")
+	}
+	headerRaw, err := base64.RawURLEncoding.DecodeString(parts[0])
+	if err != nil {
+		return nil, payload, "", "", fmt.Errorf("decode id_token header: %w", err)
+	}
+	if err := json.Unmarshal(headerRaw, &header); err != nil {
+		return nil, payload, "", "", fmt.Errorf("parse id_token header: %w", err)
 	}
 	raw, err := base64.RawURLEncoding.DecodeString(parts[1])
 	if err != nil {
-		return UserClaims{}, "", fmt.Errorf("decode id_token payload: %w", err)
-	}
-	var payload struct {
-		Sub     string `json:"sub"`
-		Name    string `json:"name"`
-		Email   string `json:"email"`
-		Picture string `json:"picture"`
-		Iss     string `json:"iss"`
-		Aud     any    `json:"aud"`
-		Iat     int64  `json:"iat"`
-		Exp     int64  `json:"exp"`
-		Nonce   string `json:"nonce"`
+		return nil, payload, "", "", fmt.Errorf("decode id_token payload: %w", err)
 	}
 	if err := json.Unmarshal(raw, &payload); err != nil {
+		return nil, payload, "", "", fmt.Errorf("parse id_token payload: %w", err)
+	}
+	return header, payload, parts[0] + "." + parts[1], parts[2], nil
+}
+
+// ParseIDTokenClaims decodes but DOES NOT verify an ID token. Callers handling
+// authentication must use VerifyIDToken / ExchangeCode instead.
+func ParseIDTokenClaims(idToken string) (UserClaims, string, error) {
+	_, payload, _, _, err := decodeIDTokenPayload(idToken)
+	if err != nil {
 		return UserClaims{}, "", err
 	}
-	audStr := ""
-	switch v := payload.Aud.(type) {
-	case string:
-		audStr = v
-	case []any:
-		if len(v) > 0 {
-			audStr, _ = v[0].(string)
-		}
-	}
+	audStr := primaryAudience(payload.Aud)
 	if payload.Name == "" {
 		payload.Name = payload.Email
 	}
@@ -295,6 +338,234 @@ func ParseIDTokenClaims(idToken string) (UserClaims, string, error) {
 		Iat:     payload.Iat,
 		Exp:     payload.Exp,
 	}, payload.Nonce, nil
+}
+
+func audiences(aud any) []string {
+	switch v := aud.(type) {
+	case string:
+		return []string{v}
+	case []any:
+		out := make([]string, 0, len(v))
+		for _, item := range v {
+			if s, ok := item.(string); ok {
+				out = append(out, s)
+			}
+		}
+		return out
+	case []string:
+		return v
+	default:
+		return nil
+	}
+}
+
+func primaryAudience(aud any) string {
+	all := audiences(aud)
+	if len(all) > 0 {
+		return all[0]
+	}
+	return ""
+}
+
+func (m *Manager) verifyIDTokenAt(idToken, expectedIssuer, clientID, expectedNonce, jwksURI string) (UserClaims, error) {
+	header, payload, signingInput, sigB64, err := decodeIDTokenPayload(idToken)
+	if err != nil {
+		return UserClaims{}, err
+	}
+	alg, _ := header["alg"].(string)
+	kid, _ := header["kid"].(string)
+	if alg != "RS256" && alg != "ES256" {
+		return UserClaims{}, fmt.Errorf("id_token alg %q is not allowed (want RS256 or ES256)", alg)
+	}
+	if strings.TrimSpace(kid) == "" {
+		return UserClaims{}, errors.New("id_token header missing kid")
+	}
+	if payload.Iss == "" || strings.TrimRight(payload.Iss, "/") != strings.TrimRight(expectedIssuer, "/") {
+		return UserClaims{}, fmt.Errorf("id_token issuer mismatch: got %q want %q", payload.Iss, expectedIssuer)
+	}
+	if payload.Exp == 0 {
+		return UserClaims{}, errors.New("id_token missing exp")
+	}
+	now := time.Now().Unix()
+	if now > payload.Exp+30 { // 30s clock-skew leeway
+		return UserClaims{}, errors.New("id_token expired")
+	}
+	if payload.Iat > now+300 {
+		return UserClaims{}, errors.New("id_token issued in the future")
+	}
+	aud := audiences(payload.Aud)
+	if clientID != "" {
+		found := false
+		for _, a := range aud {
+			if a == clientID {
+				found = true
+				break
+			}
+		}
+		if !found {
+			return UserClaims{}, errors.New("id_token audience mismatch")
+		}
+	} else if len(aud) == 0 {
+		return UserClaims{}, errors.New("id_token missing aud")
+	}
+	if expectedNonce != "" {
+		if payload.Nonce == "" {
+			return UserClaims{}, errors.New("id_token missing nonce")
+		}
+		if subtle.ConstantTimeCompare([]byte(payload.Nonce), []byte(expectedNonce)) != 1 {
+			return UserClaims{}, errors.New("id_token nonce mismatch")
+		}
+	}
+	if strings.TrimSpace(jwksURI) == "" {
+		return UserClaims{}, errors.New("OIDC discovery document has no jwks_uri")
+	}
+	sig, err := base64.RawURLEncoding.DecodeString(sigB64)
+	if err != nil {
+		return UserClaims{}, errors.New("id_token signature is not valid base64url")
+	}
+	key, err := m.lookupJWK(jwksURI, kid, false)
+	if err != nil {
+		return UserClaims{}, err
+	}
+	sum := sha256.Sum256([]byte(signingInput))
+	switch alg {
+	case "RS256":
+		rsaKey, ok := key.public.(*rsa.PublicKey)
+		if !ok {
+			return UserClaims{}, errors.New("JWK kid is not an RSA key")
+		}
+		if err := rsa.VerifyPKCS1v15(rsaKey, crypto.SHA256, sum[:], sig); err != nil {
+			// A rotated key may have been published after the cache fetch.
+			if refreshed, refreshErr := m.lookupJWK(jwksURI, kid, true); refreshErr == nil {
+				if rsaKey, ok := refreshed.public.(*rsa.PublicKey); ok {
+					if err2 := rsa.VerifyPKCS1v15(rsaKey, crypto.SHA256, sum[:], sig); err2 == nil {
+						goto verified
+					}
+				}
+			}
+			return UserClaims{}, errors.New("id_token RSA signature verification failed")
+		}
+	case "ES256":
+		ecKey, ok := key.public.(*ecdsa.PublicKey)
+		if !ok {
+			return UserClaims{}, errors.New("JWK kid is not an EC P-256 key")
+		}
+		if len(sig) != 64 {
+			return UserClaims{}, errors.New("ES256 signature must be 64 raw bytes")
+		}
+		r := new(big.Int).SetBytes(sig[:32])
+		s := new(big.Int).SetBytes(sig[32:])
+		if !ecdsa.Verify(ecKey, sum[:], r, s) {
+			if refreshed, refreshErr := m.lookupJWK(jwksURI, kid, true); refreshErr == nil {
+				if ecKey, ok := refreshed.public.(*ecdsa.PublicKey); ok {
+					if ecdsa.Verify(ecKey, sum[:], r, s) {
+						goto verified
+					}
+				}
+			}
+			return UserClaims{}, errors.New("id_token ECDSA signature verification failed")
+		}
+	}
+verified:
+	if payload.Name == "" {
+		payload.Name = payload.Email
+	}
+	return UserClaims{
+		Sub:     payload.Sub,
+		Name:    payload.Name,
+		Email:   payload.Email,
+		Picture: payload.Picture,
+		Iss:     payload.Iss,
+		Aud:     primaryAudience(payload.Aud),
+		Iat:     payload.Iat,
+		Exp:     payload.Exp,
+	}, nil
+}
+
+type jwkKey struct {
+	kid    string
+	alg    string
+	public any
+}
+
+type jwksDocument struct {
+	Keys []struct {
+		Kty string `json:"kty"`
+		Kid string `json:"kid"`
+		Use string `json:"use"`
+		Alg string `json:"alg"`
+		N   string `json:"n"`
+		E   string `json:"e"`
+		Crv string `json:"crv"`
+		X   string `json:"x"`
+		Y   string `json:"y"`
+	} `json:"keys"`
+}
+
+func (m *Manager) lookupJWK(jwksURI, kid string, forceRefresh bool) (jwkKey, error) {
+	m.jwksMu.Lock()
+	defer m.jwksMu.Unlock()
+	if !forceRefresh && m.jwksLastURI == jwksURI && time.Since(m.jwksFetched) < time.Hour {
+		if k, ok := m.jwksKeys[kid]; ok {
+			return k, nil
+		}
+	}
+	resp, err := m.client.Get(jwksURI)
+	if err != nil {
+		return jwkKey{}, fmt.Errorf("fetch JWKS: %w", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return jwkKey{}, fmt.Errorf("JWKS endpoint returned HTTP %d", resp.StatusCode)
+	}
+	var doc jwksDocument
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&doc); err != nil {
+		return jwkKey{}, fmt.Errorf("parse JWKS: %w", err)
+	}
+	keys := make(map[string]jwkKey, len(doc.Keys))
+	for _, jwk := range doc.Keys {
+		if jwk.Kid == "" {
+			continue
+		}
+		switch jwk.Kty {
+		case "RSA":
+			nBytes, errN := base64.RawURLEncoding.DecodeString(jwk.N)
+			eBytes, errE := base64.RawURLEncoding.DecodeString(jwk.E)
+			if errN != nil || errE != nil || len(eBytes) == 0 {
+				continue
+			}
+			e := 0
+			for _, b := range eBytes {
+				e = e<<8 + int(b)
+			}
+			if e <= 0 {
+				continue
+			}
+			keys[jwk.Kid] = jwkKey{kid: jwk.Kid, alg: jwk.Alg, public: &rsa.PublicKey{N: new(big.Int).SetBytes(nBytes), E: e}}
+		case "EC":
+			if jwk.Crv != "P-256" {
+				continue
+			}
+			xB, errX := base64.RawURLEncoding.DecodeString(jwk.X)
+			yB, errY := base64.RawURLEncoding.DecodeString(jwk.Y)
+			if errX != nil || errY != nil {
+				continue
+			}
+			pub := &ecdsa.PublicKey{Curve: elliptic.P256(), X: new(big.Int).SetBytes(xB), Y: new(big.Int).SetBytes(yB)}
+			if !elliptic.P256().IsOnCurve(pub.X, pub.Y) {
+				continue
+			}
+			keys[jwk.Kid] = jwkKey{kid: jwk.Kid, alg: jwk.Alg, public: pub}
+		}
+	}
+	m.jwksKeys = keys
+	m.jwksFetched = time.Now()
+	m.jwksLastURI = jwksURI
+	k, ok := keys[kid]
+	if !ok {
+		return jwkKey{}, fmt.Errorf("id_token kid %q not found in JWKS", kid)
+	}
+	return k, nil
 }
 
 // SignSession signs an OIDC UserClaims payload as a compact HS256 JWT for HttpOnly session cookies.
@@ -314,7 +585,9 @@ func (m *Manager) SignSession(claims UserClaims) (string, error) {
 	body := base64.RawURLEncoding.EncodeToString(bodyBytes)
 	signing := hdr + "." + body
 	mac := hmac.New(sha256.New, []byte(m.cfg.SessionKey))
-	_, _ = mac.Write([]byte(signing))
+	if _, err := mac.Write([]byte(signing)); err != nil {
+		panic("HMAC write failed: " + err.Error())
+	}
 	sig := base64.RawURLEncoding.EncodeToString(mac.Sum(nil))
 	return signing + "." + sig, nil
 }
@@ -327,7 +600,9 @@ func (m *Manager) VerifySession(token string) (UserClaims, error) {
 	}
 	signing := parts[0] + "." + parts[1]
 	mac := hmac.New(sha256.New, []byte(m.cfg.SessionKey))
-	_, _ = mac.Write([]byte(signing))
+	if _, err := mac.Write([]byte(signing)); err != nil {
+		panic("HMAC write failed: " + err.Error())
+	}
 	expected := base64.RawURLEncoding.EncodeToString(mac.Sum(nil))
 	if !hmac.Equal([]byte(expected), []byte(parts[2])) {
 		return UserClaims{}, errors.New("invalid session signature")

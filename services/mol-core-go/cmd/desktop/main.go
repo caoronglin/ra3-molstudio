@@ -2,6 +2,7 @@ package main
 
 import (
 	_ "embed"
+	"errors"
 	"flag"
 	"fmt"
 	"log"
@@ -16,6 +17,7 @@ import (
 
 	"ra3-molstudio/services/mol-core-go/internal/apiserver"
 	"ra3-molstudio/services/mol-core-go/internal/auth"
+	"ra3-molstudio/services/mol-core-go/internal/version"
 	"ra3-molstudio/services/mol-core-go/internal/workspace"
 )
 
@@ -52,7 +54,12 @@ func (a *DesktopApp) refreshLocal() {
 	sub := auth.LocalUser().Sub
 	a.list, a.activeProjID = a.projects.ListForUser(sub)
 	if a.activeProjID != "" {
-		a.items, _ = a.projects.ListItems(sub, a.activeProjID)
+		items, err := a.projects.ListItems(sub, a.activeProjID)
+		if err != nil {
+			a.statusMsg = "读取项目记录失败: " + err.Error()
+		} else {
+			a.items = items
+		}
 	}
 }
 
@@ -77,7 +84,7 @@ func (a *DesktopApp) openWorkbench(pathOrHash string) {
 		return
 	}
 	a.workbenchWin = mygo.NewWindow(mygo.WindowOptions{
-		Title:           "RA3·MolStudio v9.0",
+		Title:           "RA3·MolStudio " + version.String,
 		URL:             url,
 		Width:           1400,
 		Height:          880,
@@ -93,7 +100,7 @@ func (a *DesktopApp) View(c *ui.Context) {
 	ui.Column(c).Fill().Padding(20).Gap(12).Children(func() {
 		ui.Row(c).Background(ui.Hex("#ffffff")).Padding(14).Gap(12).Children(func() {
 			ui.Column(c).Gap(2).Children(func() {
-				ui.Text(c, "RA3·MolStudio v9.0").FontSize(19).Bold()
+				ui.Text(c, "RA3·MolStudio "+version.String).FontSize(19).Bold()
 				ui.Text(c, "纯 Go 零 CGO · 本地免登录 / 远程 OIDC").FontSize(12)
 			})
 			ui.Spacer(c)
@@ -216,7 +223,9 @@ func main() {
 	go func() {
 		authMgr := auth.NewManager(auth.OIDCConfig{Enabled: false})
 		srv := &http.Server{Handler: apiserver.New(authMgr, projects, embeddedUI, "mygo-local-desktop").Handler()}
-		_ = srv.Serve(ln)
+		if err := srv.Serve(ln); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			log.Printf("local desktop HTTP server stopped: %v", err)
+		}
 	}()
 
 	app := NewDesktopApp(projects, localURL)
@@ -245,7 +254,7 @@ func main() {
 			return
 		}
 		mygo.NewWindow(mygo.WindowOptions{
-			Title:           "RA3·MolStudio v9.0",
+			Title:           "RA3·MolStudio " + version.String,
 			Width:           940,
 			Height:          620,
 			MinWidth:        760,

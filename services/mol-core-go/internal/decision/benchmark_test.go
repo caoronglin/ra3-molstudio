@@ -65,8 +65,8 @@ func spearmanRho(x, y []float64) float64 {
 	return num / math.Sqrt(dx2*dy2)
 }
 
-func TestDecisionModelV9BenchmarkDataset(t *testing.T) {
-	raw, err := os.ReadFile("../../../../datasets/zmra3_mutation_benchmark_v9.json")
+func TestDecisionModelDev22BenchmarkDataset(t *testing.T) {
+	raw, err := os.ReadFile("../../../../datasets/zmra3_mutation_benchmark_dev22.json")
 	if err != nil {
 		t.Fatalf("read benchmark dataset failed: %v", err)
 	}
@@ -123,7 +123,7 @@ func TestDecisionModelV9BenchmarkDataset(t *testing.T) {
 	}
 	macroF1 /= float64(len(classes))
 	rho := spearmanRho(predRisks, trueSev)
-	t.Logf("BENCHMARK SUMMARY (n=%d): Accuracy=%.1f%% Macro-F1=%.3f Spearman-rho=%.3f", len(bf.Records), acc*100, macroF1, rho)
+	t.Logf("DEV-ONLY TRAIN-FIT BENCHMARK SUMMARY (n=%d, not for holdout conclusions): Accuracy=%.1f%% Macro-F1=%.3f Spearman-rho=%.3f", len(bf.Records), acc*100, macroF1, rho)
 
 	if acc < 0.85 {
 		t.Fatalf("benchmark accuracy %.1f%% below 85%% gate", acc*100)
@@ -133,18 +133,17 @@ func TestDecisionModelV9BenchmarkDataset(t *testing.T) {
 	}
 }
 
-
-func TestDecisionModelV11BenchmarkDataset(t *testing.T) {
-	raw, err := os.ReadFile("../../../../datasets/zmra3_mutation_benchmark_v11.json")
+func TestDecisionModelDev30BenchmarkDataset(t *testing.T) {
+	raw, err := os.ReadFile("../../../../datasets/zmra3_mutation_benchmark_dev30.json")
 	if err != nil {
-		t.Fatalf("read v11 benchmark dataset failed: %v", err)
+		t.Fatalf("read dev30 benchmark dataset failed: %v", err)
 	}
 	var bf benchmarkFile
 	if err := json.Unmarshal(raw, &bf); err != nil {
-		t.Fatalf("parse v11 benchmark json failed: %v", err)
+		t.Fatalf("parse dev30 benchmark json failed: %v", err)
 	}
 	if len(bf.Records) != 30 {
-		t.Fatalf("expected 30 v11 benchmark records, got %d", len(bf.Records))
+		t.Fatalf("expected 30 dev30 benchmark records, got %d", len(bf.Records))
 	}
 	classes := []string{"Core_Destabilizing", "Catalytic_Uncoupled", "Decoupled_Editing_Target", "Moderate_or_Neutral"}
 	tp, fp, fn := map[string]int{}, map[string]int{}, map[string]int{}
@@ -156,7 +155,7 @@ func TestDecisionModelV11BenchmarkDataset(t *testing.T) {
 			t.Fatalf("EvaluateZmRA3Mutation(%s) failed: %v", rec.Mutation, err)
 		}
 		if out.DDGUncertainty <= 0 || out.ConsensusAgreement < 35 {
-			t.Fatalf("invalid v11 uncertainty/consensus on %s", rec.Mutation)
+			t.Fatalf("invalid dev30 uncertainty/consensus on %s", rec.Mutation)
 		}
 		predRisks = append(predRisks, out.FoldDestabRisk)
 		trueSev = append(trueSev, float64(rec.SeverityTier))
@@ -168,24 +167,30 @@ func TestDecisionModelV11BenchmarkDataset(t *testing.T) {
 		} else {
 			fp[out.ClassCode]++
 			fn[rec.ExpectedClass]++
-			t.Logf("V11 MISMATCH %s: got=%s expected=%s", rec.Mutation, out.ClassCode, rec.ExpectedClass)
+			t.Logf("DEV30 MISMATCH %s: got=%s expected=%s", rec.Mutation, out.ClassCode, rec.ExpectedClass)
 		}
 	}
 	acc := float64(correct) / float64(len(bf.Records))
 	macroF1 := 0.0
 	for _, c := range classes {
 		p, r, f1 := 0.0, 0.0, 0.0
-		if tp[c]+fp[c] > 0 { p = float64(tp[c]) / float64(tp[c]+fp[c]) }
-		if tp[c]+fn[c] > 0 { r = float64(tp[c]) / float64(tp[c]+fn[c]) }
-		if p+r > 0 { f1 = 2 * p * r / (p + r) }
+		if tp[c]+fp[c] > 0 {
+			p = float64(tp[c]) / float64(tp[c]+fp[c])
+		}
+		if tp[c]+fn[c] > 0 {
+			r = float64(tp[c]) / float64(tp[c]+fn[c])
+		}
+		if p+r > 0 {
+			f1 = 2 * p * r / (p + r)
+		}
 		macroF1 += f1
-		t.Logf("V11 Class %-25s: TP=%d FP=%d FN=%d F1=%.3f", c, tp[c], fp[c], fn[c], f1)
+		t.Logf("DEV30 Class %-25s: TP=%d FP=%d FN=%d F1=%.3f", c, tp[c], fp[c], fn[c], f1)
 	}
 	macroF1 /= float64(len(classes))
 	rho := spearmanRho(predRisks, trueSev)
 	mjRho := spearmanRho(ddgList, mjList)
-	t.Logf("V11 BENCHMARK SUMMARY (n=30): Accuracy=%.1f%% Macro-F1=%.3f Spearman-rho=%.3f MJ-CrossCheck-rho=%.3f", acc*100, macroF1, rho, mjRho)
+	t.Logf("DEV30 TRAIN-FIT BENCHMARK SUMMARY (n=30): Accuracy=%.1f%% Macro-F1=%.3f Spearman-rho=%.3f MJ-CrossCheck-rho=%.3f", acc*100, macroF1, rho, mjRho)
 	if acc < 0.93 || macroF1 < 0.90 || rho < 0.85 {
-		t.Fatalf("v11 benchmark below threshold: acc=%.3f f1=%.3f rho=%.3f", acc, macroF1, rho)
+		t.Fatalf("dev30 benchmark below threshold: acc=%.3f f1=%.3f rho=%.3f", acc, macroF1, rho)
 	}
 }

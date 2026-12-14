@@ -1,0 +1,1438 @@
+{
+  "dataset": "ZmRA3_External_Holdout_v1",
+  "schemaVersion": "1.0.0",
+  "split": "holdout",
+  "uniprot": "Q1W5S8",
+  "referenceLength": 361,
+  "referenceSequenceSha256": "e19f1390bca75d96a6f385074ac2781fcc7d64ca2604821662065b93356c3858",
+  "referenceSequence": "MTKHAAYSSEDVVAAVAAPAPAGRHFTSFQALKGAPLDCKKHAAVDLSASGAAVVGGGPWFESMKASSPRRAADAEHGDWMEKHPSALAQFEPLLAAAKGKQIVMFLDYDGTLSPIVEDPDRAVMSEEMREAVRRVAEHFPTAIVSGRCRDKVLNFVKLTELYYAGSHGMDIQGPAACRQPNHVQQAEAAAVHYQAASEFLPVIEEVFRTLTAKMESIAGARVEHNKYCLSVHFRCVREEEWNAVNEEVRSVLREYPNLKLTHGRKVLEIRPSIKWDKGKALEFLLKSLGYAGRNDVFPIYIGDDRTDEDAFKVLRNMGQGIGILVSKLPKETAASYSLSDPAEVKEFLRKLANKKGARQP",
+  "numbering": "Q1W5S8 361-aa sequence; residue 1 is the initiator Met; all wildType residues were programmatically checked.",
+  "n": 30,
+  "count": 30,
+  "labelDate": "2026-12-13",
+  "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+  "labelsFixedBeforeModelScores": true,
+  "modelScoresGeneratedAt": null,
+  "binaryTask": {
+    "positive": "disruptive",
+    "negative": "neutral",
+    "target": "molecular fold-and-catalytic-integrity disruption, not whole-plant branching, yield, or fitness",
+    "positiveCount": 19,
+    "negativeCount": 11,
+    "note": "Most IDR/NLS records are neutral for the folded catalytic core but may alter localization or regulation; P141S/P175S are disruptive because their TPP4 homolog evidence includes substantial partial activity loss and a developmental phenotype. See secondaryEndpoints and organismalEvidence."
+  },
+  "labelProtocol": {
+    "version": "holdout-label-protocol-v1",
+    "protocolFile": "datasets/holdout_label_protocol.md",
+    "labelDate": "2026-12-13",
+    "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+    "primaryBinaryRule": "disruptive means expected severe core destabilization, substantial catalytic impairment, or low-confidence moderate catalytic impairment explicitly marked on a Moderate_or_Neutral record; neutral means expected preservation of the folded catalytic core or a provisionally non-severe/uncertain conservative substitution. Neutral is not a claim of organismal phenotypic neutrality.",
+    "classDefinitions": {
+      "Core_Destabilizing": "Buried-core or packing substitutions expected to destabilize the HAD fold; usually severityTier 3.",
+      "Catalytic_Uncoupled": "Catalytic-motif or active-site-proximal substitutions expected to reduce catalysis while preserving the overall fold; usually severityTier 2. Uncoupled refers to possible developmental complementation, not to biochemical neutrality.",
+      "Decoupled_Editing_Target": "IDR, candidate NLS, or regulatory-surface edits expected to preserve the catalytic core while potentially changing regulation, localization, or moonlighting interactions; binary labels are assigned individually, and the two TPP4-derived surface Pro substitutions are disruptive because they combine reduced activity with developmental evidence.",
+      "Moderate_or_Neutral": "Conservative, surface, or motif-adjacent substitutions with moderate or uncertain effects; binaryLabel is assigned individually rather than mechanically from the class name."
+    },
+    "severityTier": {
+      "0": "expected negligible fold/catalytic perturbation",
+      "1": "mild local, regulatory, or uncertain non-severe perturbation",
+      "2": "plausible moderate catalytic or pocket perturbation",
+      "3": "expected severe hydrophobic-core/folding perturbation"
+    },
+    "uncertaintyPolicy": "Low-confidence and uncertain records are retained to avoid selective removal of difficult cases; report all-record metrics and a predeclared sensitivity analysis excluding labelStatus containing uncertain/speculative/inferred-control or labelConfidence=low.",
+    "conflictPolicy": "Records with conflict objects explicitly state where conservation, burial, or charge preservation is insufficient to determine the label.",
+    "labelsFixedBeforeModelScores": true,
+    "modelScoresGeneratedAt": null,
+    "selectionUsedDecisionModelScores": false
+  },
+  "citationPolicy": {
+    "requireDOIOrPMID": true,
+    "statement": "Every record provenance object contains a primary citation with both DOI and PMID; UniProt and AlphaFold are additional database/structure sources, not substitutes for literature citation.",
+    "verification": "DOI/PMID metadata and allele residue numbering were checked against PubMed, publisher supplementary material, UniProt Q1W5S8, RCSB 5DXL, and AlphaFold DB during curation.",
+    "directEvidencePolicy": "No exact ZmRA3 mutant assay is claimed unless explicitly stated; paralog experiments and motif/structure inference are identified at record level.",
+    "citations": [
+      {
+        "id": "claeys",
+        "usage": "ZmRA3 D110E context, TPP4 S167N/P141S/P175S paralog alleles, RA3 nuclear localization, and developmental-versus-catalytic caveat.",
+        "citation": "Claeys et al. 2019, Nature Plants 5:352-357, PMID 30936436",
+        "doi": "10.1038/s41477-019-0394-z",
+        "pmid": "30936436",
+        "pmcid": "PMC7444751"
+      },
+      {
+        "id": "klein",
+        "usage": "ra3-rzl4 author-numbering caveat in knownLimitations and the protocol; no Klein allele mutation is reused as a holdout record.",
+        "citation": "Klein et al. 2022, Proceedings of the National Academy of Sciences USA 119:e2115871119, PMID 34996873",
+        "doi": "10.1073/pnas.2115871119",
+        "pmid": "34996873",
+        "pmcid": "PMC8764674"
+      },
+      {
+        "id": "miao",
+        "usage": "HAD/TPP catalytic framework and homologous 5DXL structural reference for motif-based inference.",
+        "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+        "doi": "10.1073/pnas.1601774113",
+        "pmid": "27307435",
+        "pmcid": "PMC4932955",
+        "pdbIds": [
+          "5DXL"
+        ]
+      },
+      {
+        "id": "burroughs",
+        "usage": "General HAD-superfamily motif and catalytic-background citation.",
+        "citation": "Burroughs et al. 2006, Journal of Molecular Biology 361:1003-1034, PMID 16889794",
+        "doi": "10.1016/j.jmb.2006.06.049",
+        "pmid": "16889794"
+      },
+      {
+        "id": "satoh",
+        "usage": "Foundational RA3/TPP biology background only; not used to assign any specific holdout substitution label.",
+        "citation": "Satoh-Nagasawa et al. 2006, Nature 441:227-230, PMID 16688177",
+        "doi": "10.1038/nature04725",
+        "pmid": "16688177"
+      },
+      {
+        "id": "ubersax",
+        "usage": "General kinase-substrate specificity context only; no claim of site-specific phosphorylation evidence for S28 or S68.",
+        "citation": "Ubersax and Ferrell 2007, Nature Reviews Molecular Cell Biology 8:530-541, PMID 17585314",
+        "doi": "10.1038/nrm2203",
+        "pmid": "17585314"
+      },
+      {
+        "id": "jumper",
+        "usage": "AlphaFold structure-inference citation for burial and surface-exposure reasoning.",
+        "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+        "doi": "10.1038/s41586-021-03819-2",
+        "pmid": "34265844",
+        "pmcid": "PMC8371605"
+      },
+      {
+        "id": "varadi",
+        "usage": "AlphaFold Protein Structure Database source citation for AF-Q1W5S8-F1-v6.",
+        "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+        "doi": "10.1093/nar/gkab1061",
+        "pmid": "34791371",
+        "pmcid": "PMC8728224"
+      }
+    ]
+  },
+  "knownLimitations": [
+    "No holdout record is a direct experimental assay of the exact ZmRA3 substitution; S167N, P141S, and P175S are exact substitutions in the paralog TPP4, while all other labels are motif-, sequence-, or AlphaFold-structure-based inference.",
+    "The primary binary endpoint concerns molecular fold/catalytic integrity. Claeys et al. showed that catalytically inactive ZmRA3 D110E can complement ra3 branching and that TPP activity does not correlate simply with branching, so these labels must not be interpreted as ear-branching or yield phenotypes.",
+    "Neutral labels include conservative and uncertain substitutions, not experimentally validated WT-like variants; low-confidence records should be analyzed both with and without an uncertainty exclusion.",
+    "The candidate NLS RKLANKK and N-terminal kinase motifs were not experimentally validated in the cited RA3 papers; IDR annotations and phosphorylation claims remain inferential.",
+    "AlphaFold burial and predicted surface exposure are not experimental measurements of folding stability, side-chain solvent accessibility, or protein abundance.",
+    "Klein et al. reported ra3-rzl4 as Ala337Thr in author numbering, whereas Q1W5S8 residue 337 is Tyr and the conserved TAASY segment contains A334/A335; because the transcript/isoform offset was not fully resolved here, this holdout does not reuse or assert an exact conversion for that published allele.",
+    "Exact mutation strings are disjoint from legacy dev, but several novel substitutions deliberately occur at the same catalytic positions; position-level leakage therefore remains possible and is quantified in leakageControl."
+  ],
+  "leakageControl": {
+    "devDatasets": [
+      "zmra3_mutation_benchmark_v9.json",
+      "zmra3_mutation_benchmark_v11.json"
+    ],
+    "exactMutationOverlap": [],
+    "holdoutMutations": [
+      "D108E",
+      "D110N",
+      "T112V",
+      "V145D",
+      "S167N",
+      "K278Q",
+      "D304A",
+      "D308N",
+      "I204D",
+      "V207E",
+      "L211R",
+      "V232D",
+      "F234D",
+      "L259R",
+      "I270D",
+      "S28A",
+      "S68A",
+      "P141S",
+      "P175S",
+      "R350A",
+      "K355A",
+      "K356A",
+      "T112S",
+      "S146T",
+      "G303A",
+      "D304E",
+      "K278R",
+      "R306K",
+      "R238K",
+      "I204L"
+    ],
+    "novelPositionsNotPresentInDev": [
+      28,
+      141,
+      145,
+      167,
+      175,
+      204,
+      207,
+      211,
+      232,
+      234,
+      238,
+      259,
+      270,
+      306,
+      308,
+      350,
+      355,
+      356
+    ],
+    "positionsSharedWithDevButUsingNovelSubstitutions": [
+      68,
+      108,
+      110,
+      112,
+      146,
+      278,
+      303,
+      304
+    ],
+    "newPositionCount": 18,
+    "sharedPositionCount": 8,
+    "note": "Only exact mutation-string repeats were prohibited; shared positions are listed so position-level and feature-level leakage can be assessed."
+  },
+  "classCounts": {
+    "Core_Destabilizing": 7,
+    "Catalytic_Uncoupled": 8,
+    "Decoupled_Editing_Target": 7,
+    "Moderate_or_Neutral": 8
+  },
+  "binaryCounts": {
+    "disruptive": 19,
+    "neutral": 11
+  },
+  "caseTypeCounts": {
+    "conflict_or_neutral": 5,
+    "conservative_control": 3,
+    "literature_supported": 3,
+    "motif_inferred": 19
+  },
+  "severityCounts": {
+    "0": 2,
+    "1": 9,
+    "2": 12,
+    "3": 7
+  },
+  "labelConfidenceCounts": {
+    "low": 21,
+    "medium": 9
+  },
+  "records": [
+    {
+      "mutation": "D108E",
+      "position": 108,
+      "wildType": "D",
+      "mutant": "E",
+      "expectedClass": "Catalytic_Uncoupled",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 2,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+        "doi": "10.1073/pnas.1601774113",
+        "pmid": "27307435",
+        "pmcid": "PMC4932955",
+        "pdbIds": [
+          "5DXL"
+        ],
+        "support": "Inference from the HAD Motif I nucleophile position; Miao et al. provides the TPP catalytic-structural framework, not a ZmRA3 D108E assay.",
+        "additionalCitations": [
+          {
+            "citation": "Burroughs et al. 2006, Journal of Molecular Biology 361:1003-1034, PMID 16889794",
+            "doi": "10.1016/j.jmb.2006.06.049",
+            "pmid": "16889794"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "D108 is the conserved Motif I nucleophile expected to form the phospho-Asp intermediate, and D108E preserves charge but changes side-chain length and geometry, so reduced catalysis is plausible but untested in ZmRA3.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "uncertain_inferred",
+      "notes": "Novel substitution relative to dev D108A and D108N; Glu may retain partial function, so this is a low-confidence catalytic label rather than a claimed null."
+    },
+    {
+      "mutation": "D110N",
+      "position": 110,
+      "wildType": "D",
+      "mutant": "N",
+      "expectedClass": "Catalytic_Uncoupled",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 2,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Claeys et al. 2019, Nature Plants 5:352-357, PMID 30936436",
+        "doi": "10.1038/s41477-019-0394-z",
+        "pmid": "30936436",
+        "pmcid": "PMC7444751",
+        "support": "Claeys et al. showed that ZmRA3 D110E has no detectable TPP activity; the D110N label transfers that catalytic-site reasoning to a different, untested substitution.",
+        "additionalCitations": [
+          {
+            "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+            "doi": "10.1073/pnas.1601774113",
+            "pmid": "27307435",
+            "pmcid": "PMC4932955",
+            "pdbIds": [
+              "5DXL"
+            ]
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "D110 is the second Motif I Asp and is expected to participate in general acid/base catalysis, and D110N removes its carboxylate while retaining similar size, likely impairing catalysis without necessarily collapsing the fold.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "medium",
+      "labelStatus": "inferred_with_direct_evidence_at_same_residue",
+      "notes": "Novel substitution relative to dev D110E and D110A; no D110N plant or biochemical phenotype is claimed.",
+      "organismalEvidence": "Claeys et al. reported that the different D110E substitution complemented the ra3 branching phenotype despite undetectable TPP activity; therefore this molecular disruptive label does not predict a branching-null phenotype."
+    },
+    {
+      "mutation": "T112V",
+      "position": 112,
+      "wildType": "T",
+      "mutant": "V",
+      "expectedClass": "Catalytic_Uncoupled",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 2,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+        "doi": "10.1073/pnas.1601774113",
+        "pmid": "27307435",
+        "pmcid": "PMC4932955",
+        "pdbIds": [
+          "5DXL"
+        ],
+        "support": "Inference from the conserved Thr/Ser hydroxyl in HAD Motif I; no direct ZmRA3 T112V assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Burroughs et al. 2006, Journal of Molecular Biology 361:1003-1034, PMID 16889794",
+            "doi": "10.1016/j.jmb.2006.06.049",
+            "pmid": "16889794"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "T112 is the Thr hydroxyl in the Motif I DYDGT segment, and T112V removes that hydrogen-bonding group while retaining beta-branched hydrophobic bulk, likely perturbing catalytic-loop interactions without proving global misfolding.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "uncertain_inferred",
+      "notes": "Novel substitution relative to dev T112A; the severity could be moderate rather than complete catalytic loss."
+    },
+    {
+      "mutation": "V145D",
+      "position": 145,
+      "wildType": "V",
+      "mutant": "D",
+      "expectedClass": "Catalytic_Uncoupled",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 2,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+        "doi": "10.1038/s41586-021-03819-2",
+        "pmid": "34265844",
+        "pmcid": "PMC8371605",
+        "support": "Structure-based inference for the hydrophobic residue immediately preceding Motif II S146 in AF-Q1W5S8-F1-v6; no direct ZmRA3 V145D assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+            "doi": "10.1073/pnas.1601774113",
+            "pmid": "27307435",
+            "pmcid": "PMC4932955",
+            "pdbIds": [
+              "5DXL"
+            ]
+          },
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "V145 is a tightly packed hydrophobic residue immediately adjacent to Motif II S146 and close to the D108 catalytic region, and V145D inserts a carboxylate into this pocket-proximal environment, making local catalytic-loop disruption plausible.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "structure_inferred_pocket_proximal_not_tested",
+      "notes": "New position relative to dev; the label is structural inference and includes possible local folding perturbation, not proof of a direct substrate-contact role for V145."
+    },
+    {
+      "mutation": "S167N",
+      "position": 167,
+      "wildType": "S",
+      "mutant": "N",
+      "expectedClass": "Catalytic_Uncoupled",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 2,
+      "caseType": "literature_supported",
+      "provenance": {
+        "citation": "Claeys et al. 2019, Nature Plants 5:352-357, PMID 30936436",
+        "doi": "10.1038/s41477-019-0394-z",
+        "pmid": "30936436",
+        "pmcid": "PMC7444751",
+        "support": "Claeys et al. 2019 and Supplementary Fig. 1 identify TPP4 tpp4-2 as S167N and align its AGSHG segment with RA3; activity and yeast-complementation results are for TPP4, not ZmRA3.",
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "Claeys and colleagues found that the homologous TPP4 S167N allele had low TPP activity and only partial yeast complementation, and the RA3 AGSHG alignment places S167 at the corresponding residue; no RA3 S167N assay exists.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "medium",
+      "labelStatus": "paralog_experimental_evidence_not_direct_RA3",
+      "notes": "Literature-supported paralog transfer, not direct ZmRA3 evidence; the residue is close to the active site in the Claeys structural model.",
+      "organismalEvidence": "TPP4 S167N enhanced ear branching in a ra3 mutant background in Claeys et al.; the corresponding ZmRA3 S167N phenotype was not tested."
+    },
+    {
+      "mutation": "K278Q",
+      "position": 278,
+      "wildType": "K",
+      "mutant": "Q",
+      "expectedClass": "Catalytic_Uncoupled",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 2,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+        "doi": "10.1073/pnas.1601774113",
+        "pmid": "27307435",
+        "pmcid": "PMC4932955",
+        "pdbIds": [
+          "5DXL"
+        ],
+        "support": "Inference from HAD Motif III Lys function in transition-state/phosphoryl-group stabilization; no direct ZmRA3 K278Q assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Burroughs et al. 2006, Journal of Molecular Biology 361:1003-1034, PMID 16889794",
+            "doi": "10.1016/j.jmb.2006.06.049",
+            "pmid": "16889794"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "K278 is the HAD Motif III Lys expected to stabilize phosphoryl-group transfer, and K278Q neutralizes the positive charge while retaining approximate side-chain size, likely reducing catalytic activity.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "medium",
+      "labelStatus": "inferred_not_experimentally_tested",
+      "notes": "Novel substitution relative to dev K278A; K278R is separately retained as a charge-preserving, uncertain moderate comparison."
+    },
+    {
+      "mutation": "D304A",
+      "position": 304,
+      "wildType": "D",
+      "mutant": "A",
+      "expectedClass": "Catalytic_Uncoupled",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 2,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+        "doi": "10.1073/pnas.1601774113",
+        "pmid": "27307435",
+        "pmcid": "PMC4932955",
+        "pdbIds": [
+          "5DXL"
+        ],
+        "support": "Inference from the first conserved Asp of the HAD Motif IV GDDRTD segment and its expected Mg2+-site role; no direct ZmRA3 D304A assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Burroughs et al. 2006, Journal of Molecular Biology 361:1003-1034, PMID 16889794",
+            "doi": "10.1016/j.jmb.2006.06.049",
+            "pmid": "16889794"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "D304 is the first conserved Asp in the Motif IV GDDRTD segment and is expected to participate in Mg2+-dependent active-site organization, and D304A removes the carboxylate and likely impairs catalysis.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "medium",
+      "labelStatus": "inferred_not_experimentally_tested",
+      "notes": "Novel substitution relative to dev D304N; D304E is included as a charge-preserving uncertain comparison."
+    },
+    {
+      "mutation": "D308N",
+      "position": 308,
+      "wildType": "D",
+      "mutant": "N",
+      "expectedClass": "Catalytic_Uncoupled",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 2,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+        "doi": "10.1073/pnas.1601774113",
+        "pmid": "27307435",
+        "pmcid": "PMC4932955",
+        "pdbIds": [
+          "5DXL"
+        ],
+        "support": "Inference for the downstream Asp of the Q1W5S8 Motif IV GDDRTD segment; no direct ZmRA3 D308N assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Burroughs et al. 2006, Journal of Molecular Biology 361:1003-1034, PMID 16889794",
+            "doi": "10.1016/j.jmb.2006.06.049",
+            "pmid": "16889794"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "D308 is the downstream conserved Asp in the GDDRTD Motif IV segment, and D308N neutralizes its carboxylate, providing a new-position inference for impaired Mg2+-dependent catalysis.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "medium",
+      "labelStatus": "inferred_not_experimentally_tested",
+      "notes": "D308 was not used in the legacy dev22/dev30 sets; exact metal-coordination geometry should be checked against an experimental plant TPP structure if available."
+    },
+    {
+      "mutation": "I204D",
+      "position": 204,
+      "wildType": "I",
+      "mutant": "D",
+      "expectedClass": "Core_Destabilizing",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 3,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+        "doi": "10.1038/s41586-021-03819-2",
+        "pmid": "34265844",
+        "pmcid": "PMC8371605",
+        "support": "Structure-based inference from AlphaFold DB AF-Q1W5S8-F1-v6 and the conserved HAD fold; neither Miao et al. nor the AlphaFold model is a direct stability assay of this ZmRA3 mutant.",
+        "additionalCitations": [
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          },
+          {
+            "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+            "doi": "10.1073/pnas.1601774113",
+            "pmid": "27307435",
+            "pmcid": "PMC4932955",
+            "pdbIds": [
+              "5DXL"
+            ]
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "I204 lies in a densely packed hydrophobic region distal to the D108/D304 catalytic motif, and I204D introduces a buried carboxylate, making local or global folding destabilization plausible.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "structure_inferred_not_experimentally_tested",
+      "notes": "AlphaFold burial is a prediction, not an experimental structure; side-chain orientation and solvent exposure were not measured, and no experimental ZmRA3 folding or abundance measurement for this substitution was found, so this is an inferred destabilizing label."
+    },
+    {
+      "mutation": "V207E",
+      "position": 207,
+      "wildType": "V",
+      "mutant": "E",
+      "expectedClass": "Core_Destabilizing",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 3,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+        "doi": "10.1038/s41586-021-03819-2",
+        "pmid": "34265844",
+        "pmcid": "PMC8371605",
+        "support": "Structure-based inference from AlphaFold DB AF-Q1W5S8-F1-v6 and the conserved HAD fold; neither Miao et al. nor the AlphaFold model is a direct stability assay of this ZmRA3 mutant.",
+        "additionalCitations": [
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          },
+          {
+            "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+            "doi": "10.1073/pnas.1601774113",
+            "pmid": "27307435",
+            "pmcid": "PMC4932955",
+            "pdbIds": [
+              "5DXL"
+            ]
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "V207 is a buried hydrophobic residue outside the canonical catalytic motifs, and V207E replaces its short aliphatic side chain with a charged glutamate, making packing disruption plausible.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "structure_inferred_not_experimentally_tested",
+      "notes": "AlphaFold burial is a prediction, not an experimental structure; side-chain orientation and solvent exposure were not measured, and no experimental ZmRA3 folding or abundance measurement for this substitution was found, so this is an inferred destabilizing label."
+    },
+    {
+      "mutation": "L211R",
+      "position": 211,
+      "wildType": "L",
+      "mutant": "R",
+      "expectedClass": "Core_Destabilizing",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 3,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+        "doi": "10.1038/s41586-021-03819-2",
+        "pmid": "34265844",
+        "pmcid": "PMC8371605",
+        "support": "Structure-based inference from AlphaFold DB AF-Q1W5S8-F1-v6 and the conserved HAD fold; neither Miao et al. nor the AlphaFold model is a direct stability assay of this ZmRA3 mutant.",
+        "additionalCitations": [
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          },
+          {
+            "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+            "doi": "10.1073/pnas.1601774113",
+            "pmid": "27307435",
+            "pmcid": "PMC4932955",
+            "pdbIds": [
+              "5DXL"
+            ]
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "L211 occupies a high-contact hydrophobic-core position in the AlphaFold model, and L211R inserts a long cationic side chain into that environment, making destabilization plausible.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "structure_inferred_not_experimentally_tested",
+      "notes": "AlphaFold burial is a prediction, not an experimental structure; side-chain orientation and solvent exposure were not measured, and no experimental ZmRA3 folding or abundance measurement for this substitution was found, so this is an inferred destabilizing label."
+    },
+    {
+      "mutation": "V232D",
+      "position": 232,
+      "wildType": "V",
+      "mutant": "D",
+      "expectedClass": "Core_Destabilizing",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 3,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+        "doi": "10.1038/s41586-021-03819-2",
+        "pmid": "34265844",
+        "pmcid": "PMC8371605",
+        "support": "Structure-based inference from AlphaFold DB AF-Q1W5S8-F1-v6 and the conserved HAD fold; neither Miao et al. nor the AlphaFold model is a direct stability assay of this ZmRA3 mutant.",
+        "additionalCitations": [
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          },
+          {
+            "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+            "doi": "10.1073/pnas.1601774113",
+            "pmid": "27307435",
+            "pmcid": "PMC4932955",
+            "pdbIds": [
+              "5DXL"
+            ]
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "V232 is predicted to be tightly packed in the HAD core away from the catalytic Asp pair, and V232D introduces a negative charge into a hydrophobic environment, making folding destabilization plausible.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "structure_inferred_not_experimentally_tested",
+      "notes": "AlphaFold burial is a prediction, not an experimental structure; side-chain orientation and solvent exposure were not measured, and no experimental ZmRA3 folding or abundance measurement for this substitution was found, so this is an inferred destabilizing label."
+    },
+    {
+      "mutation": "F234D",
+      "position": 234,
+      "wildType": "F",
+      "mutant": "D",
+      "expectedClass": "Core_Destabilizing",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 3,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+        "doi": "10.1038/s41586-021-03819-2",
+        "pmid": "34265844",
+        "pmcid": "PMC8371605",
+        "support": "Structure-based inference from AlphaFold DB AF-Q1W5S8-F1-v6 and the conserved HAD fold; neither Miao et al. nor the AlphaFold model is a direct stability assay of this ZmRA3 mutant.",
+        "additionalCitations": [
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          },
+          {
+            "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+            "doi": "10.1073/pnas.1601774113",
+            "pmid": "27307435",
+            "pmcid": "PMC4932955",
+            "pdbIds": [
+              "5DXL"
+            ]
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "F234 is an aromatic hydrophobic-core residue, and F234D removes the aromatic packing surface while burying a carboxylate, making substantial core perturbation plausible.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "structure_inferred_not_experimentally_tested",
+      "notes": "AlphaFold burial is a prediction, not an experimental structure; side-chain orientation and solvent exposure were not measured, and no experimental ZmRA3 folding or abundance measurement for this substitution was found, so this is an inferred destabilizing label."
+    },
+    {
+      "mutation": "L259R",
+      "position": 259,
+      "wildType": "L",
+      "mutant": "R",
+      "expectedClass": "Core_Destabilizing",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 3,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+        "doi": "10.1038/s41586-021-03819-2",
+        "pmid": "34265844",
+        "pmcid": "PMC8371605",
+        "support": "Structure-based inference from AlphaFold DB AF-Q1W5S8-F1-v6 and the conserved HAD fold; neither Miao et al. nor the AlphaFold model is a direct stability assay of this ZmRA3 mutant.",
+        "additionalCitations": [
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          },
+          {
+            "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+            "doi": "10.1073/pnas.1601774113",
+            "pmid": "27307435",
+            "pmcid": "PMC4932955",
+            "pdbIds": [
+              "5DXL"
+            ]
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "L259 is predicted to participate in dense hydrophobic packing distal to the active site, and L259R replaces a branched aliphatic side chain with a long charged group, making destabilization plausible.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "structure_inferred_not_experimentally_tested",
+      "notes": "AlphaFold burial is a prediction, not an experimental structure; side-chain orientation and solvent exposure were not measured, and no experimental ZmRA3 folding or abundance measurement for this substitution was found, so this is an inferred destabilizing label."
+    },
+    {
+      "mutation": "I270D",
+      "position": 270,
+      "wildType": "I",
+      "mutant": "D",
+      "expectedClass": "Core_Destabilizing",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 3,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+        "doi": "10.1038/s41586-021-03819-2",
+        "pmid": "34265844",
+        "pmcid": "PMC8371605",
+        "support": "Structure-based inference from AlphaFold DB AF-Q1W5S8-F1-v6 and the conserved HAD fold; neither Miao et al. nor the AlphaFold model is a direct stability assay of this ZmRA3 mutant.",
+        "additionalCitations": [
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          },
+          {
+            "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+            "doi": "10.1073/pnas.1601774113",
+            "pmid": "27307435",
+            "pmcid": "PMC4932955",
+            "pdbIds": [
+              "5DXL"
+            ]
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "I270 is a high-contact hydrophobic residue near the Motif III region but not the catalytic Lys itself, and I270D is expected to disrupt local core packing through charge burial.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "structure_inferred_not_experimentally_tested",
+      "notes": "AlphaFold burial is a prediction, not an experimental structure; side-chain orientation and solvent exposure were not measured, and no experimental ZmRA3 folding or abundance measurement for this substitution was found, so this is an inferred destabilizing label."
+    },
+    {
+      "mutation": "S28A",
+      "position": 28,
+      "wildType": "S",
+      "mutant": "A",
+      "expectedClass": "Decoupled_Editing_Target",
+      "binaryLabel": "neutral",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 1,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Ubersax and Ferrell 2007, Nature Reviews Molecular Cell Biology 8:530-541, PMID 17585314",
+        "doi": "10.1038/nrm2203",
+        "pmid": "17585314",
+        "support": "Ubersax and Ferrell provide general kinase-specificity context only; no source cited here demonstrates S28 phosphorylation or a ZmRA3 S28A phenotype.",
+        "additionalCitations": [
+          {
+            "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+            "doi": "10.1038/s41586-021-03819-2",
+            "pmid": "34265844",
+            "pmcid": "PMC8371605"
+          },
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          },
+          {
+            "citation": "Claeys et al. 2019, Nature Plants 5:352-357, PMID 30936436",
+            "doi": "10.1038/s41477-019-0394-z",
+            "pmid": "30936436",
+            "pmcid": "PMC7444751"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "S28 lies immediately adjacent to T27 in the disordered N-terminal regulatory region, and S28A only removes a hydroxyl and is not expected to disrupt the folded HAD catalytic core.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "speculative_regional_inference",
+      "notes": "New position relative to dev; no direct phosphorylation-site or phenotype evidence exists, and neutral refers only to fold/catalytic integrity, not to regulatory or organismal function.",
+      "secondaryEndpoints": {
+        "regulatoryFunction": "unknown; no direct phosphorylation or phenotype evidence"
+      }
+    },
+    {
+      "mutation": "S68A",
+      "position": 68,
+      "wildType": "S",
+      "mutant": "A",
+      "expectedClass": "Decoupled_Editing_Target",
+      "binaryLabel": "neutral",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 1,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Ubersax and Ferrell 2007, Nature Reviews Molecular Cell Biology 8:530-541, PMID 17585314",
+        "doi": "10.1038/nrm2203",
+        "pmid": "17585314",
+        "support": "The S68-P69 sequence matches an S-P proline-directed kinase consensus; Ubersax and Ferrell support the general motif concept, not the existence of S68 phosphorylation in ZmRA3.",
+        "additionalCitations": [
+          {
+            "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+            "doi": "10.1038/s41586-021-03819-2",
+            "pmid": "34265844",
+            "pmcid": "PMC8371605"
+          },
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          },
+          {
+            "citation": "Claeys et al. 2019, Nature Plants 5:352-357, PMID 30936436",
+            "doi": "10.1038/s41477-019-0394-z",
+            "pmid": "30936436",
+            "pmcid": "PMC7444751"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "S68 is the Ser of the N-terminal S68-P69 proline-directed kinase consensus, and S68A prevents addition of a phosphate at that position without altering the HAD catalytic domain, although direct ZmRA3 phosphorylation and phenotype data are absent.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "motif_inferred_not_experimentally_tested",
+      "notes": "Novel substitution relative to dev S68D and S68E; this is a nonphosphorylatable edit inference, not evidence that S68A is phenotypically neutral.",
+      "secondaryEndpoints": {
+        "regulatoryFunction": "could alter phosphorylation-dependent regulation; organismal phenotype untested"
+      }
+    },
+    {
+      "mutation": "P141S",
+      "position": 141,
+      "wildType": "P",
+      "mutant": "S",
+      "expectedClass": "Decoupled_Editing_Target",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 2,
+      "caseType": "literature_supported",
+      "provenance": {
+        "citation": "Claeys et al. 2019, Nature Plants 5:352-357, PMID 30936436",
+        "doi": "10.1038/s41477-019-0394-z",
+        "pmid": "30936436",
+        "pmcid": "PMC7444751",
+        "support": "Claeys et al. 2019 and Supplementary Fig. 1 identify TPP4 tpp4-4 P141S and the identical RA3 HFPTA segment; activity and phenotype data are for TPP4.",
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "Claeys and colleagues reported that TPP4 P141S retained about 35% of wild-type TPP activity while enhancing ra3 branching, and the RA3 HFPTA alignment has the same P141, so this surface-loop edit is expected to decouple partial catalysis from developmental interaction functions but is untested in RA3.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "medium",
+      "labelStatus": "paralog_experimental_evidence_not_direct_RA3",
+      "notes": "Novel in ZmRA3 and not present in dev; binary disruptive denotes the substantial partial activity loss and developmental phenotype observed in TPP4, not a proven catalytic null or RA3 phenotype.",
+      "conflict": {
+        "with": "conservation=>catalytic_death",
+        "reason": "P141 is conserved in the plant TPP alignment, yet TPP4 P141S retained substantial (~35%) catalytic activity despite its developmental phenotype."
+      },
+      "organismalEvidence": "In TPP4, P141S enhanced ear branching in the ra3 background; RA3 P141S was not assayed.",
+      "secondaryEndpoints": {
+        "foldAndCatalysis": "reduced but detectable (~35%) activity retained in TPP4; not a catalytic null in RA3",
+        "developmentalMoonlighting": "disruptive in TPP4 homolog; unknown in ZmRA3"
+      }
+    },
+    {
+      "mutation": "P175S",
+      "position": 175,
+      "wildType": "P",
+      "mutant": "S",
+      "expectedClass": "Decoupled_Editing_Target",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 2,
+      "caseType": "literature_supported",
+      "provenance": {
+        "citation": "Claeys et al. 2019, Nature Plants 5:352-357, PMID 30936436",
+        "doi": "10.1038/s41477-019-0394-z",
+        "pmid": "30936436",
+        "pmcid": "PMC7444751",
+        "support": "Claeys et al. 2019 and Supplementary Fig. 1 identify TPP4 tpp4-3 P175S and the RA3 QGPAA alignment; activity and phenotype data are for TPP4.",
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "Claeys and colleagues reported that TPP4 P175S retained about 25% of wild-type TPP activity while enhancing ra3 branching, and the RA3 QGPAA alignment has the corresponding P175, making this a literature-supported candidate for catalytic/developmental uncoupling but not a direct RA3 result.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "medium",
+      "labelStatus": "paralog_experimental_evidence_not_direct_RA3",
+      "notes": "Novel in ZmRA3 and not present in dev; binary disruptive denotes the substantial partial activity loss and developmental phenotype observed in TPP4, while avoiding a catalytic-null or direct RA3 phenotype claim.",
+      "conflict": {
+        "with": "conservation=>catalytic_death",
+        "reason": "P175 is conserved in the plant TPP alignment, yet TPP4 P175S retained measurable (~25%) catalytic activity and primarily supports a surface-loop/developmental interpretation."
+      },
+      "organismalEvidence": "In TPP4, P175S enhanced ear branching in the ra3 background; RA3 P175S was not assayed.",
+      "secondaryEndpoints": {
+        "foldAndCatalysis": "reduced but detectable (~35%) activity retained in TPP4; not a catalytic null in RA3",
+        "developmentalMoonlighting": "disruptive in TPP4 homolog; unknown in ZmRA3"
+      }
+    },
+    {
+      "mutation": "R350A",
+      "position": 350,
+      "wildType": "R",
+      "mutant": "A",
+      "expectedClass": "Decoupled_Editing_Target",
+      "binaryLabel": "neutral",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 1,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Claeys et al. 2019, Nature Plants 5:352-357, PMID 30936436",
+        "doi": "10.1038/s41477-019-0394-z",
+        "pmid": "30936436",
+        "pmcid": "PMC7444751",
+        "support": "Claeys et al. demonstrated nuclear and cytoplasmic speckle localization of RA3 but did not experimentally map the C-terminal NLS; the RKLANKK assignment here is sequence-based.",
+        "additionalCitations": [
+          {
+            "citation": "Ubersax and Ferrell 2007, Nature Reviews Molecular Cell Biology 8:530-541, PMID 17585314",
+            "doi": "10.1038/nrm2203",
+            "pmid": "17585314"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "R350 belongs to the C-terminal RKLANKK basic cluster, and R350A removes a charge outside the folded catalytic domain, making it a plausible nuclear-partitioning edit rather than an expected core or catalytic-null mutation.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "sequence_motif_inference_NLS_not_experimentally_validated",
+      "notes": "The NLS is a candidate sequence feature, not a validated ZmRA3 NLS; neutral refers to fold/catalytic integrity and does not exclude altered nuclear localization or developmental function.",
+      "secondaryEndpoints": {
+        "nuclearLocalization": "untested; possible effect on candidate NLS"
+      }
+    },
+    {
+      "mutation": "K355A",
+      "position": 355,
+      "wildType": "K",
+      "mutant": "A",
+      "expectedClass": "Decoupled_Editing_Target",
+      "binaryLabel": "neutral",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 1,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Claeys et al. 2019, Nature Plants 5:352-357, PMID 30936436",
+        "doi": "10.1038/s41477-019-0394-z",
+        "pmid": "30936436",
+        "pmcid": "PMC7444751",
+        "support": "Claeys et al. demonstrated nuclear and cytoplasmic speckle localization of RA3 but did not experimentally map the C-terminal NLS; the RKLANKK assignment here is sequence-based.",
+        "additionalCitations": [
+          {
+            "citation": "Ubersax and Ferrell 2007, Nature Reviews Molecular Cell Biology 8:530-541, PMID 17585314",
+            "doi": "10.1038/nrm2203",
+            "pmid": "17585314"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "K355 belongs to the C-terminal RKLANKK basic cluster, and K355A removes a charge outside the folded catalytic domain, making it a plausible nuclear-partitioning edit rather than an expected core or catalytic-null mutation.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "sequence_motif_inference_NLS_not_experimentally_validated",
+      "notes": "The NLS is a candidate sequence feature, not a validated ZmRA3 NLS; neutral refers to fold/catalytic integrity and does not exclude altered nuclear localization or developmental function.",
+      "secondaryEndpoints": {
+        "nuclearLocalization": "untested; possible effect on candidate NLS"
+      }
+    },
+    {
+      "mutation": "K356A",
+      "position": 356,
+      "wildType": "K",
+      "mutant": "A",
+      "expectedClass": "Decoupled_Editing_Target",
+      "binaryLabel": "neutral",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 1,
+      "caseType": "motif_inferred",
+      "provenance": {
+        "citation": "Claeys et al. 2019, Nature Plants 5:352-357, PMID 30936436",
+        "doi": "10.1038/s41477-019-0394-z",
+        "pmid": "30936436",
+        "pmcid": "PMC7444751",
+        "support": "Claeys et al. demonstrated nuclear and cytoplasmic speckle localization of RA3 but did not experimentally map the C-terminal NLS; the RKLANKK assignment here is sequence-based.",
+        "additionalCitations": [
+          {
+            "citation": "Ubersax and Ferrell 2007, Nature Reviews Molecular Cell Biology 8:530-541, PMID 17585314",
+            "doi": "10.1038/nrm2203",
+            "pmid": "17585314"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "K356 belongs to the C-terminal RKLANKK basic cluster, and K356A removes a charge outside the folded catalytic domain, making it a plausible nuclear-partitioning edit rather than an expected core or catalytic-null mutation.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "sequence_motif_inference_NLS_not_experimentally_validated",
+      "notes": "The NLS is a candidate sequence feature, not a validated ZmRA3 NLS; neutral refers to fold/catalytic integrity and does not exclude altered nuclear localization or developmental function.",
+      "secondaryEndpoints": {
+        "nuclearLocalization": "untested; possible effect on candidate NLS"
+      }
+    },
+    {
+      "mutation": "T112S",
+      "position": 112,
+      "wildType": "T",
+      "mutant": "S",
+      "expectedClass": "Moderate_or_Neutral",
+      "binaryLabel": "neutral",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 1,
+      "caseType": "conflict_or_neutral",
+      "provenance": {
+        "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+        "doi": "10.1073/pnas.1601774113",
+        "pmid": "27307435",
+        "pmcid": "PMC4932955",
+        "pdbIds": [
+          "5DXL"
+        ],
+        "support": "Motif-based conservative-substitution inference; no ZmRA3 T112S activity or stability assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Burroughs et al. 2006, Journal of Molecular Biology 361:1003-1034, PMID 16889794",
+            "doi": "10.1016/j.jmb.2006.06.049",
+            "pmid": "16889794"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "T112S retains the Motif I hydroxyl while removing only the Thr methyl group, so it may preserve partial catalytic function and is explicitly uncertain rather than a conservation-only disruptive call.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "uncertain_conservative_motif_substitution",
+      "notes": "Binary neutral here means provisionally non-severe, not experimentally proven wild type; partial loss of activity remains plausible and abstention is reasonable for high-confidence evaluation.",
+      "conflict": {
+        "with": "conservation=>disruptive",
+        "reason": "T112 is a conserved Motif I residue, but Ser retains the hydroxyl and may partially substitute for Thr; conservation alone does not establish that T112S is disruptive."
+      }
+    },
+    {
+      "mutation": "S146T",
+      "position": 146,
+      "wildType": "S",
+      "mutant": "T",
+      "expectedClass": "Moderate_or_Neutral",
+      "binaryLabel": "neutral",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 1,
+      "caseType": "conflict_or_neutral",
+      "provenance": {
+        "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+        "doi": "10.1073/pnas.1601774113",
+        "pmid": "27307435",
+        "pmcid": "PMC4932955",
+        "pdbIds": [
+          "5DXL"
+        ],
+        "support": "Motif-based conservative-substitution inference; no ZmRA3 S146T activity assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Burroughs et al. 2006, Journal of Molecular Biology 361:1003-1034, PMID 16889794",
+            "doi": "10.1016/j.jmb.2006.06.049",
+            "pmid": "16889794"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "S146T retains the Motif II hydroxyl with an added methyl group, making substantial substrate-binding retention plausible while leaving activity unmeasured.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "uncertain_conservative_motif_substitution",
+      "notes": "Novel substitution relative to dev S146A; label is low-confidence and could shift to moderate catalytic impairment under kinetic testing.",
+      "conflict": {
+        "with": "conservation=>disruptive",
+        "reason": "The Motif II Ser is conserved, but Thr preserves the side-chain hydroxyl and is chemically similar, so an automatic disruptive call from conservation is not justified."
+      }
+    },
+    {
+      "mutation": "G303A",
+      "position": 303,
+      "wildType": "G",
+      "mutant": "A",
+      "expectedClass": "Moderate_or_Neutral",
+      "binaryLabel": "neutral",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 1,
+      "caseType": "conflict_or_neutral",
+      "provenance": {
+        "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+        "doi": "10.1073/pnas.1601774113",
+        "pmid": "27307435",
+        "pmcid": "PMC4932955",
+        "pdbIds": [
+          "5DXL"
+        ],
+        "support": "Motif/backbone-geometry inference at the start of the Q1W5S8 GDDRTD segment; no ZmRA3 G303A assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Burroughs et al. 2006, Journal of Molecular Biology 361:1003-1034, PMID 16889794",
+            "doi": "10.1016/j.jmb.2006.06.049",
+            "pmid": "16889794"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "G303 is a conserved glycine at the start of the GDDRTD Motif IV segment, but G303A adds only a methyl group and may preserve backbone geometry, so it is a deliberate low-confidence exception to conservation=>disruptive.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "uncertain_conservative_motif_substitution",
+      "notes": "Novel substitution relative to dev G303V; Ala is expected to be much less sterically disruptive than Val, but glycine-specific backbone flexibility could still be required.",
+      "conflict": {
+        "with": "conservation=>disruptive",
+        "reason": "Conservation of G303 does not imply that every substitution is damaging; G303A preserves small side-chain size and is a specific test of the conservation-only heuristic."
+      }
+    },
+    {
+      "mutation": "D304E",
+      "position": 304,
+      "wildType": "D",
+      "mutant": "E",
+      "expectedClass": "Moderate_or_Neutral",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 2,
+      "caseType": "conflict_or_neutral",
+      "provenance": {
+        "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+        "doi": "10.1073/pnas.1601774113",
+        "pmid": "27307435",
+        "pmcid": "PMC4932955",
+        "pdbIds": [
+          "5DXL"
+        ],
+        "support": "Charge-preserving but geometry-changing Motif IV inference; no ZmRA3 D304E activity or Mg2+-binding assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Burroughs et al. 2006, Journal of Molecular Biology 361:1003-1034, PMID 16889794",
+            "doi": "10.1016/j.jmb.2006.06.049",
+            "pmid": "16889794"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "D304E preserves the negative carboxylate of the first Motif IV Asp but shifts its position by one methylene, so partial Mg2+-site function is possible and the moderate catalytic-disruption label is low confidence.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "uncertain_charge_preserving_motif_substitution",
+      "notes": "Novel substitution relative to dev D304N and holdout D304A; positive binary label denotes plausible moderate catalytic impairment, not a proven null or global fold defect."
+    },
+    {
+      "mutation": "K278R",
+      "position": 278,
+      "wildType": "K",
+      "mutant": "R",
+      "expectedClass": "Moderate_or_Neutral",
+      "binaryLabel": "disruptive",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 2,
+      "caseType": "conflict_or_neutral",
+      "provenance": {
+        "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+        "doi": "10.1073/pnas.1601774113",
+        "pmid": "27307435",
+        "pmcid": "PMC4932955",
+        "pdbIds": [
+          "5DXL"
+        ],
+        "support": "Charge-preserving but geometry-changing Motif III inference; no ZmRA3 K278R activity assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Burroughs et al. 2006, Journal of Molecular Biology 361:1003-1034, PMID 16889794",
+            "doi": "10.1016/j.jmb.2006.06.049",
+            "pmid": "16889794"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "K278R retains a positive charge at the Motif III Lys but changes guanidinium geometry and hydrogen-bonding, so moderate catalytic impairment is plausible although not certain.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "uncertain_charge_preserving_motif_substitution",
+      "notes": "Novel substitution relative to dev K278A and holdout K278Q; positive binary label is a low-confidence moderate-impairment call rather than a claim of catalytic death."
+    },
+    {
+      "mutation": "R306K",
+      "position": 306,
+      "wildType": "R",
+      "mutant": "K",
+      "expectedClass": "Moderate_or_Neutral",
+      "binaryLabel": "neutral",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 0,
+      "caseType": "conservative_control",
+      "provenance": {
+        "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+        "doi": "10.1038/s41586-021-03819-2",
+        "pmid": "34265844",
+        "pmcid": "PMC8371605",
+        "support": "Conservative-sequence and AlphaFold-surface inference adjacent to Motif IV; no direct ZmRA3 R306K assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          },
+          {
+            "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+            "doi": "10.1073/pnas.1601774113",
+            "pmid": "27307435",
+            "pmcid": "PMC4932955",
+            "pdbIds": [
+              "5DXL"
+            ]
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "R306K preserves positive charge adjacent to the Motif IV segment and is predicted to be solvent-exposed, making it a conservative control with little expected change to folding or catalysis.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "medium",
+      "labelStatus": "conservative_inferred_control",
+      "notes": "Novel position relative to dev; Arg-to-Lys can still alter detailed hydrogen bonding, so neutrality is inferred rather than measured."
+    },
+    {
+      "mutation": "R238K",
+      "position": 238,
+      "wildType": "R",
+      "mutant": "K",
+      "expectedClass": "Moderate_or_Neutral",
+      "binaryLabel": "neutral",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 0,
+      "caseType": "conservative_control",
+      "provenance": {
+        "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+        "doi": "10.1038/s41586-021-03819-2",
+        "pmid": "34265844",
+        "pmcid": "PMC8371605",
+        "support": "Conservative-sequence and AlphaFold-surface inference outside the canonical catalytic motifs; no direct ZmRA3 R238K assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "R238K is a charge-preserving substitution at a predicted exposed position outside the canonical catalytic motifs, so it serves as a conservative surface control.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "medium",
+      "labelStatus": "conservative_inferred_control",
+      "notes": "Novel position relative to dev; no experimental abundance, localization, or interaction measurement is available."
+    },
+    {
+      "mutation": "I204L",
+      "position": 204,
+      "wildType": "I",
+      "mutant": "L",
+      "expectedClass": "Moderate_or_Neutral",
+      "binaryLabel": "neutral",
+      "binaryLabelDimension": "molecular fold-and-catalytic-integrity endpoint; not organismal branching or yield",
+      "severityTier": 1,
+      "caseType": "conservative_control",
+      "provenance": {
+        "citation": "Jumper et al. 2021, Nature 596:583-589, PMID 34265844",
+        "doi": "10.1038/s41586-021-03819-2",
+        "pmid": "34265844",
+        "pmcid": "PMC8371605",
+        "support": "Conservative hydrophobic-packing control at the same predicted buried position as holdout I204D; no ZmRA3 I204L stability assay was found.",
+        "additionalCitations": [
+          {
+            "citation": "Varadi et al. 2022, Nucleic Acids Research 50:D439-D444, PMID 34791371",
+            "doi": "10.1093/nar/gkab1061",
+            "pmid": "34791371",
+            "pmcid": "PMC8728224"
+          },
+          {
+            "citation": "Miao et al. 2016, Proceedings of the National Academy of Sciences USA 113:7148-7153, PMID 27307435",
+            "doi": "10.1073/pnas.1601774113",
+            "pmid": "27307435",
+            "pmcid": "PMC4932955",
+            "pdbIds": [
+              "5DXL"
+            ]
+          }
+        ],
+        "sequenceSource": "UniProt Q1W5S8, 361 aa; positions use the initiator Met as residue 1"
+      },
+      "evidenceSummary": "I204L preserves hydrophobicity and beta branching at a buried position used in the core series, so it is a conservative packing control, although it is not experimentally proven neutral.",
+      "labelDeterminer": "machine-assisted literature curation (Claude); not independently reviewed by a human",
+      "labelDate": "2026-12-13",
+      "labelsFixedBeforeModelScores": true,
+      "modelScoresGeneratedAt": null,
+      "labelConfidence": "low",
+      "labelStatus": "conservative_inferred_control",
+      "notes": "Paired with I204D to separate conservative hydrophobic replacement from charge burial; binary neutral is a low-confidence expectation of retained packing.",
+      "conflict": {
+        "with": "buried_hydrophobic=>destabilizing",
+        "reason": "Burial alone does not make every substitution disruptive; I204L preserves the hydrophobic, beta-branched character and is therefore a deliberate conservative contrast to I204D."
+      }
+    }
+  ]
+}

@@ -1,142 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RA3·MolStudio v9.0 使用文档与测试规范</title>
-  <style>
-    :root { --blue:#1677ff; --green:#52c41a; --bg:#f5f5f5; --card:#fff; --border:#f0f0f0; --text:rgba(0,0,0,0.88); --sub:rgba(0,0,0,0.65); --muted:rgba(0,0,0,0.45); }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
-    header { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--border); height:54px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:15px; }
-    .tag { font-size:11px; padding:2px 8px; border-radius:4px; background:#e6f4ff; color:#0958d9; border:1px solid #91caff; font-family:ui-monospace,monospace; }
-    .tag-g { background:#f6ffed; color:#389e0d; border-color:#b7eb8f; }
-    .btn { text-decoration:none; font-size:12px; padding:5px 12px; border-radius:6px; border:1px solid #d9d9d9; color:var(--text); background:#fff; transition:all .2s cubic-bezier(.215,.61,.355,1); }
-    .btn:hover { color:var(--blue); border-color:var(--blue); }
-    .btn-p { background:var(--blue); color:#fff; border-color:var(--blue); }
-    .btn-p:hover { background:#4096ff; color:#fff; }
-    .layout { max-width:1160px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns:220px 1fr; gap:20px; }
-    @media (max-width:860px) { .layout { grid-template-columns:1fr; } aside { display:none; } }
-    aside { position:sticky; top:74px; align-self:start; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px; }
-    aside a { display:block; padding:6px 10px; font-size:13px; color:var(--sub); text-decoration:none; border-radius:6px; }
-    aside a:hover { background:#e6f4ff; color:var(--blue); }
-    main { display:flex; flex-direction:column; gap:16px; }
-    section { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:22px 24px; }
-    h1 { margin:0 0 8px; font-size:22px; }
-    h2 { margin:0 0 12px; font-size:16px; border-left:3px solid var(--blue); padding-left:10px; }
-    h3 { margin:14px 0 6px; font-size:14px; color:var(--text); }
-    p { margin:0 0 10px; font-size:13.5px; color:var(--sub); }
-    pre { margin:8px 0 12px; background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:6px; overflow-x:auto; font-size:12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; background:#f5f5f5; padding:1px 5px; border-radius:4px; }
-    pre code { background:transparent; padding:0; }
-    table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
-    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
-    th { background:#fafafa; font-weight:600; color:var(--text); }
-    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:12px 0; }
-    .kpi { background:#fafafa; border:1px solid var(--border); border-radius:8px; padding:12px; }
-    .kpi .v { font-size:20px; font-weight:700; color:var(--blue); font-family:ui-monospace,monospace; }
-    .kpi .l { font-size:11.5px; color:var(--muted); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RA3·MolStudio __VERSION__ · 文档与复现</title>
+<style>
+body{margin:0;background:#f5f5f5;color:rgba(0,0,0,.88);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:900px;margin:32px auto;padding:0 20px 60px}
+header{background:#fff;border:1px solid #f0f0f0;border-radius:12px;padding:24px 28px;margin-bottom:18px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:17px;margin:26px 0 8px}
+.tag{display:inline-block;background:#e6f4ff;color:#0958d9;border:1px solid #91caff;border-radius:6px;padding:1px 8px;font:12px ui-monospace,monospace}
+.card{background:#fff;border:1px solid #f0f0f0;border-radius:10px;padding:18px 24px;margin:14px 0}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}code{background:#f5f5f5;border-radius:4px;padding:1px 5px}
+pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:auto;font-size:12px}
+a{color:#1677ff;text-decoration:none}a:hover{text-decoration:underline}
+.warn{background:#fffbe6;border-color:#ffe58f;color:#874d00}
+ul{padding-left:22px}.muted{color:rgba(0,0,0,.55)}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <span>RA3·MolStudio 文档中心</span>
-      <span class="tag">v9.0</span>
-      <span class="tag tag-g">OIDC 1.0 · Ant Stack</span>
-    </div>
-    <div style="display:flex;gap:8px;">
-      <a href="/" class="btn btn-p">返回 3D 工作台</a>
-    </div>
-  </header>
+<main>
+<header>
+  <span class="tag">v__VERSION__</span>
+  <h1>RA3·MolStudio 可复现结构分析工作台</h1>
+  <p class="muted">数字可溯源、叠合先建立对应关系、基准使用外部留出集、OIDC 验签、一条命令复现。</p>
+  <p><a href="/">← 返回 3D 工作台</a> · <a href="index.html">离线 index.html</a></p>
+</header>
 
-  <div class="layout">
-    <aside>
-      <a href="#quickstart">1. 快速启动</a>
-      <a href="#oidc">2. OIDC 1.0 认证配置</a>
-      <a href="#decision">3. 决策模型与基准数据集</a>
-      <a href="#bioaudit">4. 生物学真实性审计</a>
-      <a href="#mcp">5. AI Agent MCP 接入</a>
-      <a href="#testspec">6. 测试规范与门禁</a>
-    </aside>
+<div class="card warn">
+  <b>先看限制：</b>Holdout 四分类准确率为 73.3%（Wilson 95% CI 55.6%–85.8%），二分类为 83.3%（66.4%–92.7%）。多数 holdout 标签是文献/基序推断，不是 ZmRA3 直接实验；历史保守度为估计值，T6P 参考坐标不是对接 pose。完整不利结果见仓库 <code>ACCEPTANCE.md</code> 与 <code>evidence/benchmark_holdout.json</code>。
+</div>
 
-    <main>
-      <section id="quickstart">
-        <h1>RA3·MolStudio v9.0 使用指南</h1>
-        <p>纯 Go 零 CGO 结构生物学平台，提供免登录本地 MyGo 桌面端与标准 OIDC 1.0 Web 服务端，集成 3D 分子引擎、决策模型 v9.0、Ant Design X 科研 AI 助手与 Streamable HTTP MCP 服务。</p>
-        <h3>本地桌面端（免登录、单机直用）</h3>
-        <pre><code># 启动 MyGo 原生科研控制台
-./ra3-molstudio-desktop-v9-linux-amd64
+<div class="card">
+<h2>一条命令验证</h2>
+<pre>make verify
+# 或
+bash verify.sh</pre>
+<p>覆盖 gofmt、go vet、race、覆盖率、六平台构建、叠合不变性、US-align fixture、holdout 统计、伪造 token、前端同源/离线、生成器幂等与体积门禁。原始输出写入 <code>evidence/</code>。</p>
+</div>
 
-# 一键直进 3D 分子工作台
-./ra3-molstudio-desktop-v9-linux-amd64 -direct</code></pre>
-        <h3>Web 服务端（OIDC 1.0 单点登录）</h3>
-        <pre><code># 接入标准 OIDC IdP（Keycloak / Authing / Auth0 / Okta / 校园 SSO）
-./ra3-molstudio-server-v9-linux-amd64 \
-  -addr :8080 \
-  -oidc-issuer https://idp.example.edu.cn/realms/bio \
-  -oidc-client-id ra3-molstudio \
-  -oidc-client-secret "$OIDC_SECRET" \
-  -oidc-redirect-uri https://molstudio.example.edu.cn/api/v1/auth/oidc/callback
+<div class="card">
+<h2>启动与鉴权</h2>
+<pre>cd services/mol-core-go
+go run ./cmd/server -addr 127.0.0.1:8080
 
-# 未配置外部 issuer 时自动启用内置 OIDC Sandbox 体验模式
-./ra3-molstudio-server-v9-linux-amd64 -addr :8080</code></pre>
-      </section>
+# sandbox 默认关闭，且只允许 loopback
+go run ./cmd/server -addr 127.0.0.1:8080 -enable-sandbox</pre>
+<p><code>/mcp</code>、项目接口和 snapshot 写接口默认要求会话；只读计算接口可匿名。完整白名单见仓库 <code>docs/USER_GUIDE.md</code>。ID Token 通过 JWKS 校验 RS256/ES256 签名、<code>kid</code>、<code>iss</code>、<code>aud</code>、<code>exp</code> 与 <code>nonce</code>。</p>
+</div>
 
-      <section id="oidc">
-        <h2>OIDC 1.0 认证与个人项目架构</h2>
-        <p>v9.0 已完全移除多租户模型，所有用户身份统一遵循 OpenID Connect 1.0 Core（Authorization Code + PKCE S256），项目空间按用户 <code>sub</code> 归属并支持 <code>private</code> / <code>public</code> 可见性。</p>
-        <table>
-          <thead><tr><th>接口路径</th><th>方法</th><th>说明</th></tr></thead>
-          <tbody>
-            <tr><td><code>/api/v1/auth/config</code></td><td>GET</td><td>返回 OIDC 配置状态（<code>oidcEnabled</code>、<code>issuer</code>、<code>sandboxMode</code>）</td></tr>
-            <tr><td><code>/api/v1/auth/oidc/login</code></td><td>GET</td><td>自动发现 <code>.well-known/openid-configuration</code>，生成 PKCE S256 并跳转 IdP</td></tr>
-            <tr><td><code>/api/v1/auth/oidc/callback</code></td><td>GET</td><td>校验 <code>state</code>、<code>code_verifier</code> 与 <code>id_token</code> 声明，签发 HttpOnly 会话</td></tr>
-            <tr><td><code>/api/v1/auth/oidc/dev-login</code></td><td>POST</td><td>无外部 IdP 时的 OIDC Sandbox 签发入口</td></tr>
-            <tr><td><code>/api/v1/projects</code></td><td>GET/POST</td><td>查询或创建当前 OIDC 用户的科研项目</td></tr>
-          </tbody>
-        </table>
-      </section>
+<div class="card">
+<h2>主要文档</h2>
+<ul>
+  <li><code>docs/METHODS.md</code>：NW 对应、Kabsch、迭代精修、TM/GDT、决策模型与 Wilson 统计</li>
+  <li><code>docs/DATA_PROVENANCE.md</code>：PDB、T6P、保守度、5DXL、US-align 与数据集 sha256</li>
+  <li><code>docs/TEST_SPEC_AND_BENCHMARK.md</code>：门禁、dev/train-fit 与 holdout 协议</li>
+  <li><code>docs/USER_GUIDE.md</code>：匿名白名单、HTTP 限制、MCP、离线快照与 ToolUniverse proxy 说明</li>
+  <li><code>CHANGELOG.md</code>：v9 → v13 的公开数字更正记录</li>
+</ul>
+</div>
 
-      <section id="decision">
-        <h2>决策模型 v9.0 与基准数据集</h2>
-        <p>融合 Zamyatnin 体积、Kyte-Doolittle 疏水性、电荷、<strong>Grantham (1974) 理化距离</strong>、<strong>NCBI BLOSUM62</strong>、<code>AF-Q1W5S8</code> 真实 <code>CN10</code> 埋藏度、平滑 Logistic 活性腔衰减与 10 物种 ClustalO 保守度。基准数据集 <code>datasets/zmra3_mutation_benchmark_v9.{json,csv}</code> 包含 22 个经 UniProt <code>Q1W5S8</code> 序列与文献/晶体双重校验的突变。</p>
-        <div class="kpi-grid">
-          <div class="kpi"><div class="v">95.5%</div><div class="l">基准集总准确率 (21/22)</div></div>
-          <div class="kpi"><div class="v">0.935</div><div class="l">四分类 Macro-F1</div></div>
-          <div class="kpi"><div class="v">0.884</div><div class="l">Spearman 秩相关 ρ</div></div>
-          <div class="kpi"><div class="v">22 项</div><div class="l">Q1W5S8 实测校验样本</div></div>
-        </div>
-      </section>
-
-      <section id="bioaudit">
-        <h2>生物学真实性与立体化学审计</h2>
-        <p>通过 <code>POST /api/v1/qc/bio-audit</code> 直接解析主链 <code>N–Cα–C</code> 坐标，验证 Ramachandran 分布、肽键 <code>C(i)–N(i+1)</code>、Cα 连续性及 HAD Motif I–IV 三维几何：</p>
-        <table>
-          <thead><tr><th>结构基准</th><th>Ramachandran 优势区</th><th>肽键均值</th><th>HAD 催化几何</th><th>综合分</th></tr></thead>
-          <tbody>
-            <tr><td><code>AF-Q1W5S8.pdb</code> (361 aa)</td><td><strong>96.1%</strong> (离群 0.3%)</td><td>1.335 Å (0 异常)</td><td>DYDGT 6.52 Å · GDDRTD 7.54 Å · K278 9.35 Å</td><td><strong>100.0</strong></td></tr>
-            <tr><td><code>5DXL.pdb</code> (晶体 1.573 Å)</td><td><strong>98.4%</strong></td><td>1.330 Å (0 异常)</td><td>实验晶体基准对照</td><td><strong>100.0</strong></td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="mcp">
-        <h2>AI Agent MCP 服务 (/mcp)</h2>
-        <p>支持 Streamable HTTP JSON-RPC 2.0，内置 5 个工具：<code>evaluate_mutation</code>、<code>dms_matrix</code>、<code>bio_audit</code>、<code>msa_conservation</code>、<code>db_registry</code>。工作台内置 Ant Design X 科研 AI 助手已直接对接该端点。</p>
-        <pre><code>curl -s -X POST http://127.0.0.1:8080/mcp \
-  -H 'Content-Type: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"evaluate_mutation","arguments":{"mutation":"S68D"}}}'</code></pre>
-      </section>
-
-      <section id="testspec">
-        <h2>测试规范与 CI 门禁</h2>
-        <pre><code>cd services/mol-core-go
-go test -v -count=1 ./...</code></pre>
-        <p>所有提交须通过全仓库 11 个 Go 测试包：决策基准准确率 &ge; 85%、Macro-F1 &ge; 0.85、OIDC PKCE S256 端到端校验、真实结构审计优势区 &ge; 90% 以及 MyGo 原生 UI 渲染测试。</p>
-      </section>
-    </main>
-  </div>
+<div class="card">
+<h2>离线使用</h2>
+<p>双击 <code>docs/index.html</code> 即可使用内置 3D 与序列。后端不可用时，未载入快照的分析面板显示 <code>—</code>；点击「载入随包离线快照」后才显示明确标注为离线的预计算结果。每个数值旁的「来源」提供函数名、输入 sha256、版本、UTC 时间与离线标记。</p>
+<p class="muted">无 WebGL 的环境会显示 3D 不可用提示，其余面板仍可操作。</p>
+</div>
+</main>
 </body>
 </html>
