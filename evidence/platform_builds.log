@@ -4,16 +4,16 @@
 -- darwin/arm64
 -- windows/amd64
 -- windows/arm64
-total 160M
--rwxr-xr-x 1 spark spark 17M Dec 15 13:56 molstudio-desktop-darwin-amd64
--rwxr-xr-x 1 spark spark 16M Dec 15 13:56 molstudio-desktop-darwin-arm64
--rwxr-xr-x 1 spark spark 17M Dec 15 13:56 molstudio-desktop-linux-amd64
--rwxr-xr-x 1 spark spark 15M Dec 15 13:56 molstudio-desktop-linux-arm64
--rwxr-xr-x 1 spark spark 17M Dec 15 13:56 molstudio-desktop-windows-amd64.exe
--rwxr-xr-x 1 spark spark 16M Dec 15 13:56 molstudio-desktop-windows-arm64.exe
--rwxr-xr-x 1 spark spark 11M Dec 15 13:56 molstudio-server-darwin-amd64
--rwxr-xr-x 1 spark spark 11M Dec 15 13:56 molstudio-server-darwin-arm64
--rwxr-xr-x 1 spark spark 11M Dec 15 13:55 molstudio-server-linux-amd64
--rwxr-xr-x 1 spark spark 11M Dec 15 13:56 molstudio-server-linux-arm64
--rwxr-xr-x 1 spark spark 12M Dec 15 13:56 molstudio-server-windows-amd64.exe
--rwxr-xr-x 1 spark spark 11M Dec 15 13:56 molstudio-server-windows-arm64.exe
+total 161M
+-rwxr-xr-x 1 spark spark 17M Dec 15 14:07 molstudio-desktop-darwin-amd64
+-rwxr-xr-x 1 spark spark 16M Dec 15 14:07 molstudio-desktop-darwin-arm64
+-rwxr-xr-x 1 spark spark 17M Dec 15 14:07 molstudio-desktop-linux-amd64
+-rwxr-xr-x 1 spark spark 15M Dec 15 14:07 molstudio-desktop-linux-arm64
+-rwxr-xr-x 1 spark spark 17M Dec 15 14:07 molstudio-desktop-windows-amd64.exe
+-rwxr-xr-x 1 spark spark 16M Dec 15 14:07 molstudio-desktop-windows-arm64.exe
+-rwxr-xr-x 1 spark spark 12M Dec 15 14:07 molstudio-server-darwin-amd64
+-rwxr-xr-x 1 spark spark 11M Dec 15 14:07 molstudio-server-darwin-arm64
+-rwxr-xr-x 1 spark spark 11M Dec 15 14:07 molstudio-server-linux-amd64
+-rwxr-xr-x 1 spark spark 11M Dec 15 14:07 molstudio-server-linux-arm64
+-rwxr-xr-x 1 spark spark 12M Dec 15 14:07 molstudio-server-windows-amd64.exe
+-rwxr-xr-x 1 spark spark 11M Dec 15 14:07 molstudio-server-windows-arm64.exe

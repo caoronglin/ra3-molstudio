@@ -133,6 +133,8 @@ func functionForRequest(r *http.Request) string {
 		return "decision.RankBreedingTargets"
 	case p == "/api/v1/decision/dms-matrix":
 		return "decision.ComputeDMSMatrix"
+	case p == "/api/v1/decision/scorer":
+		return "decision.ExternalScorerStatus"
 	case p == "/api/v1/geom/superpose":
 		return "geom.SuperposeResidues"
 	case p == "/api/v1/geom/rmsd":

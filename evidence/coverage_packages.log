@@ -1,3 +1,3 @@
-ok  	ra3-molstudio/services/mol-core-go/internal/apiserver	0.045s	coverage: 75.5% of statements
-ok  	ra3-molstudio/services/mol-core-go/internal/decision	0.107s	coverage: 94.4% of statements
-ok  	ra3-molstudio/services/mol-core-go/internal/geom	0.391s	coverage: 95.4% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/apiserver	0.047s	coverage: 76.3% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/decision	0.121s	coverage: 92.8% of statements
+ok  	ra3-molstudio/services/mol-core-go/internal/geom	0.362s	coverage: 95.4% of statements

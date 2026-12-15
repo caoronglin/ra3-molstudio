@@ -40,6 +40,7 @@ type Server struct {
 	allowedOrigins  []string
 	allowFileOrigin bool
 	mcpLimiter      *tokenBucket
+	extScorer       decision.ExternalScorer
 	extraRoutes     func(*http.ServeMux) // test-only hook for explicit 500-path coverage
 }
 
@@ -52,7 +53,14 @@ func New(authMgr *auth.Manager, projects *workspace.Store, embeddedUI []byte, mo
 		allowedOrigins:  []string{"https://caoronglin.github.io"},
 		allowFileOrigin: true,
 		mcpLimiter:      newTokenBucket(20, 40),
+		extScorer:       decision.ExternalScorerFromEnv(),
 	}
+}
+
+// SetExternalScorer configures an optional pluggable ExternalScorer (e.g.
+// HTTP or local ONNX ESM-2 adapter). Pass nil to run 100% offline.
+func (s *Server) SetExternalScorer(ext decision.ExternalScorer) {
+	s.extScorer = ext
 }
 
 // SetAllowedOrigins replaces the explicit CORS allowlist. Loopback HTTP
@@ -142,6 +150,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/v1/provenance/verify", s.handleVerifySnapshot)
 	mux.HandleFunc("/api/v1/fetch/", s.handleFetchProxy)
 	mux.HandleFunc("/api/v1/decision/dms-matrix", s.handleDMSMatrix)
+	mux.HandleFunc("/api/v1/decision/scorer", s.handleDecisionScorer)
 	mux.HandleFunc("/api/v1/geom/superpose", s.handleSuperpose)
 	mux.HandleFunc("/api/v1/qc/druggability", s.handleDruggability)
 	mux.HandleFunc("/api/v1/qc/detect-pockets", s.handleDetectPockets)
@@ -457,10 +466,32 @@ func (s *Server) handleRMSD(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, res)
 }
 
+func (s *Server) handleDecisionScorer(w http.ResponseWriter, r *http.Request) {
+	provider := ""
+	if s.extScorer != nil {
+		provider = s.extScorer.Name()
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"modelVersion":     decision.ModelVersion,
+		"externalEnabled":  s.extScorer != nil,
+		"externalProvider": provider,
+	})
+}
+
 func (s *Server) handleDecisionEvaluate(w http.ResponseWriter, r *http.Request) {
 	var in decision.MutationInput
 	if err := decodeJSONBody(r, &in); err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
+		return
+	}
+	if s.extScorer != nil {
+		res, _, err := decision.EvaluateWithExternal(in, s.extScorer)
+		if err != nil {
+			w.Header().Set("X-External-Scorer-Error", err.Error())
+		} else {
+			w.Header().Set("X-External-Scorer", s.extScorer.Name())
+		}
+		writeJSON(w, http.StatusOK, res)
 		return
 	}
 	writeJSON(w, http.StatusOK, decision.EvaluateMutation(in))
@@ -491,6 +522,20 @@ func (s *Server) handleDecisionEvaluateAny(w http.ResponseWriter, r *http.Reques
 	}
 	if body.BurialCN10 == nil || body.PocketDistAng == nil || body.Conservation == nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "burialCn10, pocketDistAng and conservation are required; no centroid/0.72/85 fallback is permitted"})
+		return
+	}
+	if s.extScorer != nil {
+		if _, _, _, parseErr := decision.ParseMutationCode(body.Mutation); parseErr != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": parseErr.Error()})
+			return
+		}
+		res, extErr := decision.EvaluateAnyMutationWithExternal(body.Mutation, *body.BurialCN10, *body.PocketDistAng, *body.Conservation, body.InIDR, body.InNLS, body.PLDDT, s.extScorer)
+		if extErr != nil {
+			w.Header().Set("X-External-Scorer-Error", extErr.Error())
+		} else {
+			w.Header().Set("X-External-Scorer", s.extScorer.Name())
+		}
+		writeJSON(w, http.StatusOK, res)
 		return
 	}
 	res, err := decision.EvaluateAnyMutationWithPLDDT(body.Mutation, *body.BurialCN10, *body.PocketDistAng, *body.Conservation, body.InIDR, body.InNLS, body.PLDDT)

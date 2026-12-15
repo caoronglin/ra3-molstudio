@@ -1,11 +1,11 @@
 {
   "version": "13.0.0",
-  "outputSha256": "433a83f616ab063d04542e706c4b9a94b9b30e9cc8170270a5bcee89b835a731",
-  "outputBytes": 2553063,
+  "outputSha256": "0c987476668e4395db329e462480fe161f882ad31b8917470be58cef169b4b19",
+  "outputBytes": 2556356,
   "inputSha256": {
     "web/decision_snapshot.js": "63253de119cb74d0d20a1202e9a6070c065c791fc359d78037d125b4d2534849",
     "web/offline_snapshot.js": "2878204c73a0c33633a38bc764e6f2316e83ec4ebf95621969d8fbbc7be32c60",
-    "web/template.html": "05c4507589bc0c7c9e99fc15dd86db7c17706ece129307a5f0bd984b87f13b97",
+    "web/template.html": "b4e03d1e08b1e7e00a0a2a9ea414da90b66cb2eea25c947f0bd0b99fcd6c92d9",
     "web/vendor/lucide.min.js": "1b22c6c04a1c69b75a41c64c7ea992657e8f628dabd6324984ffc61c3761a56a",
     "web/vendor/tailwind.min.js": "c508b02b18473e0e40cad96602e58bc01f33d37f767b001336a79fcd82191d89",
     "web/vendor/three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"

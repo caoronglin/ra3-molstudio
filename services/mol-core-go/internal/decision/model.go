@@ -155,6 +155,7 @@ type MutationDecision struct {
 	Recommendation       string           `json:"recommendation"`
 	ModelVersion         string           `json:"modelVersion,omitempty"`
 	Biophysical          BiophysicalTerms `json:"biophysical,omitempty"`
+	External             *ExternalScore   `json:"external,omitempty"`
 }
 
 type BreedingWeights struct {

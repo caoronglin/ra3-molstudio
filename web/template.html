@@ -385,8 +385,11 @@
           </div>
 
           <div id="mutCard" class="p-2.5 rounded-lg bg-[#fafafa] border border-[#f0f0f0] space-y-2">
-            <div class="flex items-center justify-between">
-              <strong id="mCode" class="mono text-sm" data-source="decision.EvaluateZmRA3Mutation">—</strong>
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1.5">
+                <strong id="mCode" class="mono text-sm" data-source="decision.EvaluateZmRA3Mutation">—</strong>
+                <span id="mVer" class="text-[9px] mono text-[rgba(0,0,0,0.45)]" data-source="decision.EvaluateZmRA3Mutation">—</span>
+              </div>
               <span id="mCat" class="ant-tag ant-tag-blue" data-source="decision.EvaluateZmRA3Mutation">待计算</span>
             </div>
             <div class="grid grid-cols-3 gap-1.5 mono text-center">
@@ -402,6 +405,22 @@
               <div class="p-1 bg-white rounded border border-[#f0f0f0]"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">理化</div><div id="mPhys" class="font-semibold" data-source="decision.EvaluateZmRA3Mutation">—</div></div>
               <div class="p-1 bg-white rounded border border-[#f0f0f0]"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">进化</div><div id="mEvo" class="font-semibold" data-source="decision.EvaluateZmRA3Mutation">—</div></div>
               <div class="p-1 bg-white rounded border border-[#f0f0f0]"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">MJ势能</div><div id="mMJ" class="font-semibold text-[#1677ff]" data-source="decision.EvaluateZmRA3Mutation">—</div></div>
+            </div>
+            <div class="pt-1 border-t border-[#f0f0f0] space-y-1">
+              <div class="text-[9px] text-[rgba(0,0,0,0.45)] flex items-center justify-between">
+                <span>生物物理第一性原理能量分项</span>
+                <span class="mono">Pace-Scholtz / Eriksson / HAD</span>
+              </div>
+              <div id="mBiophys" class="grid grid-cols-4 gap-1 mono text-center text-[10px]">
+                <div class="p-1 bg-white rounded border border-[#f0f0f0]" title="Pace & Scholtz (1998) α-螺旋倾向性自由能 (kcal/mol)"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">螺旋倾向</div><div id="mHelix" class="font-semibold text-[#722ed1]" data-source="decision.EvaluateZmRA3Mutation">—</div></div>
+                <div class="p-1 bg-white rounded border border-[#f0f0f0]" title="Eriksson et al. (1992) 非对称核心空腔/位阻体积能 (kcal/mol)"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">非对称体积</div><div id="mVol" class="font-semibold text-[#fa8c16]" data-source="decision.EvaluateZmRA3Mutation">—</div></div>
+                <div class="p-1 bg-white rounded border border-[#f0f0f0]" title="化学与进化替换烈度 (0-1)"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">替换烈度</div><div id="mSev" class="font-semibold" data-source="decision.EvaluateZmRA3Mutation">—</div></div>
+                <div class="p-1 bg-white rounded border border-[#f0f0f0]" title="HAD-IIB 催化官能团保留调制因子 (0-1)"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">催化调制</div><div id="mCatMod" class="font-semibold text-[#13c2c2]" data-source="decision.EvaluateZmRA3Mutation">—</div></div>
+              </div>
+            </div>
+            <div id="mExtRow" class="hidden p-1.5 bg-[#f0f5ff] rounded border border-[#adc6ff] flex items-center justify-between text-[10px] mono">
+              <span id="mExtProv" class="text-[#1d39c4] font-semibold">—</span>
+              <span id="mExtScore" class="text-[#1d39c4]">—</span>
             </div>
             <div id="mRec" class="text-[11px] text-[rgba(0,0,0,0.65)]" data-source="decision.EvaluateZmRA3Mutation">输入突变后评估</div>
           </div>
@@ -1235,7 +1254,8 @@
 
   // --- DECISION MODEL & DMS & RAMACHANDRAN (Serverless Local Execution) ---
   function clearMutationPanels(reason) {
-    ['mCode','mCat','mDDG','mFold','mDec','mB62','mGran','mConf','mPack','mPhys','mEvo','mMJ','mRec'].forEach(id => setUnavailable(id, reason, 'decision.EvaluateZmRA3Mutation'));
+    ['mCode','mVer','mCat','mDDG','mFold','mDec','mB62','mGran','mConf','mPack','mPhys','mEvo','mMJ','mHelix','mVol','mSev','mCatMod','mRec'].forEach(id => setUnavailable(id, reason, 'decision.EvaluateZmRA3Mutation'));
+    if ($('mExtRow')) $('mExtRow').classList.add('hidden');
   }
 
   function renderMutation(m, prov) {
@@ -1252,6 +1272,22 @@
     setValue('mPhys', String(m.physChemSubScore), meta);
     setValue('mEvo', String(m.evoSubScore), meta);
     setValue('mMJ', String(m.mjContactDdg), meta);
+    setValue('mVer', m.modelVersion || 'biophys-evo', meta);
+    const bp = m.biophysical || {};
+    const fmtSigned = (v) => (typeof v === 'number' ? `${v >= 0 ? '+' : ''}${v.toFixed(2)}` : '—');
+    setValue('mHelix', fmtSigned(bp.helixPropensityDdg), meta);
+    setValue('mVol', fmtSigned(bp.asymmetricVolDdg), meta);
+    setValue('mSev', typeof bp.subSeverity === 'number' ? bp.subSeverity.toFixed(2) : '—', meta);
+    setValue('mCatMod', typeof bp.catalyticChemMod === 'number' ? bp.catalyticChemMod.toFixed(2) : '—', meta);
+    if ($('mExtRow')) {
+      if (m.external && m.external.provider) {
+        $('mExtRow').classList.remove('hidden');
+        setValue('mExtProv', `外部模型: ${m.external.provider}`, meta);
+        setValue('mExtScore', `logOdds ${Number(m.external.logOdds || 0).toFixed(2)} · 破坏概率 ${m.external.disruptProb}%`, meta);
+      } else {
+        $('mExtRow').classList.add('hidden');
+      }
+    }
     setValue('mRec', m.recommendation, meta);
   }
 
