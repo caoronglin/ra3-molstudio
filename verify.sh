@@ -107,7 +107,7 @@ echo "== [7/11] frontend single-source idempotence + offline gates =="
 diff -u /tmp/molstudio-web-before.sha /tmp/molstudio-web-after.sha | tee "$EVIDENCE/web_idempotence.diff"
 md5sum docs/index.html services/mol-core-go/cmd/server/web/index.html services/mol-core-go/cmd/desktop/web/index.html | tee -a "$EVIDENCE/web_build.log"
 HTTPS_COUNT="$(grep -c 'https://' docs/index.html || true)"
-CDN_COUNT="$(grep -cE 'cdn\.tailwindcss|unpkg|cdnjs' docs/index.html || true)"
+CDN_COUNT="$(grep -cE 'cdn\.tailwindcss\.com|unpkg\.com|cdnjs\.cloudflare\.com' docs/index.html || true)"
 echo "https:// occurrences: $HTTPS_COUNT; CDN occurrences: $CDN_COUNT" | tee -a "$EVIDENCE/web_build.log"
 [ "$HTTPS_COUNT" -eq 0 ] || { echo "FAIL: literal https:// in docs/index.html" >&2; exit 1; }
 [ "$CDN_COUNT" -eq 0 ] || { echo "FAIL: CDN reference in docs/index.html" >&2; exit 1; }

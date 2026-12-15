@@ -10,4 +10,4 @@
     bio_audit_test.go:38: 5DXL Crystal BioAudit: res=272 ramaFav=98.4% pep=1.330Å score=85.0
 --- PASS: TestRunBioAuditRealZmRA3And5DXL (0.00s)
 PASS
-ok  	ra3-molstudio/services/mol-core-go/internal/qc	0.026s
+ok  	ra3-molstudio/services/mol-core-go/internal/qc	0.024s

@@ -1,5 +1,5 @@
-web build 13.0.0: 2476235 bytes, sha256=1d524f04931e3716616a611bf1d63bf5bbd67cbe455f2e7e4f378e383415be6b, 4 identical outputs
-5f09f4483308f50971b1e3bc841a32f6  docs/index.html
-5f09f4483308f50971b1e3bc841a32f6  services/mol-core-go/cmd/server/web/index.html
-5f09f4483308f50971b1e3bc841a32f6  services/mol-core-go/cmd/desktop/web/index.html
+web build 13.0.0: 2553063 bytes, sha256=433a83f616ab063d04542e706c4b9a94b9b30e9cc8170270a5bcee89b835a731, 4 identical outputs
+02567ba8853bf4b53cb0e53fdfb0d216  docs/index.html
+02567ba8853bf4b53cb0e53fdfb0d216  services/mol-core-go/cmd/server/web/index.html
+02567ba8853bf4b53cb0e53fdfb0d216  services/mol-core-go/cmd/desktop/web/index.html
 https:// occurrences: 0; CDN occurrences: 0

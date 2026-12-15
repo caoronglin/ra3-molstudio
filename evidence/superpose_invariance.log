@@ -2,10 +2,10 @@
     superpose_invariance_test.go:54: PASS identity: pairs=361 RMSD=0.0000 Å TM=1.000000
     superpose_invariance_test.go:69: PASS N-terminal +10 offset: pairs=351 RMSD=0.0000 Å TM=0.9723
     superpose_invariance_test.go:83: PASS input-order invariance: pairs=361 RMSD=0.0000 Å TM=1.0000 deltaTM=0.000000
---- PASS: TestSuperposeInvariance (0.14s)
+--- PASS: TestSuperposeInvariance (0.13s)
 === RUN   TestSuperposeMatchesUSalignFixture
     superpose_invariance_test.go:127: US-align gold: pairs=246 RMSD=4.64 TM_mobile=0.52175 TM_target=0.66330
     superpose_invariance_test.go:128: MolStudio:     pairs=235 RMSD=4.57 TM_mobile=0.5163 TM_target=0.6585
---- PASS: TestSuperposeMatchesUSalignFixture (0.07s)
+--- PASS: TestSuperposeMatchesUSalignFixture (0.06s)
 PASS
-ok  	ra3-molstudio/services/mol-core-go/internal/geom	0.215s
+ok  	ra3-molstudio/services/mol-core-go/internal/geom	0.185s

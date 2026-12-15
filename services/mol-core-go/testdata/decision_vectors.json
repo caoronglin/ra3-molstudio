@@ -28,20 +28,27 @@
         "deltaVolumeA3": 27.5,
         "deltaHydro": -2.5,
         "deltaCharge": 0,
-        "ddgKcalMol": 2.31,
+        "ddgKcalMol": 2.39,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 1.56,
-        "packingSubScore": 80,
+        "packingSubScore": 54.9,
         "physChemSubScore": 27.1,
-        "evoSubScore": 49,
-        "consensusAgreement": 70.7,
-        "foldDestabRisk": 84.2,
-        "catalyticDisruptProb": 75.2,
-        "moonlightingRetain": 24.2,
-        "decoupleOpportunity": 15.7,
+        "evoSubScore": 29.2,
+        "consensusAgreement": 82.9,
+        "foldDestabRisk": 82.3,
+        "catalyticDisruptProb": 74,
+        "moonlightingRetain": 25.9,
+        "decoupleOpportunity": 17,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.43,
+          "asymmetricVolDdg": 0.99,
+          "subSeverity": 0.424,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -73,17 +80,24 @@
         "ddgKcalMol": 0.15,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 1.4,
-        "packingSubScore": 48.2,
+        "packingSubScore": 24.2,
         "physChemSubScore": 34.6,
-        "evoSubScore": 37.7,
-        "consensusAgreement": 92.1,
+        "evoSubScore": 20.1,
+        "consensusAgreement": 91.8,
         "foldDestabRisk": 6.1,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 94.5,
         "decoupleOpportunity": 95.6,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.01,
+          "subSeverity": 0.331,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -112,20 +126,27 @@
         "deltaVolumeA3": -22.5,
         "deltaHydro": 5.3,
         "deltaCharge": 1,
-        "ddgKcalMol": 1.44,
+        "ddgKcalMol": 1.34,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.83,
-        "packingSubScore": 20.6,
+        "packingSubScore": 19.2,
         "physChemSubScore": 37.8,
-        "evoSubScore": 67.9,
-        "consensusAgreement": 73.6,
-        "foldDestabRisk": 36.7,
+        "evoSubScore": 62.1,
+        "consensusAgreement": 76.3,
+        "foldDestabRisk": 37.2,
         "catalyticDisruptProb": 99,
-        "moonlightingRetain": 67,
-        "decoupleOpportunity": 33.2,
+        "moonlightingRetain": 66.5,
+        "decoupleOpportunity": 33,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.27,
+          "subSeverity": 0.851,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -154,20 +175,27 @@
         "deltaVolumeA3": 27.3,
         "deltaHydro": 0,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.62,
+        "ddgKcalMol": 0.54,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.22,
-        "packingSubScore": 22.3,
+        "packingSubScore": 15.6,
         "physChemSubScore": 5.2,
-        "evoSubScore": 55,
-        "consensusAgreement": 72.1,
-        "foldDestabRisk": 23.2,
+        "evoSubScore": 26.9,
+        "consensusAgreement": 88,
+        "foldDestabRisk": 21.7,
         "catalyticDisruptProb": 97,
-        "moonlightingRetain": 79.1,
-        "decoupleOpportunity": 40.8,
+        "moonlightingRetain": 80.5,
+        "decoupleOpportunity": 41.6,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.45,
+          "subSeverity": 0.271,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -196,20 +224,27 @@
         "deltaVolumeA3": 3,
         "deltaHydro": 0,
         "deltaCharge": 1,
-        "ddgKcalMol": 0.49,
+        "ddgKcalMol": 0.35,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.12,
-        "packingSubScore": 13.4,
+        "packingSubScore": 6.2,
         "physChemSubScore": 13.7,
-        "evoSubScore": 55,
-        "consensusAgreement": 73.6,
-        "foldDestabRisk": 20.8,
+        "evoSubScore": 24.8,
+        "consensusAgreement": 89.7,
+        "foldDestabRisk": 18.5,
         "catalyticDisruptProb": 99,
-        "moonlightingRetain": 81.3,
-        "decoupleOpportunity": 41.5,
+        "moonlightingRetain": 83.4,
+        "decoupleOpportunity": 42.7,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.05,
+          "subSeverity": 0.216,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -238,20 +273,27 @@
         "deltaVolumeA3": -22.5,
         "deltaHydro": 5.3,
         "deltaCharge": 1,
-        "ddgKcalMol": 1.37,
+        "ddgKcalMol": 1.28,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.79,
-        "packingSubScore": 19.2,
+        "packingSubScore": 17.9,
         "physChemSubScore": 36.2,
-        "evoSubScore": 67.3,
-        "consensusAgreement": 73.1,
-        "foldDestabRisk": 34.8,
+        "evoSubScore": 61.6,
+        "consensusAgreement": 75.8,
+        "foldDestabRisk": 35.2,
         "catalyticDisruptProb": 99,
-        "moonlightingRetain": 68.7,
-        "decoupleOpportunity": 34.2,
+        "moonlightingRetain": 68.3,
+        "decoupleOpportunity": 34,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.26,
+          "subSeverity": 0.851,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -280,20 +322,27 @@
         "deltaVolumeA3": 27.3,
         "deltaHydro": 0,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.59,
+        "ddgKcalMol": 0.51,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.21,
-        "packingSubScore": 20.9,
+        "packingSubScore": 14.7,
         "physChemSubScore": 5,
-        "evoSubScore": 55,
-        "consensusAgreement": 71.8,
-        "foldDestabRisk": 21.8,
+        "evoSubScore": 26.9,
+        "consensusAgreement": 87.9,
+        "foldDestabRisk": 20.5,
         "catalyticDisruptProb": 97,
-        "moonlightingRetain": 80.4,
-        "decoupleOpportunity": 41.6,
+        "moonlightingRetain": 81.6,
+        "decoupleOpportunity": 42.2,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.43,
+          "subSeverity": 0.271,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -322,20 +371,27 @@
         "deltaVolumeA3": 3,
         "deltaHydro": 0,
         "deltaCharge": 1,
-        "ddgKcalMol": 0.46,
+        "ddgKcalMol": 0.33,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.12,
-        "packingSubScore": 12.3,
+        "packingSubScore": 5.7,
         "physChemSubScore": 13.2,
-        "evoSubScore": 55,
-        "consensusAgreement": 73.1,
-        "foldDestabRisk": 19.5,
+        "evoSubScore": 24.8,
+        "consensusAgreement": 89.4,
+        "foldDestabRisk": 17.4,
         "catalyticDisruptProb": 99,
-        "moonlightingRetain": 82.5,
-        "decoupleOpportunity": 42.2,
+        "moonlightingRetain": 84.3,
+        "decoupleOpportunity": 43.3,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.05,
+          "subSeverity": 0.216,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -364,20 +420,27 @@
         "deltaVolumeA3": -22.5,
         "deltaHydro": 5.3,
         "deltaCharge": 1,
-        "ddgKcalMol": 1.44,
+        "ddgKcalMol": 1.34,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.83,
-        "packingSubScore": 20.6,
+        "packingSubScore": 19.2,
         "physChemSubScore": 37.8,
-        "evoSubScore": 67.9,
-        "consensusAgreement": 73.6,
-        "foldDestabRisk": 36.7,
+        "evoSubScore": 62.1,
+        "consensusAgreement": 76.3,
+        "foldDestabRisk": 37.2,
         "catalyticDisruptProb": 99,
-        "moonlightingRetain": 67,
-        "decoupleOpportunity": 33.2,
+        "moonlightingRetain": 66.5,
+        "decoupleOpportunity": 33,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.27,
+          "subSeverity": 0.851,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -406,20 +469,27 @@
         "deltaVolumeA3": 27.3,
         "deltaHydro": 0,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.62,
+        "ddgKcalMol": 0.54,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.22,
-        "packingSubScore": 22.3,
+        "packingSubScore": 15.6,
         "physChemSubScore": 5.2,
-        "evoSubScore": 55,
-        "consensusAgreement": 72.1,
-        "foldDestabRisk": 23.2,
+        "evoSubScore": 26.9,
+        "consensusAgreement": 88,
+        "foldDestabRisk": 21.7,
         "catalyticDisruptProb": 97,
-        "moonlightingRetain": 79.1,
-        "decoupleOpportunity": 40.8,
+        "moonlightingRetain": 80.5,
+        "decoupleOpportunity": 41.6,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.45,
+          "subSeverity": 0.271,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -448,20 +518,27 @@
         "deltaVolumeA3": 3,
         "deltaHydro": 0,
         "deltaCharge": 1,
-        "ddgKcalMol": 0.49,
+        "ddgKcalMol": 0.35,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.12,
-        "packingSubScore": 13.4,
+        "packingSubScore": 6.2,
         "physChemSubScore": 13.7,
-        "evoSubScore": 55,
-        "consensusAgreement": 73.6,
-        "foldDestabRisk": 20.8,
+        "evoSubScore": 24.8,
+        "consensusAgreement": 89.7,
+        "foldDestabRisk": 18.5,
         "catalyticDisruptProb": 99,
-        "moonlightingRetain": 81.3,
-        "decoupleOpportunity": 41.5,
+        "moonlightingRetain": 83.4,
+        "decoupleOpportunity": 42.7,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.05,
+          "subSeverity": 0.216,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -490,20 +567,27 @@
         "deltaVolumeA3": 3,
         "deltaHydro": 0,
         "deltaCharge": 1,
-        "ddgKcalMol": 0.49,
+        "ddgKcalMol": 0.35,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.12,
-        "packingSubScore": 13.4,
+        "packingSubScore": 6.2,
         "physChemSubScore": 13.7,
-        "evoSubScore": 55,
-        "consensusAgreement": 73.6,
-        "foldDestabRisk": 20.8,
+        "evoSubScore": 24.8,
+        "consensusAgreement": 89.7,
+        "foldDestabRisk": 18.5,
         "catalyticDisruptProb": 99,
-        "moonlightingRetain": 81.3,
-        "decoupleOpportunity": 41.5,
+        "moonlightingRetain": 83.4,
+        "decoupleOpportunity": 42.7,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.05,
+          "subSeverity": 0.216,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -529,20 +613,27 @@
         "deltaVolumeA3": 5.4,
         "deltaHydro": 0,
         "deltaCharge": 1,
-        "ddgKcalMol": 0.45,
+        "ddgKcalMol": 0.38,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.17,
-        "packingSubScore": 13.9,
+        "packingSubScore": 7.2,
         "physChemSubScore": 14.3,
-        "evoSubScore": 33.6,
-        "consensusAgreement": 87.6,
-        "foldDestabRisk": 19.6,
+        "evoSubScore": 15.8,
+        "consensusAgreement": 94.9,
+        "foldDestabRisk": 17.6,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 82.4,
-        "decoupleOpportunity": 70.6,
+        "moonlightingRetain": 84.2,
+        "decoupleOpportunity": 71.6,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.09,
+          "subSeverity": 0.245,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -568,20 +659,27 @@
         "deltaVolumeA3": -27.3,
         "deltaHydro": 0,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.62,
+        "ddgKcalMol": 0.52,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.26,
-        "packingSubScore": 25.4,
+        "packingSubScore": 17.2,
         "physChemSubScore": 5.7,
-        "evoSubScore": 35.5,
-        "consensusAgreement": 83.3,
-        "foldDestabRisk": 24.7,
+        "evoSubScore": 16.6,
+        "consensusAgreement": 92.9,
+        "foldDestabRisk": 22,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 77.8,
-        "decoupleOpportunity": 68,
+        "moonlightingRetain": 80.2,
+        "decoupleOpportunity": 69.4,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.09,
+          "asymmetricVolDdg": 0.35,
+          "subSeverity": 0.241,
+          "catalyticChemMod": 0.68
+        }
       }
     },
     {
@@ -607,20 +705,27 @@
         "deltaVolumeA3": 5.4,
         "deltaHydro": 0,
         "deltaCharge": 1,
-        "ddgKcalMol": 0.41,
+        "ddgKcalMol": 0.34,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.15,
-        "packingSubScore": 11.5,
+        "packingSubScore": 6,
         "physChemSubScore": 12.9,
-        "evoSubScore": 37.7,
-        "consensusAgreement": 83.8,
-        "foldDestabRisk": 17,
+        "evoSubScore": 17.8,
+        "consensusAgreement": 93.5,
+        "foldDestabRisk": 15.5,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 84.7,
-        "decoupleOpportunity": 72,
+        "moonlightingRetain": 86.1,
+        "decoupleOpportunity": 72.7,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.08,
+          "subSeverity": 0.245,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -646,20 +751,27 @@
         "deltaVolumeA3": 5.4,
         "deltaHydro": 0,
         "deltaCharge": 1,
-        "ddgKcalMol": 0.43,
+        "ddgKcalMol": 0.37,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.17,
-        "packingSubScore": 13.9,
+        "packingSubScore": 7.2,
         "physChemSubScore": 14.3,
-        "evoSubScore": 28,
-        "consensusAgreement": 91.2,
-        "foldDestabRisk": 19.2,
+        "evoSubScore": 13.2,
+        "consensusAgreement": 95.8,
+        "foldDestabRisk": 17.2,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 82.7,
-        "decoupleOpportunity": 70.8,
+        "moonlightingRetain": 84.5,
+        "decoupleOpportunity": 71.9,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.09,
+          "subSeverity": 0.245,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -685,7 +797,7 @@
         "deltaVolumeA3": -78.8,
         "deltaHydro": -6.3,
         "deltaCharge": -1,
-        "ddgKcalMol": 5.16,
+        "ddgKcalMol": 4.78,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 5.36,
         "packingSubScore": 98,
@@ -698,7 +810,14 @@
         "decoupleOpportunity": 15.2,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.09,
+          "asymmetricVolDdg": 1.92,
+          "subSeverity": 1,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -724,7 +843,7 @@
         "deltaVolumeA3": -78.8,
         "deltaHydro": -6.3,
         "deltaCharge": -1,
-        "ddgKcalMol": 5.52,
+        "ddgKcalMol": 5.12,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 5.73,
         "packingSubScore": 98,
@@ -737,7 +856,14 @@
         "decoupleOpportunity": 5.8,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.1,
+          "asymmetricVolDdg": 2.05,
+          "subSeverity": 1,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -763,20 +889,27 @@
         "deltaVolumeA3": 28.5,
         "deltaHydro": 2.2,
         "deltaCharge": 0,
-        "ddgKcalMol": 1.67,
+        "ddgKcalMol": 1.46,
         "ddgUncertainty": 0.55,
         "mjContactDdg": 0.84,
-        "packingSubScore": 51.7,
+        "packingSubScore": 36.9,
         "physChemSubScore": 20.1,
-        "evoSubScore": 55,
-        "consensusAgreement": 78.8,
-        "foldDestabRisk": 56.4,
-        "catalyticDisruptProb": 54.3,
-        "moonlightingRetain": 49.2,
-        "decoupleOpportunity": 36.4,
+        "evoSubScore": 32.7,
+        "consensusAgreement": 90.4,
+        "foldDestabRisk": 53.2,
+        "catalyticDisruptProb": 33.7,
+        "moonlightingRetain": 52.1,
+        "decoupleOpportunity": 44.2,
         "classCode": "Moderate_or_Neutral",
         "category": "中危构象扰动",
-        "recommendation": "位于口袋壁或过渡区（如 R148A），需结合 MD 复核。"
+        "recommendation": "位于口袋壁或过渡区（如 R148A），需结合 MD 复核。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.79,
+          "subSeverity": 0.42,
+          "catalyticChemMod": 0.62
+        }
       }
     },
     {
@@ -802,20 +935,27 @@
         "deltaVolumeA3": 79.9,
         "deltaHydro": 4.6,
         "deltaCharge": 0,
-        "ddgKcalMol": 3.5,
+        "ddgKcalMol": 3.65,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 2.29,
-        "packingSubScore": 83.3,
+        "packingSubScore": 79.6,
         "physChemSubScore": 38.7,
-        "evoSubScore": 87.3,
-        "consensusAgreement": 70.3,
-        "foldDestabRisk": 89.5,
+        "evoSubScore": 81.7,
+        "consensusAgreement": 73.3,
+        "foldDestabRisk": 94.5,
         "catalyticDisruptProb": 58.4,
-        "moonlightingRetain": 19.5,
-        "decoupleOpportunity": 17.9,
+        "moonlightingRetain": 15,
+        "decoupleOpportunity": 15.3,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 2.21,
+          "subSeverity": 0.855,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -841,7 +981,7 @@
         "deltaVolumeA3": -55.6,
         "deltaHydro": -8,
         "deltaCharge": -1,
-        "ddgKcalMol": 5.27,
+        "ddgKcalMol": 5.08,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 5.2,
         "packingSubScore": 98,
@@ -854,7 +994,14 @@
         "decoupleOpportunity": 5.8,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.18,
+          "asymmetricVolDdg": 1.45,
+          "subSeverity": 1,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -880,20 +1027,27 @@
         "deltaVolumeA3": 0,
         "deltaHydro": -0.7,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.92,
-        "ddgUncertainty": 0.55,
+        "ddgKcalMol": 0.2,
+        "ddgUncertainty": 0.38,
         "mjContactDdg": 0.05,
-        "packingSubScore": 58,
+        "packingSubScore": 16.5,
         "physChemSubScore": 4.7,
-        "evoSubScore": 49,
-        "consensusAgreement": 68.6,
-        "foldDestabRisk": 60.2,
+        "evoSubScore": 16.2,
+        "consensusAgreement": 92.6,
+        "foldDestabRisk": 41.8,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 45.8,
-        "decoupleOpportunity": 49.5,
+        "moonlightingRetain": 62.4,
+        "decoupleOpportunity": 59.1,
         "classCode": "Moderate_or_Neutral",
-        "category": "中危构象扰动",
-        "recommendation": "位于口袋壁或过渡区（如 R148A），需结合 MD 复核。"
+        "category": "中性耐受位点",
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0,
+          "subSeverity": 0.045,
+          "catalyticChemMod": 0.68
+        }
       }
     },
     {
@@ -919,7 +1073,7 @@
         "deltaVolumeA3": -55.6,
         "deltaHydro": -8,
         "deltaCharge": -1,
-        "ddgKcalMol": 4.81,
+        "ddgKcalMol": 4.64,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 4.87,
         "packingSubScore": 92.4,
@@ -932,7 +1086,14 @@
         "decoupleOpportunity": 15.6,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.17,
+          "asymmetricVolDdg": 1.35,
+          "subSeverity": 1,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -958,20 +1119,27 @@
         "deltaVolumeA3": -54,
         "deltaHydro": -6.1,
         "deltaCharge": 0,
-        "ddgKcalMol": 4.09,
+        "ddgKcalMol": 5.39,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 4.27,
-        "packingSubScore": 98,
+        "packingSubScore": 93.6,
         "physChemSubScore": 53.8,
-        "evoSubScore": 90.7,
-        "consensusAgreement": 73.9,
+        "evoSubScore": 85.6,
+        "consensusAgreement": 76.8,
         "foldDestabRisk": 98,
         "catalyticDisruptProb": 84.2,
         "moonlightingRetain": 11.8,
         "decoupleOpportunity": 5.8,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 1.77,
+          "asymmetricVolDdg": 1.39,
+          "subSeverity": 0.85,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -997,20 +1165,27 @@
         "deltaVolumeA3": -80,
         "deltaHydro": 5.7,
         "deltaCharge": -1,
-        "ddgKcalMol": 1.51,
+        "ddgKcalMol": 1.35,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.92,
-        "packingSubScore": 26.2,
+        "packingSubScore": 25.7,
         "physChemSubScore": 25.1,
-        "evoSubScore": 39.4,
-        "consensusAgreement": 91.2,
-        "foldDestabRisk": 32.1,
+        "evoSubScore": 36.3,
+        "consensusAgreement": 93.1,
+        "foldDestabRisk": 32,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 71.1,
-        "decoupleOpportunity": 64.1,
+        "moonlightingRetain": 71.2,
+        "decoupleOpportunity": 64.2,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.66,
+          "subSeverity": 0.874,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1039,20 +1214,27 @@
         "deltaVolumeA3": -80,
         "deltaHydro": 5.7,
         "deltaCharge": -1,
-        "ddgKcalMol": 2.29,
+        "ddgKcalMol": 2.04,
         "ddgUncertainty": 0.55,
         "mjContactDdg": 1.33,
-        "packingSubScore": 41.7,
+        "packingSubScore": 40.6,
         "physChemSubScore": 36.3,
-        "evoSubScore": 61.4,
-        "consensusAgreement": 85.4,
-        "foldDestabRisk": 51.1,
+        "evoSubScore": 56.6,
+        "consensusAgreement": 88.2,
+        "foldDestabRisk": 50.9,
         "catalyticDisruptProb": 99,
-        "moonlightingRetain": 54,
-        "decoupleOpportunity": 25.7,
+        "moonlightingRetain": 54.2,
+        "decoupleOpportunity": 25.8,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.96,
+          "subSeverity": 0.874,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1081,20 +1263,27 @@
         "deltaVolumeA3": -24.8,
         "deltaHydro": 0.4,
         "deltaCharge": -1,
-        "ddgKcalMol": 0.88,
+        "ddgKcalMol": 0.74,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.41,
-        "packingSubScore": 21.4,
+        "packingSubScore": 16,
         "physChemSubScore": 18.2,
-        "evoSubScore": 55,
-        "consensusAgreement": 77.5,
-        "foldDestabRisk": 27.9,
+        "evoSubScore": 32.4,
+        "consensusAgreement": 90.2,
+        "foldDestabRisk": 26.5,
         "catalyticDisruptProb": 99,
-        "moonlightingRetain": 74.9,
-        "decoupleOpportunity": 37.8,
+        "moonlightingRetain": 76.2,
+        "decoupleOpportunity": 38.5,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.04,
+          "asymmetricVolDdg": 0.3,
+          "subSeverity": 0.414,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1123,20 +1312,27 @@
         "deltaVolumeA3": 4.8,
         "deltaHydro": -0.6,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.34,
+        "ddgKcalMol": 0.19,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.14,
-        "packingSubScore": 14,
+        "packingSubScore": 5.9,
         "physChemSubScore": 4.4,
-        "evoSubScore": 55,
-        "consensusAgreement": 70.4,
-        "foldDestabRisk": 17.5,
+        "evoSubScore": 20.9,
+        "consensusAgreement": 89.9,
+        "foldDestabRisk": 14.3,
         "catalyticDisruptProb": 97,
-        "moonlightingRetain": 84.3,
-        "decoupleOpportunity": 43.8,
+        "moonlightingRetain": 87.1,
+        "decoupleOpportunity": 45.5,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.08,
+          "subSeverity": 0.114,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1168,9 +1364,9 @@
         "ddgKcalMol": 0.52,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 2.09,
-        "packingSubScore": 77.2,
+        "packingSubScore": 74.3,
         "physChemSubScore": 57.4,
-        "evoSubScore": 45.2,
+        "evoSubScore": 42.1,
         "consensusAgreement": 82.2,
         "foldDestabRisk": 16.2,
         "catalyticDisruptProb": 4,
@@ -1178,7 +1374,14 @@
         "decoupleOpportunity": 90.4,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 1.51,
+          "subSeverity": 0.874,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1210,17 +1413,24 @@
         "ddgKcalMol": 0.52,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 1.44,
-        "packingSubScore": 46.5,
+        "packingSubScore": 45.1,
         "physChemSubScore": 39.4,
-        "evoSubScore": 40.1,
-        "consensusAgreement": 95.7,
+        "evoSubScore": 37.2,
+        "consensusAgreement": 95.5,
         "foldDestabRisk": 16.2,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 75.4,
         "decoupleOpportunity": 90.4,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 1.04,
+          "subSeverity": 0.874,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1252,17 +1462,24 @@
         "ddgKcalMol": 0.52,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 1.7,
-        "packingSubScore": 58.1,
+        "packingSubScore": 56.2,
         "physChemSubScore": 46.6,
-        "evoSubScore": 43.3,
-        "consensusAgreement": 91.4,
+        "evoSubScore": 40.2,
+        "consensusAgreement": 91.1,
         "foldDestabRisk": 16.2,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 75.4,
         "decoupleOpportunity": 90.4,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 1.23,
+          "subSeverity": 0.874,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1288,20 +1505,27 @@
         "deltaVolumeA3": -54,
         "deltaHydro": -5.4,
         "deltaCharge": 0,
-        "ddgKcalMol": 4.07,
+        "ddgKcalMol": 5.5,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 4.24,
-        "packingSubScore": 98,
+        "packingSubScore": 94.7,
         "physChemSubScore": 51.4,
-        "evoSubScore": 97,
-        "consensusAgreement": 70.7,
+        "evoSubScore": 91.2,
+        "consensusAgreement": 73.5,
         "foldDestabRisk": 98,
         "catalyticDisruptProb": 84.2,
         "moonlightingRetain": 11.8,
         "decoupleOpportunity": 5.8,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 1.92,
+          "asymmetricVolDdg": 1.4,
+          "subSeverity": 0.85,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1327,20 +1551,27 @@
         "deltaVolumeA3": 6.7,
         "deltaHydro": -8.3,
         "deltaCharge": 1,
-        "ddgKcalMol": 3.6,
+        "ddgKcalMol": 3.38,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 4.27,
-        "packingSubScore": 63.4,
+        "packingSubScore": 51.3,
         "physChemSubScore": 90.6,
-        "evoSubScore": 77,
-        "consensusAgreement": 85,
+        "evoSubScore": 67.5,
+        "consensusAgreement": 78.2,
         "foldDestabRisk": 98,
         "catalyticDisruptProb": 84.2,
         "moonlightingRetain": 11.8,
         "decoupleOpportunity": 5.8,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.24,
+          "subSeverity": 0.723,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1366,20 +1597,27 @@
         "deltaVolumeA3": 6.7,
         "deltaHydro": -8.3,
         "deltaCharge": 1,
-        "ddgKcalMol": 2.83,
+        "ddgKcalMol": 2.7,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 3.49,
-        "packingSubScore": 43.2,
+        "packingSubScore": 35.1,
         "physChemSubScore": 74.2,
-        "evoSubScore": 71.9,
-        "consensusAgreement": 81,
-        "foldDestabRisk": 77.1,
-        "catalyticDisruptProb": 70.6,
-        "moonlightingRetain": 30.6,
-        "decoupleOpportunity": 20.7,
+        "evoSubScore": 62.4,
+        "consensusAgreement": 77.9,
+        "foldDestabRisk": 77.3,
+        "catalyticDisruptProb": 70.7,
+        "moonlightingRetain": 30.4,
+        "decoupleOpportunity": 20.6,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.2,
+          "subSeverity": 0.723,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1411,17 +1649,24 @@
         "ddgKcalMol": 0.11,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.03,
-        "packingSubScore": 43.3,
+        "packingSubScore": 12.3,
         "physChemSubScore": 4,
-        "evoSubScore": 49,
-        "consensusAgreement": 73,
+        "evoSubScore": 16.2,
+        "consensusAgreement": 93.1,
         "foldDestabRisk": 4.3,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 96.1,
         "decoupleOpportunity": 96.6,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0,
+          "subSeverity": 0.045,
+          "catalyticChemMod": 0.68
+        }
       }
     },
     {
@@ -1454,17 +1699,24 @@
         "ddgKcalMol": 0.4,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.24,
-        "packingSubScore": 5.9,
+        "packingSubScore": 5.7,
         "physChemSubScore": 2,
-        "evoSubScore": 50.8,
-        "consensusAgreement": 70.1,
+        "evoSubScore": 33,
+        "consensusAgreement": 81.3,
         "foldDestabRisk": 13.2,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 88.1,
         "decoupleOpportunity": 91.9,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.18,
+          "subSeverity": 0.486,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1497,17 +1749,24 @@
         "ddgKcalMol": 0.37,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.08,
-        "packingSubScore": 4.4,
+        "packingSubScore": 4.3,
         "physChemSubScore": 4.8,
-        "evoSubScore": 50.8,
-        "consensusAgreement": 70.6,
+        "evoSubScore": 38.4,
+        "consensusAgreement": 78.5,
         "foldDestabRisk": 13.3,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 88,
         "decoupleOpportunity": 91.9,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.13,
+          "subSeverity": 0.643,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1550,7 +1809,14 @@
         "decoupleOpportunity": 91.3,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.12,
+          "subSeverity": 1,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1583,17 +1849,24 @@
         "ddgKcalMol": 0.33,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.36,
-        "packingSubScore": 2.3,
+        "packingSubScore": 2.2,
         "physChemSubScore": 7.5,
-        "evoSubScore": 52,
-        "consensusAgreement": 69.9,
+        "evoSubScore": 47.3,
+        "consensusAgreement": 72.8,
         "foldDestabRisk": 11,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 90.1,
         "decoupleOpportunity": 93.1,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.06,
+          "subSeverity": 0.863,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1626,17 +1899,24 @@
         "ddgKcalMol": 0.22,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.09,
-        "packingSubScore": 2.4,
+        "packingSubScore": 2.2,
         "physChemSubScore": 2,
-        "evoSubScore": 49.5,
-        "consensusAgreement": 69.9,
+        "evoSubScore": 24.6,
+        "consensusAgreement": 85.7,
         "foldDestabRisk": 7.4,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 93.3,
         "decoupleOpportunity": 95,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.09,
+          "subSeverity": 0.282,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1669,17 +1949,24 @@
         "ddgKcalMol": 0.52,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.37,
-        "packingSubScore": 8,
+        "packingSubScore": 7.9,
         "physChemSubScore": 4,
-        "evoSubScore": 53.3,
-        "consensusAgreement": 69.8,
+        "evoSubScore": 46.6,
+        "consensusAgreement": 74,
         "foldDestabRisk": 16.8,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 84.9,
         "decoupleOpportunity": 90.1,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.24,
+          "subSeverity": 0.806,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1714,15 +2001,22 @@
         "mjContactDdg": 0.22,
         "packingSubScore": 2,
         "physChemSubScore": 4.5,
-        "evoSubScore": 52,
-        "consensusAgreement": 68.9,
+        "evoSubScore": 37,
+        "consensusAgreement": 78.5,
         "foldDestabRisk": 7,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 93.7,
         "decoupleOpportunity": 95.2,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.02,
+          "subSeverity": 0.566,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1757,15 +2051,22 @@
         "mjContactDdg": 0.04,
         "packingSubScore": 2,
         "physChemSubScore": 2,
-        "evoSubScore": 49.5,
-        "consensusAgreement": 69.8,
+        "evoSubScore": 20.9,
+        "consensusAgreement": 88,
         "foldDestabRisk": 4.8,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 95.7,
         "decoupleOpportunity": 96.3,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.01,
+          "subSeverity": 0.176,
+          "catalyticChemMod": 0.68
+        }
       }
     },
     {
@@ -1800,15 +2101,22 @@
         "mjContactDdg": 0.37,
         "packingSubScore": 2,
         "physChemSubScore": 7,
-        "evoSubScore": 50.8,
-        "consensusAgreement": 70.4,
+        "evoSubScore": 38.3,
+        "consensusAgreement": 78.3,
         "foldDestabRisk": 8.5,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 92.4,
         "decoupleOpportunity": 94.4,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.02,
+          "subSeverity": 0.64,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1843,15 +2151,22 @@
         "mjContactDdg": 0.04,
         "packingSubScore": 2,
         "physChemSubScore": 2,
-        "evoSubScore": 49.5,
-        "consensusAgreement": 69.8,
+        "evoSubScore": 20,
+        "consensusAgreement": 88.5,
         "foldDestabRisk": 4.8,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 95.7,
         "decoupleOpportunity": 96.3,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.01,
+          "subSeverity": 0.149,
+          "catalyticChemMod": 0.68
+        }
       }
     },
     {
@@ -1881,20 +2196,27 @@
         "deltaVolumeA3": 0,
         "deltaHydro": 0,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.11,
+        "ddgKcalMol": 0,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0,
         "packingSubScore": 2,
         "physChemSubScore": 2,
-        "evoSubScore": 49.5,
-        "consensusAgreement": 69.8,
-        "foldDestabRisk": 4.2,
-        "catalyticDisruptProb": 4,
-        "moonlightingRetain": 96.2,
-        "decoupleOpportunity": 96.6,
+        "evoSubScore": 14.9,
+        "consensusAgreement": 91.8,
+        "foldDestabRisk": 3,
+        "catalyticDisruptProb": 2,
+        "moonlightingRetain": 97.3,
+        "decoupleOpportunity": 97.8,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0,
+          "subSeverity": 0,
+          "catalyticChemMod": 0
+        }
       }
     },
     {
@@ -1929,15 +2251,22 @@
         "mjContactDdg": 0.37,
         "packingSubScore": 4,
         "physChemSubScore": 5.7,
-        "evoSubScore": 52,
-        "consensusAgreement": 70,
+        "evoSubScore": 47.1,
+        "consensusAgreement": 73.1,
         "foldDestabRisk": 11.7,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 89.5,
         "decoupleOpportunity": 92.7,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.12,
+          "subSeverity": 0.857,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -1972,15 +2301,22 @@
         "mjContactDdg": 0.33,
         "packingSubScore": 4.1,
         "physChemSubScore": 3.6,
-        "evoSubScore": 52,
-        "consensusAgreement": 69.4,
+        "evoSubScore": 46.8,
+        "consensusAgreement": 72.7,
         "foldDestabRisk": 10.8,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 90.3,
         "decoupleOpportunity": 93.2,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.12,
+          "subSeverity": 0.85,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2015,15 +2351,22 @@
         "mjContactDdg": 0.31,
         "packingSubScore": 2,
         "physChemSubScore": 4.7,
-        "evoSubScore": 49.5,
-        "consensusAgreement": 70.6,
+        "evoSubScore": 32.5,
+        "consensusAgreement": 81.4,
         "foldDestabRisk": 8,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 92.8,
         "decoupleOpportunity": 94.6,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.05,
+          "subSeverity": 0.508,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2058,15 +2401,22 @@
         "mjContactDdg": 0.34,
         "packingSubScore": 2,
         "physChemSubScore": 7.2,
-        "evoSubScore": 50.8,
-        "consensusAgreement": 70.5,
+        "evoSubScore": 39.2,
+        "consensusAgreement": 77.8,
         "foldDestabRisk": 9,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 91.9,
         "decoupleOpportunity": 94.1,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.03,
+          "subSeverity": 0.666,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2099,17 +2449,24 @@
         "ddgKcalMol": 0.42,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.37,
-        "packingSubScore": 5.9,
+        "packingSubScore": 5.8,
         "physChemSubScore": 4.3,
-        "evoSubScore": 50.8,
-        "consensusAgreement": 70.9,
+        "evoSubScore": 41,
+        "consensusAgreement": 77.1,
         "foldDestabRisk": 14.1,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 87.3,
         "decoupleOpportunity": 91.5,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.17,
+          "subSeverity": 0.717,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2142,17 +2499,24 @@
         "ddgKcalMol": 0.3,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.3,
-        "packingSubScore": 3.9,
+        "packingSubScore": 3.7,
         "physChemSubScore": 3,
-        "evoSubScore": 50.8,
-        "consensusAgreement": 69.9,
+        "evoSubScore": 37.1,
+        "consensusAgreement": 78.5,
         "foldDestabRisk": 10.4,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 90.6,
         "decoupleOpportunity": 93.4,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.11,
+          "subSeverity": 0.605,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2185,17 +2549,24 @@
         "ddgKcalMol": 0.2,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.05,
-        "packingSubScore": 2.1,
+        "packingSubScore": 2,
         "physChemSubScore": 2,
-        "evoSubScore": 49.5,
-        "consensusAgreement": 69.8,
+        "evoSubScore": 24.7,
+        "consensusAgreement": 85.6,
         "foldDestabRisk": 6.9,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 93.8,
         "decoupleOpportunity": 95.2,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.05,
+          "subSeverity": 0.285,
+          "catalyticChemMod": 0.68
+        }
       }
     },
     {
@@ -2228,17 +2599,24 @@
         "ddgKcalMol": 0.36,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.11,
-        "packingSubScore": 5.2,
+        "packingSubScore": 5.1,
         "physChemSubScore": 2.8,
-        "evoSubScore": 50.8,
-        "consensusAgreement": 70.2,
+        "evoSubScore": 36.4,
+        "consensusAgreement": 79.3,
         "foldDestabRisk": 11.9,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 89.3,
         "decoupleOpportunity": 92.6,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.21,
+          "subSeverity": 0.586,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2271,17 +2649,24 @@
         "ddgKcalMol": 0.23,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.11,
-        "packingSubScore": 2.7,
+        "packingSubScore": 2.5,
         "physChemSubScore": 2.2,
-        "evoSubScore": 50.8,
-        "consensusAgreement": 69.2,
+        "evoSubScore": 33.4,
+        "consensusAgreement": 80.2,
         "foldDestabRisk": 7.9,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 92.9,
         "decoupleOpportunity": 94.7,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.1,
+          "subSeverity": 0.498,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2307,20 +2692,27 @@
         "deltaVolumeA3": 10.5,
         "deltaHydro": -6.4,
         "deltaCharge": 1,
-        "ddgKcalMol": 2.97,
+        "ddgKcalMol": 2.79,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 3.56,
-        "packingSubScore": 60.9,
+        "packingSubScore": 47.6,
         "physChemSubScore": 75.1,
-        "evoSubScore": 55.7,
-        "consensusAgreement": 88.9,
-        "foldDestabRisk": 90.7,
-        "catalyticDisruptProb": 79.5,
-        "moonlightingRetain": 18.4,
-        "decoupleOpportunity": 11,
+        "evoSubScore": 45.8,
+        "consensusAgreement": 81.9,
+        "foldDestabRisk": 89.4,
+        "catalyticDisruptProb": 78.6,
+        "moonlightingRetain": 19.5,
+        "decoupleOpportunity": 11.9,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.36,
+          "subSeverity": 0.666,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2346,20 +2738,27 @@
         "deltaVolumeA3": -23.7,
         "deltaHydro": 0.8,
         "deltaCharge": 0,
-        "ddgKcalMol": 1.53,
+        "ddgKcalMol": 1.05,
         "ddgUncertainty": 0.55,
         "mjContactDdg": 0.46,
-        "packingSubScore": 59.6,
+        "packingSubScore": 39.6,
         "physChemSubScore": 19.6,
-        "evoSubScore": 61.1,
-        "consensusAgreement": 74.1,
-        "foldDestabRisk": 63.1,
+        "evoSubScore": 39.9,
+        "consensusAgreement": 87.2,
+        "foldDestabRisk": 55.1,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 43.2,
-        "decoupleOpportunity": 48,
+        "moonlightingRetain": 50.4,
+        "decoupleOpportunity": 52.1,
         "classCode": "Moderate_or_Neutral",
         "category": "中危构象扰动",
-        "recommendation": "位于口袋壁或过渡区（如 R148A），需结合 MD 复核。"
+        "recommendation": "位于口袋壁或过渡区（如 R148A），需结合 MD 复核。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.53,
+          "subSeverity": 0.381,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2385,20 +2784,27 @@
         "deltaVolumeA3": -23.7,
         "deltaHydro": 0.8,
         "deltaCharge": 0,
-        "ddgKcalMol": 1.32,
+        "ddgKcalMol": 0.92,
         "ddgUncertainty": 0.55,
         "mjContactDdg": 0.41,
-        "packingSubScore": 49.3,
+        "packingSubScore": 33.2,
         "physChemSubScore": 17.5,
-        "evoSubScore": 59.8,
-        "consensusAgreement": 75.7,
-        "foldDestabRisk": 52.9,
+        "evoSubScore": 38.6,
+        "consensusAgreement": 87.9,
+        "foldDestabRisk": 46.5,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 52.4,
-        "decoupleOpportunity": 53.3,
+        "moonlightingRetain": 58.2,
+        "decoupleOpportunity": 56.6,
         "classCode": "Moderate_or_Neutral",
         "category": "中危构象扰动",
-        "recommendation": "位于口袋壁或过渡区（如 R148A），需结合 MD 复核。"
+        "recommendation": "位于口袋壁或过渡区（如 R148A），需结合 MD 复核。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.48,
+          "subSeverity": 0.381,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2427,20 +2833,27 @@
         "deltaVolumeA3": -24.1,
         "deltaHydro": 3.4,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.3,
+        "ddgKcalMol": 0.27,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.23,
-        "packingSubScore": 5.4,
+        "packingSubScore": 4.6,
         "physChemSubScore": 4.3,
-        "evoSubScore": 22.1,
-        "consensusAgreement": 89,
-        "foldDestabRisk": 7,
+        "evoSubScore": 14.1,
+        "consensusAgreement": 93.9,
+        "foldDestabRisk": 6.7,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 93.7,
-        "decoupleOpportunity": 77.2,
+        "moonlightingRetain": 94,
+        "decoupleOpportunity": 77.3,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.11,
+          "subSeverity": 0.42,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2469,20 +2882,27 @@
         "deltaVolumeA3": -4.2,
         "deltaHydro": 4.1,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.28,
+        "ddgKcalMol": 0.27,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.33,
-        "packingSubScore": 2.5,
+        "packingSubScore": 2.1,
         "physChemSubScore": 11.5,
-        "evoSubScore": 27.2,
-        "consensusAgreement": 86.2,
-        "foldDestabRisk": 7.4,
+        "evoSubScore": 23.2,
+        "consensusAgreement": 88.3,
+        "foldDestabRisk": 7.5,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 93.3,
-        "decoupleOpportunity": 77,
+        "decoupleOpportunity": 76.9,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.02,
+          "subSeverity": 0.711,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2511,20 +2931,27 @@
         "deltaVolumeA3": -1.6,
         "deltaHydro": -1.9,
         "deltaCharge": -1,
-        "ddgKcalMol": 0.24,
+        "ddgKcalMol": 0.23,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.17,
-        "packingSubScore": 2.2,
+        "packingSubScore": 2,
         "physChemSubScore": 11.1,
-        "evoSubScore": 22.1,
-        "consensusAgreement": 89,
+        "evoSubScore": 15.7,
+        "consensusAgreement": 92.3,
         "foldDestabRisk": 6.7,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 94,
         "decoupleOpportunity": 77.3,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.01,
+          "subSeverity": 0.532,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2553,20 +2980,27 @@
         "deltaVolumeA3": 25.7,
         "deltaHydro": -1.9,
         "deltaCharge": -1,
-        "ddgKcalMol": 0.37,
+        "ddgKcalMol": 0.39,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.22,
-        "packingSubScore": 5.7,
+        "packingSubScore": 5.2,
         "physChemSubScore": 10.4,
-        "evoSubScore": 22.1,
-        "consensusAgreement": 90.7,
-        "foldDestabRisk": 9,
+        "evoSubScore": 17.5,
+        "consensusAgreement": 93.2,
+        "foldDestabRisk": 9.5,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 91.9,
-        "decoupleOpportunity": 76.1,
+        "moonlightingRetain": 91.5,
+        "decoupleOpportunity": 75.9,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.17,
+          "subSeverity": 0.666,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2595,20 +3029,27 @@
         "deltaVolumeA3": 77.2,
         "deltaHydro": 4.4,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.7,
+        "ddgKcalMol": 0.76,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.64,
-        "packingSubScore": 13.1,
+        "packingSubScore": 13,
         "physChemSubScore": 9.2,
-        "evoSubScore": 29.7,
-        "consensusAgreement": 88,
-        "foldDestabRisk": 14.7,
+        "evoSubScore": 28.7,
+        "consensusAgreement": 88.6,
+        "foldDestabRisk": 16.1,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 86.8,
-        "decoupleOpportunity": 73.2,
+        "moonlightingRetain": 85.5,
+        "decoupleOpportunity": 72.4,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.51,
+          "subSeverity": 0.927,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2637,20 +3078,27 @@
         "deltaVolumeA3": -52.6,
         "deltaHydro": 1.2,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.39,
+        "ddgKcalMol": 0.33,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.2,
-        "packingSubScore": 9.6,
+        "packingSubScore": 8.9,
         "physChemSubScore": 3,
-        "evoSubScore": 24.6,
-        "consensusAgreement": 87.8,
-        "foldDestabRisk": 9.3,
+        "evoSubScore": 18,
+        "consensusAgreement": 91.7,
+        "foldDestabRisk": 8.8,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 91.6,
-        "decoupleOpportunity": 76,
+        "moonlightingRetain": 92.1,
+        "decoupleOpportunity": 76.2,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.25,
+          "subSeverity": 0.518,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2679,20 +3127,27 @@
         "deltaVolumeA3": 40.5,
         "deltaHydro": -1.6,
         "deltaCharge": 0.1,
-        "ddgKcalMol": 0.36,
+        "ddgKcalMol": 0.39,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.18,
-        "packingSubScore": 7.8,
+        "packingSubScore": 7.3,
         "physChemSubScore": 5.4,
-        "evoSubScore": 24.6,
-        "consensusAgreement": 88.5,
-        "foldDestabRisk": 8.8,
+        "evoSubScore": 19.5,
+        "consensusAgreement": 91.6,
+        "foldDestabRisk": 9.4,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 92.1,
-        "decoupleOpportunity": 76.2,
+        "moonlightingRetain": 91.5,
+        "decoupleOpportunity": 75.9,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.27,
+          "subSeverity": 0.623,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2721,20 +3176,27 @@
         "deltaVolumeA3": 54,
         "deltaHydro": 6.1,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.62,
+        "ddgKcalMol": 0.66,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.55,
-        "packingSubScore": 9.8,
+        "packingSubScore": 9.5,
         "physChemSubScore": 9.9,
-        "evoSubScore": 27.2,
-        "consensusAgreement": 89,
-        "foldDestabRisk": 12.7,
+        "evoSubScore": 24.8,
+        "consensusAgreement": 90.4,
+        "foldDestabRisk": 13.7,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 88.6,
-        "decoupleOpportunity": 74.2,
+        "moonlightingRetain": 87.7,
+        "decoupleOpportunity": 73.7,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.35,
+          "subSeverity": 0.828,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2763,20 +3225,27 @@
         "deltaVolumeA3": 55.9,
         "deltaHydro": -2.3,
         "deltaCharge": 1,
-        "ddgKcalMol": 0.57,
+        "ddgKcalMol": 0.61,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.37,
-        "packingSubScore": 10,
+        "packingSubScore": 9.7,
         "physChemSubScore": 11.2,
-        "evoSubScore": 22.1,
-        "consensusAgreement": 92.7,
-        "foldDestabRisk": 12.4,
+        "evoSubScore": 19.1,
+        "consensusAgreement": 94.4,
+        "foldDestabRisk": 13.5,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 88.8,
-        "decoupleOpportunity": 74.4,
+        "moonlightingRetain": 87.9,
+        "decoupleOpportunity": 73.8,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.37,
+          "subSeverity": 0.783,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2805,20 +3274,27 @@
         "deltaVolumeA3": 54,
         "deltaHydro": 5.4,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.6,
+        "ddgKcalMol": 0.63,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.55,
-        "packingSubScore": 9.8,
+        "packingSubScore": 9.5,
         "physChemSubScore": 9.3,
-        "evoSubScore": 27.2,
-        "consensusAgreement": 88.8,
-        "foldDestabRisk": 12.4,
+        "evoSubScore": 24.9,
+        "consensusAgreement": 90.1,
+        "foldDestabRisk": 13.4,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 88.8,
-        "decoupleOpportunity": 74.4,
+        "moonlightingRetain": 87.9,
+        "decoupleOpportunity": 73.8,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.35,
+          "subSeverity": 0.833,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2847,20 +3323,27 @@
         "deltaVolumeA3": 50.2,
         "deltaHydro": 3.5,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.49,
+        "ddgKcalMol": 0.52,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.47,
-        "packingSubScore": 9.2,
+        "packingSubScore": 8.8,
         "physChemSubScore": 7.1,
-        "evoSubScore": 24.6,
-        "consensusAgreement": 89.5,
-        "foldDestabRisk": 10.7,
+        "evoSubScore": 20.8,
+        "consensusAgreement": 91.8,
+        "foldDestabRisk": 11.5,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 90.4,
-        "decoupleOpportunity": 75.2,
+        "moonlightingRetain": 89.7,
+        "decoupleOpportunity": 74.8,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.33,
+          "subSeverity": 0.723,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2892,17 +3375,24 @@
         "ddgKcalMol": 0.14,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.1,
-        "packingSubScore": 2.1,
+        "packingSubScore": 2,
         "physChemSubScore": 5.9,
-        "evoSubScore": 24.6,
-        "consensusAgreement": 86.7,
-        "foldDestabRisk": 4.9,
+        "evoSubScore": 16.6,
+        "consensusAgreement": 91.7,
+        "foldDestabRisk": 4.7,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 95.6,
-        "decoupleOpportunity": 78.3,
+        "moonlightingRetain": 95.8,
+        "decoupleOpportunity": 78.4,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.01,
+          "subSeverity": 0.41,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -2931,20 +3421,27 @@
         "deltaVolumeA3": 0,
         "deltaHydro": 0,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.01,
+        "ddgKcalMol": 0,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0,
         "packingSubScore": 2,
         "physChemSubScore": 2,
-        "evoSubScore": 19.5,
-        "consensusAgreement": 88.9,
-        "foldDestabRisk": 20.2,
-        "catalyticDisruptProb": 4,
-        "moonlightingRetain": 81.8,
-        "decoupleOpportunity": 70.3,
+        "evoSubScore": 5.9,
+        "consensusAgreement": 97.5,
+        "foldDestabRisk": 3,
+        "catalyticDisruptProb": 2,
+        "moonlightingRetain": 97.3,
+        "decoupleOpportunity": 79.8,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0,
+          "subSeverity": 0,
+          "catalyticChemMod": 0
+        }
       }
     },
     {
@@ -2973,20 +3470,27 @@
         "deltaVolumeA3": 31.1,
         "deltaHydro": -1.9,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.3,
+        "ddgKcalMol": 0.32,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.16,
-        "packingSubScore": 6.4,
+        "packingSubScore": 5.7,
         "physChemSubScore": 5.2,
-        "evoSubScore": 22.1,
-        "consensusAgreement": 89.6,
-        "foldDestabRisk": 7.5,
+        "evoSubScore": 15.4,
+        "consensusAgreement": 93.7,
+        "foldDestabRisk": 7.9,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 93.3,
-        "decoupleOpportunity": 76.9,
+        "moonlightingRetain": 92.9,
+        "decoupleOpportunity": 76.7,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.2,
+          "subSeverity": 0.515,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3015,20 +3519,27 @@
         "deltaVolumeA3": 60.7,
         "deltaHydro": -2.9,
         "deltaCharge": 1,
-        "ddgKcalMol": 0.63,
+        "ddgKcalMol": 0.67,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.32,
-        "packingSubScore": 10.7,
+        "packingSubScore": 10.6,
         "physChemSubScore": 11.7,
-        "evoSubScore": 24.6,
-        "consensusAgreement": 91.5,
-        "foldDestabRisk": 13.5,
+        "evoSubScore": 22.9,
+        "consensusAgreement": 92.5,
+        "foldDestabRisk": 14.7,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 87.9,
-        "decoupleOpportunity": 73.8,
+        "moonlightingRetain": 86.8,
+        "decoupleOpportunity": 73.2,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.4,
+          "subSeverity": 0.875,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3057,20 +3568,27 @@
         "deltaVolumeA3": -23.7,
         "deltaHydro": 0.8,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.21,
+        "ddgKcalMol": 0.18,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.1,
-        "packingSubScore": 5.4,
+        "packingSubScore": 4.5,
         "physChemSubScore": 4.1,
-        "evoSubScore": 22.1,
-        "consensusAgreement": 88.9,
-        "foldDestabRisk": 6.2,
+        "evoSubScore": 13.6,
+        "consensusAgreement": 94.1,
+        "foldDestabRisk": 5.8,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 94.4,
-        "decoupleOpportunity": 77.6,
+        "moonlightingRetain": 94.8,
+        "decoupleOpportunity": 77.8,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.11,
+          "subSeverity": 0.381,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3099,20 +3617,27 @@
         "deltaVolumeA3": 3.4,
         "deltaHydro": 0.9,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.09,
+        "ddgKcalMol": 0.08,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.04,
-        "packingSubScore": 2.4,
+        "packingSubScore": 2,
         "physChemSubScore": 2.5,
-        "evoSubScore": 22.1,
-        "consensusAgreement": 87.5,
-        "foldDestabRisk": 3.7,
+        "evoSubScore": 11.2,
+        "consensusAgreement": 94.3,
+        "foldDestabRisk": 3.4,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 96.7,
-        "decoupleOpportunity": 78.9,
+        "moonlightingRetain": 96.9,
+        "decoupleOpportunity": 79,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.02,
+          "subSeverity": 0.205,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3141,20 +3666,27 @@
         "deltaVolumeA3": 27.3,
         "deltaHydro": 5.8,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.44,
+        "ddgKcalMol": 0.46,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.43,
-        "packingSubScore": 5.9,
+        "packingSubScore": 5.4,
         "physChemSubScore": 8.3,
-        "evoSubScore": 24.6,
-        "consensusAgreement": 88.8,
-        "foldDestabRisk": 9.2,
+        "evoSubScore": 19.7,
+        "consensusAgreement": 91.7,
+        "foldDestabRisk": 9.7,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 91.7,
-        "decoupleOpportunity": 76,
+        "moonlightingRetain": 91.3,
+        "decoupleOpportunity": 75.8,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.18,
+          "subSeverity": 0.643,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3183,20 +3715,27 @@
         "deltaVolumeA3": 115.1,
         "deltaHydro": 0.7,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.79,
+        "ddgKcalMol": 0.87,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.68,
-        "packingSubScore": 18.7,
+        "packingSubScore": 18.4,
         "physChemSubScore": 7.4,
-        "evoSubScore": 29.7,
-        "consensusAgreement": 87.7,
-        "foldDestabRisk": 17.2,
+        "evoSubScore": 27.4,
+        "consensusAgreement": 89,
+        "foldDestabRisk": 19.1,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 84.5,
-        "decoupleOpportunity": 71.9,
+        "moonlightingRetain": 82.8,
+        "decoupleOpportunity": 70.9,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.75,
+          "subSeverity": 0.828,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3225,20 +3764,27 @@
         "deltaVolumeA3": 80.9,
         "deltaHydro": 0.3,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.55,
+        "ddgKcalMol": 0.61,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.48,
-        "packingSubScore": 13.7,
+        "packingSubScore": 13.2,
         "physChemSubScore": 5.4,
-        "evoSubScore": 27.2,
-        "consensusAgreement": 87.9,
-        "foldDestabRisk": 12.8,
+        "evoSubScore": 22.7,
+        "consensusAgreement": 90.5,
+        "foldDestabRisk": 14,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 88.5,
-        "decoupleOpportunity": 74.1,
+        "moonlightingRetain": 87.4,
+        "decoupleOpportunity": 73.5,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.53,
+          "subSeverity": 0.672,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3264,20 +3810,27 @@
         "deltaVolumeA3": -84.8,
         "deltaHydro": 6.3,
         "deltaCharge": -1,
-        "ddgKcalMol": 2.33,
+        "ddgKcalMol": 2.08,
         "ddgUncertainty": 0.55,
         "mjContactDdg": 1.21,
-        "packingSubScore": 41.5,
+        "packingSubScore": 40.5,
         "physChemSubScore": 36.9,
-        "evoSubScore": 61.2,
-        "consensusAgreement": 85.8,
-        "foldDestabRisk": 51,
+        "evoSubScore": 56.8,
+        "consensusAgreement": 88.3,
+        "foldDestabRisk": 50.8,
         "catalyticDisruptProb": 89.6,
-        "moonlightingRetain": 54.1,
-        "decoupleOpportunity": 28.6,
+        "moonlightingRetain": 54.3,
+        "decoupleOpportunity": 28.7,
         "classCode": "Moderate_or_Neutral",
         "category": "中危构象扰动",
-        "recommendation": "位于口袋壁或过渡区（如 R148A），需结合 MD 复核。"
+        "recommendation": "位于口袋壁或过渡区（如 R148A），需结合 MD 复核。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.98,
+          "subSeverity": 0.885,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3303,20 +3856,27 @@
         "deltaVolumeA3": -4.8,
         "deltaHydro": 0.6,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.31,
+        "ddgKcalMol": 0.2,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.24,
-        "packingSubScore": 19.4,
+        "packingSubScore": 7.8,
         "physChemSubScore": 5.2,
-        "evoSubScore": 28,
-        "consensusAgreement": 87.3,
-        "foldDestabRisk": 20.7,
+        "evoSubScore": 10.5,
+        "consensusAgreement": 97.1,
+        "foldDestabRisk": 16,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 81.4,
-        "decoupleOpportunity": 70,
+        "moonlightingRetain": 85.6,
+        "decoupleOpportunity": 72.5,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.02,
+          "asymmetricVolDdg": 0.07,
+          "subSeverity": 0.109,
+          "catalyticChemMod": 0.68
+        }
       }
     },
     {
@@ -3342,20 +3902,27 @@
         "deltaVolumeA3": -4.8,
         "deltaHydro": 0.6,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.26,
+        "ddgKcalMol": 0.17,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.2,
-        "packingSubScore": 13.7,
+        "packingSubScore": 5.7,
         "physChemSubScore": 4.4,
-        "evoSubScore": 33.6,
-        "consensusAgreement": 83.6,
-        "foldDestabRisk": 15.6,
+        "evoSubScore": 12.6,
+        "consensusAgreement": 95.1,
+        "foldDestabRisk": 12.3,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 86,
-        "decoupleOpportunity": 72.7,
+        "moonlightingRetain": 88.9,
+        "decoupleOpportunity": 74.4,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.01,
+          "asymmetricVolDdg": 0.06,
+          "subSeverity": 0.109,
+          "catalyticChemMod": 0.68
+        }
       }
     },
     {
@@ -3381,20 +3948,27 @@
         "deltaVolumeA3": -4.8,
         "deltaHydro": 0.6,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.24,
+        "ddgKcalMol": 0.15,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.18,
-        "packingSubScore": 11.2,
+        "packingSubScore": 4.8,
         "physChemSubScore": 3.9,
-        "evoSubScore": 37.7,
-        "consensusAgreement": 80.4,
-        "foldDestabRisk": 13.3,
-        "catalyticDisruptProb": 44.8,
-        "moonlightingRetain": 88,
-        "decoupleOpportunity": 61.6,
+        "evoSubScore": 14.2,
+        "consensusAgreement": 93.7,
+        "foldDestabRisk": 10.7,
+        "catalyticDisruptProb": 30.5,
+        "moonlightingRetain": 90.4,
+        "decoupleOpportunity": 67.3,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.01,
+          "asymmetricVolDdg": 0.05,
+          "subSeverity": 0.109,
+          "catalyticChemMod": 0.68
+        }
       }
     },
     {
@@ -3428,15 +4002,22 @@
         "mjContactDdg": 2.35,
         "packingSubScore": 98,
         "physChemSubScore": 71.9,
-        "evoSubScore": 39.6,
-        "consensusAgreement": 67.8,
+        "evoSubScore": 37.4,
+        "consensusAgreement": 66.5,
         "foldDestabRisk": 16.8,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 74.9,
         "decoupleOpportunity": 90.1,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 1.9,
+          "subSeverity": 0.885,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3465,20 +4046,27 @@
         "deltaVolumeA3": -0.4,
         "deltaHydro": 2.6,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.51,
+        "ddgKcalMol": 0.4,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.44,
-        "packingSubScore": 12,
+        "packingSubScore": 6.1,
         "physChemSubScore": 17.2,
-        "evoSubScore": 49,
-        "consensusAgreement": 77.9,
-        "foldDestabRisk": 20.1,
+        "evoSubScore": 26,
+        "consensusAgreement": 89,
+        "foldDestabRisk": 18.1,
         "catalyticDisruptProb": 93.6,
-        "moonlightingRetain": 81.9,
-        "decoupleOpportunity": 43.5,
+        "moonlightingRetain": 83.7,
+        "decoupleOpportunity": 44.5,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0,
+          "subSeverity": 0.33,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3507,20 +4095,27 @@
         "deltaVolumeA3": 27.1,
         "deltaHydro": 0.1,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.61,
+        "ddgKcalMol": 0.6,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.32,
-        "packingSubScore": 21.7,
+        "packingSubScore": 15.5,
         "physChemSubScore": 6.9,
-        "evoSubScore": 49,
-        "consensusAgreement": 76.5,
-        "foldDestabRisk": 22.7,
-        "catalyticDisruptProb": 93.6,
-        "moonlightingRetain": 79.6,
-        "decoupleOpportunity": 42.1,
-        "classCode": "Catalytic_Uncoupled",
-        "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "evoSubScore": 25,
+        "consensusAgreement": 90,
+        "foldDestabRisk": 21.9,
+        "catalyticDisruptProb": 58,
+        "moonlightingRetain": 80.3,
+        "decoupleOpportunity": 53.2,
+        "classCode": "Moderate_or_Neutral",
+        "category": "中性耐受位点",
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.05,
+          "asymmetricVolDdg": 0.44,
+          "subSeverity": 0.301,
+          "catalyticChemMod": 0.62
+        }
       }
     },
     {
@@ -3546,20 +4141,27 @@
         "deltaVolumeA3": 25.1,
         "deltaHydro": -2.7,
         "deltaCharge": 0,
-        "ddgKcalMol": 1.16,
+        "ddgKcalMol": 1.11,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.47,
-        "packingSubScore": 32.6,
+        "packingSubScore": 23.2,
         "physChemSubScore": 14.9,
-        "evoSubScore": 49,
-        "consensusAgreement": 81.2,
-        "foldDestabRisk": 37.2,
+        "evoSubScore": 28.3,
+        "consensusAgreement": 92.5,
+        "foldDestabRisk": 36,
         "catalyticDisruptProb": 78.2,
-        "moonlightingRetain": 66.5,
-        "decoupleOpportunity": 39.2,
+        "moonlightingRetain": 67.6,
+        "decoupleOpportunity": 39.8,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.06,
+          "asymmetricVolDdg": 0.54,
+          "subSeverity": 0.395,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3585,20 +4187,27 @@
         "deltaVolumeA3": 27.1,
         "deltaHydro": 0.1,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.55,
+        "ddgKcalMol": 0.58,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.32,
-        "packingSubScore": 21.8,
+        "packingSubScore": 15.6,
         "physChemSubScore": 6.9,
-        "evoSubScore": 30,
-        "consensusAgreement": 87.1,
-        "foldDestabRisk": 21.4,
+        "evoSubScore": 15.3,
+        "consensusAgreement": 94.6,
+        "foldDestabRisk": 20.6,
         "catalyticDisruptProb": 4,
-        "moonlightingRetain": 80.7,
-        "decoupleOpportunity": 69.7,
+        "moonlightingRetain": 81.5,
+        "decoupleOpportunity": 70.1,
         "classCode": "Moderate_or_Neutral",
         "category": "中性耐受位点",
-        "recommendation": "折叠与催化扰动低，适合对照验证。"
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.05,
+          "asymmetricVolDdg": 0.44,
+          "subSeverity": 0.301,
+          "catalyticChemMod": 0.62
+        }
       }
     },
     {
@@ -3630,17 +4239,24 @@
         "ddgKcalMol": 0.15,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.27,
-        "packingSubScore": 4.4,
+        "packingSubScore": 2.2,
         "physChemSubScore": 10.4,
-        "evoSubScore": 38.4,
-        "consensusAgreement": 80,
+        "evoSubScore": 20.4,
+        "consensusAgreement": 90,
         "foldDestabRisk": 6.1,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 94.5,
         "decoupleOpportunity": 95.6,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0,
+          "subSeverity": 0.33,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3672,17 +4288,24 @@
         "ddgKcalMol": 0.3,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.53,
-        "packingSubScore": 22.9,
+        "packingSubScore": 18.2,
         "physChemSubScore": 26.6,
-        "evoSubScore": 29.4,
-        "consensusAgreement": 96.4,
+        "evoSubScore": 20.4,
+        "consensusAgreement": 95.2,
         "foldDestabRisk": 9.6,
         "catalyticDisruptProb": 4.7,
         "moonlightingRetain": 91.4,
         "decoupleOpportunity": 93.6,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.39,
+          "subSeverity": 0.563,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3714,17 +4337,24 @@
         "ddgKcalMol": 0.15,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.4,
-        "packingSubScore": 9.8,
+        "packingSubScore": 4.9,
         "physChemSubScore": 15.5,
-        "evoSubScore": 49.5,
-        "consensusAgreement": 76.3,
+        "evoSubScore": 26.3,
+        "consensusAgreement": 88.2,
         "foldDestabRisk": 6.1,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 94.5,
         "decoupleOpportunity": 95.6,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0,
+          "subSeverity": 0.33,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3756,17 +4386,24 @@
         "ddgKcalMol": 0.3,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.44,
-        "packingSubScore": 16.9,
+        "packingSubScore": 13.7,
         "physChemSubScore": 22,
-        "evoSubScore": 49.5,
-        "consensusAgreement": 80.7,
+        "evoSubScore": 34.4,
+        "consensusAgreement": 88.5,
         "foldDestabRisk": 9.6,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 91.4,
         "decoupleOpportunity": 93.8,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.32,
+          "subSeverity": 0.563,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3798,17 +4435,24 @@
         "ddgKcalMol": 0.4,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.59,
-        "packingSubScore": 25.8,
+        "packingSubScore": 23.6,
         "physChemSubScore": 23.5,
-        "evoSubScore": 49.5,
-        "consensusAgreement": 84.1,
+        "evoSubScore": 38.9,
+        "consensusAgreement": 90.2,
         "foldDestabRisk": 12.6,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 88.7,
         "decoupleOpportunity": 92.2,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.73,
+          "subSeverity": 0.695,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3837,20 +4481,27 @@
         "deltaVolumeA3": -27.5,
         "deltaHydro": 2.5,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.89,
+        "ddgKcalMol": 0.71,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.53,
-        "packingSubScore": 22.4,
+        "packingSubScore": 16.8,
         "physChemSubScore": 12.4,
-        "evoSubScore": 55,
-        "consensusAgreement": 75.4,
-        "foldDestabRisk": 26.8,
+        "evoSubScore": 31.7,
+        "consensusAgreement": 88.9,
+        "foldDestabRisk": 24.6,
         "catalyticDisruptProb": 97,
-        "moonlightingRetain": 75.9,
-        "decoupleOpportunity": 39,
+        "moonlightingRetain": 77.9,
+        "decoupleOpportunity": 40.1,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.33,
+          "subSeverity": 0.394,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3879,20 +4530,27 @@
         "deltaVolumeA3": -27.1,
         "deltaHydro": -0.1,
         "deltaCharge": 0,
-        "ddgKcalMol": 0.64,
+        "ddgKcalMol": 0.43,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.39,
-        "packingSubScore": 22.2,
+        "packingSubScore": 15.5,
         "physChemSubScore": 7,
-        "evoSubScore": 55,
-        "consensusAgreement": 73,
-        "foldDestabRisk": 23.7,
-        "catalyticDisruptProb": 97,
-        "moonlightingRetain": 78.7,
-        "decoupleOpportunity": 40.6,
-        "classCode": "Catalytic_Uncoupled",
-        "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "evoSubScore": 26.9,
+        "consensusAgreement": 89,
+        "foldDestabRisk": 20.7,
+        "catalyticDisruptProb": 60.1,
+        "moonlightingRetain": 81.4,
+        "decoupleOpportunity": 53.2,
+        "classCode": "Moderate_or_Neutral",
+        "category": "中性耐受位点",
+        "recommendation": "折叠与催化扰动低，适合对照验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.32,
+          "subSeverity": 0.271,
+          "catalyticChemMod": 0.62
+        }
       }
     },
     {
@@ -3921,20 +4579,27 @@
         "deltaVolumeA3": 23.9,
         "deltaHydro": 4.9,
         "deltaCharge": 0,
-        "ddgKcalMol": 1.09,
+        "ddgKcalMol": 1.05,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 0.99,
-        "packingSubScore": 21.1,
+        "packingSubScore": 16.4,
         "physChemSubScore": 19.2,
-        "evoSubScore": 55,
-        "consensusAgreement": 77.8,
-        "foldDestabRisk": 29.1,
+        "evoSubScore": 35.7,
+        "consensusAgreement": 88.5,
+        "foldDestabRisk": 28.9,
         "catalyticDisruptProb": 97,
-        "moonlightingRetain": 73.8,
-        "decoupleOpportunity": 37.8,
+        "moonlightingRetain": 74,
+        "decoupleOpportunity": 37.9,
         "classCode": "Catalytic_Uncoupled",
         "category": "催化解耦研究型",
-        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。"
+        "recommendation": "阻断酶活但保留核心折叠与核互作（如 D110E/D304N），推荐机理验证。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.4,
+          "subSeverity": 0.498,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -3966,17 +4631,24 @@
         "ddgKcalMol": 0.25,
         "ddgUncertainty": 0.72,
         "mjContactDdg": 0.33,
-        "packingSubScore": 5.4,
+        "packingSubScore": 3.9,
         "physChemSubScore": 16.2,
-        "evoSubScore": 27.5,
-        "consensusAgreement": 87.8,
+        "evoSubScore": 20,
+        "consensusAgreement": 90.7,
         "foldDestabRisk": 8.3,
         "catalyticDisruptProb": 4,
         "moonlightingRetain": 92.5,
         "decoupleOpportunity": 94.5,
         "classCode": "Decoupled_Editing_Target",
         "category": "解耦育种优选靶点",
-        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。"
+        "recommendation": "保留 T6P 酶活，适合精准微调 IDR 磷酸化（S68/T27）或 NLS 电荷（K351）。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.04,
+          "subSeverity": 0.55,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -4002,12 +4674,12 @@
         "deltaVolumeA3": -28.9,
         "deltaHydro": -7.7,
         "deltaCharge": -1,
-        "ddgKcalMol": 4.32,
+        "ddgKcalMol": 4.15,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 4.39,
-        "packingSubScore": 81.1,
+        "packingSubScore": 81,
         "physChemSubScore": 98,
-        "evoSubScore": 91,
+        "evoSubScore": 90.9,
         "consensusAgreement": 90.6,
         "foldDestabRisk": 98,
         "catalyticDisruptProb": 84.2,
@@ -4015,7 +4687,14 @@
         "decoupleOpportunity": 5.8,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.05,
+          "asymmetricVolDdg": 0.75,
+          "subSeverity": 0.998,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -4041,20 +4720,27 @@
         "deltaVolumeA3": -28.9,
         "deltaHydro": -7.7,
         "deltaCharge": -1,
-        "ddgKcalMol": 3.23,
+        "ddgKcalMol": 3.11,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 3.44,
         "packingSubScore": 53.8,
         "physChemSubScore": 78.8,
-        "evoSubScore": 78.8,
+        "evoSubScore": 78.7,
         "consensusAgreement": 84.1,
-        "foldDestabRisk": 84.5,
+        "foldDestabRisk": 86.8,
         "catalyticDisruptProb": 50.3,
-        "moonlightingRetain": 24,
-        "decoupleOpportunity": 23,
+        "moonlightingRetain": 21.9,
+        "decoupleOpportunity": 21.8,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.04,
+          "asymmetricVolDdg": 0.59,
+          "subSeverity": 0.998,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -4080,20 +4766,27 @@
         "deltaVolumeA3": -1.6,
         "deltaHydro": -7.7,
         "deltaCharge": -1,
-        "ddgKcalMol": 2.98,
+        "ddgKcalMol": 2.77,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 3.52,
-        "packingSubScore": 49.1,
+        "packingSubScore": 39.2,
         "physChemSubScore": 84.2,
-        "evoSubScore": 74.5,
-        "consensusAgreement": 80,
-        "foldDestabRisk": 86.8,
-        "catalyticDisruptProb": 76.9,
-        "moonlightingRetain": 21.9,
-        "decoupleOpportunity": 13.8,
+        "evoSubScore": 65.1,
+        "consensusAgreement": 75.1,
+        "foldDestabRisk": 86.1,
+        "catalyticDisruptProb": 76.5,
+        "moonlightingRetain": 22.5,
+        "decoupleOpportunity": 14.3,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0,
+          "asymmetricVolDdg": 0.04,
+          "subSeverity": 0.726,
+          "catalyticChemMod": 1
+        }
       }
     },
     {
@@ -4119,20 +4812,27 @@
         "deltaVolumeA3": -28.9,
         "deltaHydro": -7.7,
         "deltaCharge": -1,
-        "ddgKcalMol": 2.88,
+        "ddgKcalMol": 2.78,
         "ddgUncertainty": 0.38,
         "mjContactDdg": 3.09,
         "packingSubScore": 45.1,
         "physChemSubScore": 70.9,
-        "evoSubScore": 78.6,
+        "evoSubScore": 78.5,
         "consensusAgreement": 80.7,
-        "foldDestabRisk": 73.5,
+        "foldDestabRisk": 75.6,
         "catalyticDisruptProb": 51.7,
-        "moonlightingRetain": 33.8,
-        "decoupleOpportunity": 28.3,
+        "moonlightingRetain": 32,
+        "decoupleOpportunity": 27.2,
         "classCode": "Core_Destabilizing",
         "category": "核心折叠禁区 (高危)",
-        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。"
+        "recommendation": "疏水核心失稳高危（如 A335T），育种编辑严格规避。",
+        "modelVersion": "v13.2-biophys-evo",
+        "biophysical": {
+          "helixPropensityDdg": 0.04,
+          "asymmetricVolDdg": 0.53,
+          "subSeverity": 0.998,
+          "catalyticChemMod": 1
+        }
       }
     },
     {

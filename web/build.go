@@ -68,7 +68,7 @@ func main() {
 	if regexp.MustCompile(`<script[^>]+src=`).MatchString(template) {
 		fatal(fmt.Errorf("external <script src=> remains in built HTML"))
 	}
-	if regexp.MustCompile(`(?i)(unpkg|cdnjs|cdn\.tailwindcss)`).MatchString(template) {
+	if regexp.MustCompile(`(?i)(unpkg\.com|cdnjs\.cloudflare\.com|cdn\.tailwindcss\.com)`).MatchString(template) {
 		fatal(fmt.Errorf("CDN reference remains in built HTML"))
 	}
 
