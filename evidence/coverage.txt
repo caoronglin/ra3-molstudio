@@ -111,6 +111,14 @@ ra3-molstudio/services/mol-core-go/internal/decision/adapters.go:213:		ScoreCont
 ra3-molstudio/services/mol-core-go/internal/decision/adapters.go:262:		ExternalScorerFromEnv			100.0%
 ra3-molstudio/services/mol-core-go/internal/decision/dms.go:37:			RealWTAt				0.0%
 ra3-molstudio/services/mol-core-go/internal/decision/dms.go:46:			ComputeDMSMatrix			86.8%
+ra3-molstudio/services/mol-core-go/internal/decision/learned_scorer.go:35:	ExtractFeatureVector			100.0%
+ra3-molstudio/services/mol-core-go/internal/decision/learned_scorer.go:98:	LoadLearnedScorer			88.9%
+ra3-molstudio/services/mol-core-go/internal/decision/learned_scorer.go:114:	Validate				100.0%
+ra3-molstudio/services/mol-core-go/internal/decision/learned_scorer.go:166:	Name					100.0%
+ra3-molstudio/services/mol-core-go/internal/decision/learned_scorer.go:175:	PredictProba				96.6%
+ra3-molstudio/services/mol-core-go/internal/decision/learned_scorer.go:220:	Score					100.0%
+ra3-molstudio/services/mol-core-go/internal/decision/learned_scorer.go:235:	matVecAdd				100.0%
+ra3-molstudio/services/mol-core-go/internal/decision/learned_scorer.go:247:	softmaxSlice				92.3%
 ra3-molstudio/services/mol-core-go/internal/decision/model.go:36:		GranthamDistance			90.9%
 ra3-molstudio/services/mol-core-go/internal/decision/model.go:56:		BLOSUMOrderForWeb			100.0%
 ra3-molstudio/services/mol-core-go/internal/decision/model.go:90:		isHydroxylPair				100.0%
@@ -125,8 +133,12 @@ ra3-molstudio/services/mol-core-go/internal/decision/model.go:225:		evaluateAnyM
 ra3-molstudio/services/mol-core-go/internal/decision/model.go:249:		EvaluateZmRA3Mutation			100.0%
 ra3-molstudio/services/mol-core-go/internal/decision/model.go:270:		isCanonicalCatalyticSite		100.0%
 ra3-molstudio/services/mol-core-go/internal/decision/model.go:277:		EvaluateMutation			100.0%
-ra3-molstudio/services/mol-core-go/internal/decision/model.go:516:		ScanZmRA3Profile			94.4%
-ra3-molstudio/services/mol-core-go/internal/decision/model.go:558:		RankBreedingTargets			83.3%
+ra3-molstudio/services/mol-core-go/internal/decision/model.go:281:		ScanZmRA3Profile			94.4%
+ra3-molstudio/services/mol-core-go/internal/decision/model.go:323:		RankBreedingTargets			83.3%
+ra3-molstudio/services/mol-core-go/internal/decision/params.go:58:		DefaultModelParams			100.0%
+ra3-molstudio/services/mol-core-go/internal/decision/params.go:91:		Validate				100.0%
+ra3-molstudio/services/mol-core-go/internal/decision/params.go:115:		LoadModelParams				100.0%
+ra3-molstudio/services/mol-core-go/internal/decision/params.go:132:		EvaluateMutationWithParams		99.2%
 ra3-molstudio/services/mol-core-go/internal/decision/scorer.go:41:		EvaluateWithExternal			100.0%
 ra3-molstudio/services/mol-core-go/internal/decision/scorer.go:60:		EvaluateAnyMutationWithExternal		87.5%
 ra3-molstudio/services/mol-core-go/internal/geom/interface_md.go:21:		isPos					100.0%
@@ -205,4 +217,4 @@ ra3-molstudio/services/mol-core-go/internal/workspace/store.go:141:		CreateProje
 ra3-molstudio/services/mol-core-go/internal/workspace/store.go:165:		SwitchProject				100.0%
 ra3-molstudio/services/mol-core-go/internal/workspace/store.go:179:		ListItems				100.0%
 ra3-molstudio/services/mol-core-go/internal/workspace/store.go:196:		AddItem					100.0%
-total:										(statements)				84.4%
+total:										(statements)				85.0%

@@ -1,0 +1,12 @@
+{
+  "train": "datasets/zmra3_mutation_benchmark_dev30.json",
+  "holdout": "datasets/zmra3_holdout_v1.json",
+  "outputDir": "training/runs/ml_linear_dev30",
+  "architecture": "linear_softmax",
+  "l2": 0.5,
+  "maxIter": 300,
+  "cvFolds": 5,
+  "cvStrategy": "group_position",
+  "seed": 42,
+  "modelName": "zmra3_linear_v1"
+}

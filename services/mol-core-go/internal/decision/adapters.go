@@ -260,6 +260,11 @@ func (s *LocalONNXESM2Scorer) ScoreContext(ctx context.Context, in MutationInput
 //   - MOLSTUDIO_ESM2_HTTP_URL (optional MOLSTUDIO_ESM2_API_KEY, MOLSTUDIO_ESM2_MODEL)
 //   - MOLSTUDIO_ESM2_ONNX_CMD (or MOLSTUDIO_ESM2_ONNX_MODEL with python3 scripts/esm2_onnx_scorer.py)
 func ExternalScorerFromEnv() ExternalScorer {
+	if learnedPath := strings.TrimSpace(os.Getenv("MOLSTUDIO_LEARNED_MODEL")); learnedPath != "" {
+		if scorer, err := LoadLearnedScorer(learnedPath); err == nil {
+			return scorer
+		}
+	}
 	if url := strings.TrimSpace(os.Getenv("MOLSTUDIO_ESM2_HTTP_URL")); url != "" {
 		return &HTTPESM2Scorer{
 			Endpoint:  url,

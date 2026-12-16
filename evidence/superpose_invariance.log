@@ -8,4 +8,4 @@
     superpose_invariance_test.go:128: MolStudio:     pairs=235 RMSD=4.57 TM_mobile=0.5163 TM_target=0.6585
 --- PASS: TestSuperposeMatchesUSalignFixture (0.06s)
 PASS
-ok  	ra3-molstudio/services/mol-core-go/internal/geom	0.185s
+ok  	ra3-molstudio/services/mol-core-go/internal/geom	0.195s

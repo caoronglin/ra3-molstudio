@@ -13,3 +13,4 @@ __pycache__/
 /bin/
 evidence/coverage.out
 !evidence/*.log
+training/runs/

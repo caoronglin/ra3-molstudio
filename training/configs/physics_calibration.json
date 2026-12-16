@@ -1,0 +1,11 @@
+{
+  "train": "datasets/zmra3_mutation_benchmark_dev30.json",
+  "holdout": "datasets/zmra3_holdout_v1.json",
+  "outputDir": "training/runs/physics_dev30",
+  "cvFolds": 5,
+  "cvStrategy": "group_position",
+  "priorReg": 0.12,
+  "maxIter": 20,
+  "popsize": 8,
+  "seed": 42
+}

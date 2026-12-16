@@ -15,4 +15,4 @@
     web_vectors_test.go:158: decision parity: 100 valid vectors, 9 invalid vectors, 7220 generated JS entries
 --- PASS: TestDecisionVectorsGoAndGeneratedJavaScriptMatch (0.08s)
 PASS
-ok  	ra3-molstudio/services/mol-core-go/internal/decision	0.097s
+ok  	ra3-molstudio/services/mol-core-go/internal/decision	0.094s
