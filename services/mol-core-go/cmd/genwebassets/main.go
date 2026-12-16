@@ -77,6 +77,7 @@ type offlineSnapshot struct {
 	SourcePDBsha256  string                      `json:"sourcePdbSha256"`
 	BioAudit         qc.BioAuditReport           `json:"bioAudit"`
 	Druggability     qc.PocketDruggabilityReport `json:"druggability"`
+	DetectedPockets  []qc.DetectedPocket         `json:"detectedPockets,omitempty"`
 	SequenceProps    qc.SeqProps                 `json:"sequenceProps"`
 	ContactSummary   qc.ContactSummary           `json:"contactSummary"`
 	Identity         geom.SuperposeMetrics       `json:"identity"`
@@ -160,9 +161,11 @@ func main() {
 	residues := geom.ExtractCAResidues(st.Atoms)
 	ca := make([]qc.CA, len(residues))
 	resNames := make([]string, len(residues))
+	resSeqs := make([]int, len(residues))
 	for i, r := range residues {
 		ca[i] = qc.CA{ResSeq: r.ResSeq, X: r.Coord[0], Y: r.Coord[1], Z: r.Coord[2]}
 		resNames[i] = aa1To3(r.AA)
+		resSeqs[i] = r.ResSeq
 	}
 	t6pRaw, err := os.ReadFile(filepath.Join(*root, "services/mol-core-go/internal/decision/testdata/T6P_legacy_ref.pdb"))
 	must(err)
@@ -183,7 +186,7 @@ func main() {
 	snap := offlineSnapshot{
 		SchemaVersion: "1.0.0", BackendVersion: version.String, SealedAt: *sealedAt,
 		SourcePDBsha256: hashBytes(pdbRaw), BioAudit: qc.RunBioAudit(string(pdbRaw)),
-		Druggability: drug, SequenceProps: qc.ComputeSequenceProps(decision.ZmRA3Sequence),
+		Druggability: drug, DetectedPockets: qc.DetectPockets(ca, resNames, resSeqs, 3), SequenceProps: qc.ComputeSequenceProps(decision.ZmRA3Sequence),
 		ContactSummary: qc.ComputeContactSummary(ca), PocketCenter: center,
 		PocketRadiusAng: 11.5, ConservationNote: decision.ZmRA3ConservationSource,
 		Identity: identity,

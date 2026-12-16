@@ -86,6 +86,27 @@
     .ant-drawer { animation: antSlideIn .22s var(--ease) both; }
     #viewport canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
     #viewport canvas:active { cursor: grabbing; }
+    .studio-card { background: #fafafa; border: 1px solid #f0f0f0; border-radius: 10px; transition: border-color .18s var(--ease), box-shadow .18s var(--ease); }
+    .studio-card:hover { border-color: #d6e4ff; box-shadow: 0 2px 10px rgba(22,119,255,0.05); }
+    .bar-track { height: 5px; border-radius: 999px; background: #edf0f5; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width .35s var(--ease); width: 0%; }
+    .demo-dock {
+      position: absolute; bottom: 12px; left: 60px; z-index: 20;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+      border: 1px solid rgba(22,119,255,0.16); border-radius: 10px;
+      padding: 5px 8px; box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+      max-width: calc(100% - 74px);
+    }
+    .demo-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 24px; padding: 0 8px; border-radius: 6px;
+      border: 1px solid #e5e7eb; background: #fff; color: var(--text);
+      font-size: 11px; font-weight: 500; cursor: pointer;
+      transition: all .16s var(--ease); white-space: nowrap;
+    }
+    .demo-pill:hover { border-color: #91caff; background: #e6f4ff; color: #0958d9; transform: translateY(-1px); }
+    .demo-pill.active { border-color: #1677ff; background: #1677ff; color: #fff; }
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 999px; }
   </style>
@@ -264,8 +285,19 @@
         <div id="distPill" class="hidden bg-[#fffbe6]/95 border border-[#ffe58f] px-2.5 py-1 rounded-lg text-[11px] text-[#d48806] mono font-semibold shadow-sm"></div>
       </div>
 
-      <!-- 3D WebGL Canvas -->
-      <div id="viewport" class="flex-1 relative min-h-0"></div>
+      <!-- 3D WebGL Stage Wrapper (keeps floating Demo Dock sibling to canvas mount) -->
+      <div class="flex-1 relative min-h-0 flex flex-col">
+        <div id="viewport" class="flex-1 relative min-h-0"></div>
+        <!-- Floating One-Click Interactive Showcase Tour -->
+        <div id="demoDock" class="demo-dock">
+          <span class="text-[10px] font-semibold text-[#1677ff] px-1 flex items-center gap-1 shrink-0"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i>演示导览</span>
+          <button class="demo-pill" data-tour="d110e" title="评估催化解耦对照 D110E 并聚焦 HAD 活性口袋">催化解耦 D110E</button>
+          <button class="demo-pill" data-tour="a335t" title="评估核心失稳禁区 A335T 与 Eriksson 位阻体积能">核心禁区 A335T</button>
+          <button class="demo-pill" data-tour="align5dxl" title="运行 ZmRA3 与 5DXL 晶体三维叠合与 Cα-LDDT">5DXL 叠合</button>
+          <button class="demo-pill" data-tour="audit" title="载入/运行 Ramachandran、L-手性、Clashscore 与 Ω 审计">全项质控</button>
+          <button class="demo-pill" data-tour="pockets" title="运行 3D 几何空腔检测并聚焦首要成药口袋">3D 口袋检测</button>
+        </div>
+      </div>
 
       <!-- Collapsible Real Sequence Strip (Hidden/Compact by default or toggled) -->
       <div id="seqDrawer" class="border-t border-[#f0f0f0] bg-white/95 px-3 py-1.5 shrink-0">
@@ -305,7 +337,7 @@
     </section>
 
     <!-- Streamlined Collapsible Right Inspector (ONLY 4 Clean Icon Tabs) -->
-    <aside id="inspector" class="w-[330px] bg-white border-l border-[#f0f0f0] flex flex-col shrink-0 min-h-0">
+    <aside id="inspector" class="w-[368px] max-w-[44vw] bg-white border-l border-[#f0f0f0] flex flex-col shrink-0 min-h-0">
       <div class="flex border-b border-[#f0f0f0] shrink-0 px-1">
         <button data-tab="struct" class="tab-btn active"><i data-lucide="box" class="w-3.5 h-3.5"></i><span>结构</span></button>
         <button data-tab="mut" class="tab-btn"><i data-lucide="dna" class="w-3.5 h-3.5"></i><span>突变</span></button>
@@ -337,10 +369,11 @@
               <span class="font-semibold">3D 刚体叠合 (Kabsch)</span>
               <button id="btnRunAlign" class="icon-btn icon-btn-solid h-6 px-2 text-[11px]">运行</button>
             </div>
-            <div class="grid grid-cols-3 gap-1.5 text-center mono">
-              <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[10px] text-[rgba(0,0,0,0.45)]">RMSD</div><div id="alRmsd" class="font-bold text-[#1677ff]" data-source="geom.ComputeSuperposeMetricsWithSequences">—</div></div>
-              <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[10px] text-[rgba(0,0,0,0.45)]">TM-score</div><div id="alTM" class="font-bold text-[#52c41a]" data-source="geom.ComputeSuperposeMetricsWithSequences">—</div></div>
-              <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[10px] text-[rgba(0,0,0,0.45)]">GDT-TS</div><div id="alGDT" class="font-bold text-[#722ed1]" data-source="geom.ComputeSuperposeMetricsWithSequences">—</div></div>
+            <div class="grid grid-cols-4 gap-1 text-center mono">
+              <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[9.5px] text-[rgba(0,0,0,0.45)]">RMSD</div><div id="alRmsd" class="font-bold text-[#1677ff]" data-source="geom.ComputeSuperposeMetricsWithSequences">—</div></div>
+              <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[9.5px] text-[rgba(0,0,0,0.45)]">TM-score</div><div id="alTM" class="font-bold text-[#52c41a]" data-source="geom.ComputeSuperposeMetricsWithSequences">—</div></div>
+              <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[9.5px] text-[rgba(0,0,0,0.45)]">GDT-TS</div><div id="alGDT" class="font-bold text-[#722ed1]" data-source="geom.ComputeSuperposeMetricsWithSequences">—</div></div>
+              <div class="p-1.5 bg-white rounded border border-[#f0f0f0]" title="局部无叠加距离差异测试 (Mariani et al. 2013)"><div class="text-[9.5px] text-[rgba(0,0,0,0.45)]">Cα-LDDT</div><div id="alLDDT" class="font-bold text-[#13c2c2]" data-source="geom.SuperposeResidues">—</div></div>
             </div>
           </div>
 
@@ -355,6 +388,17 @@
               <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[10px] text-[rgba(0,0,0,0.45)]">口袋体积</div><div id="drVol" class="font-bold" data-source="qc.AnalyzeDruggability">—</div></div>
             </div>
             <div id="drSS" class="mono text-[11px] text-[rgba(0,0,0,0.65)]" data-source="qc.AnalyzeDruggability">—</div>
+          </div>
+
+          <!-- 3D Geometry-Based Pocket Detection -->
+          <div id="pocketDetectCard" class="p-2.5 studio-card space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold">3D 几何口袋自动检测</span>
+              <button id="btnDetectPockets" class="icon-btn h-6 px-2 bg-white border border-[#d9d9d9] text-[11px]">检测空腔</button>
+            </div>
+            <div id="pocketDetectList" class="space-y-1 mono text-[10px]" data-source="qc.DetectPockets">
+              <div class="text-[rgba(0,0,0,0.45)] font-sans">点击“检测空腔”扫描三维网格潜在结合口袋</div>
+            </div>
           </div>
 
           <!-- Kabsch 3D Superposition Card -->
@@ -372,6 +416,10 @@
 
         <!-- TAB 2: Mutation Decision + 20-AA DMS Heatmap -->
         <div id="pane_mut" class="tab-pane hidden space-y-3">
+          <div class="flex items-center justify-between text-[10px] px-1">
+            <span class="text-[rgba(0,0,0,0.55)] font-medium">决策引擎状态</span>
+            <span id="scorerBadge" class="ant-tag ant-tag-blue mono text-[10px]">离线 Go 快照 · biophys-evo</span>
+          </div>
           <div class="flex items-center gap-1.5">
             <input id="mutInput" class="ant-input flex-1 mono uppercase" value="D110E" placeholder="突变如 D110E / S68D" />
             <button id="btnEvalMut" class="icon-btn icon-btn-solid h-[28px] px-3">评估</button>
@@ -385,12 +433,12 @@
           </div>
 
           <div id="mutCard" class="p-2.5 rounded-lg bg-[#fafafa] border border-[#f0f0f0] space-y-2">
-            <div class="flex items-center justify-between gap-1">
-              <div class="flex items-center gap-1.5">
-                <strong id="mCode" class="mono text-sm" data-source="decision.EvaluateZmRA3Mutation">—</strong>
-                <span id="mVer" class="text-[9px] mono text-[rgba(0,0,0,0.45)]" data-source="decision.EvaluateZmRA3Mutation">—</span>
+            <div class="flex items-center justify-between gap-1.5 flex-wrap">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <strong id="mCode" class="mono text-sm shrink-0" data-source="decision.EvaluateZmRA3Mutation">—</strong>
+                <span id="mVer" class="text-[9px] mono text-[rgba(0,0,0,0.45)] whitespace-nowrap" data-source="decision.EvaluateZmRA3Mutation">—</span>
               </div>
-              <span id="mCat" class="ant-tag ant-tag-blue" data-source="decision.EvaluateZmRA3Mutation">待计算</span>
+              <span id="mCat" class="ant-tag ant-tag-blue whitespace-nowrap shrink-0" data-source="decision.EvaluateZmRA3Mutation">待计算</span>
             </div>
             <div class="grid grid-cols-3 gap-1.5 mono text-center">
               <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[10px] text-[rgba(0,0,0,0.45)]">ΔΔG</div><div id="mDDG" class="font-bold" data-source="decision.EvaluateZmRA3Mutation">—</div></div>
@@ -418,11 +466,29 @@
                 <div class="p-1 bg-white rounded border border-[#f0f0f0]" title="HAD-IIB 催化官能团保留调制因子 (0-1)"><div class="text-[9px] text-[rgba(0,0,0,0.45)]">催化调制</div><div id="mCatMod" class="font-semibold text-[#13c2c2]" data-source="decision.EvaluateZmRA3Mutation">—</div></div>
               </div>
             </div>
+            <div id="mBars" class="pt-1.5 border-t border-[#f0f0f0] space-y-1.5 text-[10px]">
+              <div>
+                <div class="flex justify-between mono mb-0.5"><span class="text-[rgba(0,0,0,0.55)]">折叠失稳风险</span><span id="mBarFoldVal" class="font-semibold text-[#ff4d4f]">—</span></div>
+                <div class="bar-track"><div id="mBarFold" class="bar-fill bg-[#ff4d4f]"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mono mb-0.5"><span class="text-[rgba(0,0,0,0.55)]">催化阻断概率</span><span id="mBarCatVal" class="font-semibold text-[#1677ff]">—</span></div>
+                <div class="bar-track"><div id="mBarCat" class="bar-fill bg-[#1677ff]"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mono mb-0.5"><span class="text-[rgba(0,0,0,0.55)]">月光互作保留</span><span id="mBarMoonVal" class="font-semibold text-[#722ed1]">—</span></div>
+                <div class="bar-track"><div id="mBarMoon" class="bar-fill bg-[#722ed1]"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mono mb-0.5"><span class="text-[rgba(0,0,0,0.55)]">解耦编辑机会</span><span id="mBarDecVal" class="font-semibold text-[#52c41a]">—</span></div>
+                <div class="bar-track"><div id="mBarDec" class="bar-fill bg-[#52c41a]"></div></div>
+              </div>
+            </div>
             <div id="mExtRow" class="hidden p-1.5 bg-[#f0f5ff] rounded border border-[#adc6ff] flex items-center justify-between text-[10px] mono">
               <span id="mExtProv" class="text-[#1d39c4] font-semibold">—</span>
               <span id="mExtScore" class="text-[#1d39c4]">—</span>
             </div>
-            <div id="mRec" class="text-[11px] text-[rgba(0,0,0,0.65)]" data-source="decision.EvaluateZmRA3Mutation">输入突变后评估</div>
+            <div id="mRec" class="text-[11px] text-[rgba(0,0,0,0.72)] bg-white p-1.5 rounded border border-[#f0f0f0]" data-source="decision.EvaluateZmRA3Mutation">输入突变后评估</div>
           </div>
 
           <!-- Batch Mutation Screener + CSV Export -->
@@ -430,6 +496,7 @@
             <div class="flex items-center justify-between gap-1">
               <span class="font-semibold text-[11px]">批量突变筛选</span>
               <div class="flex items-center gap-1">
+                <button id="btnBatchPreset" class="icon-btn h-6 px-2 bg-white border border-[#d9d9d9] text-[10px]" title="填入 7 个典型突变并一键批量对比">典型集</button>
                 <button id="btnBatchRun" class="icon-btn icon-btn-solid h-6 px-2 text-[10px]">批量评估</button>
                 <button id="btnBatchCsv" class="icon-btn h-6 px-2 bg-white border border-[#d9d9d9] text-[10px]">导出CSV</button>
               </div>
@@ -465,6 +532,11 @@
             <div class="p-1.5 bg-[#fafafa] rounded border border-[#f0f0f0]"><div class="text-[10px] text-[rgba(0,0,0,0.45)]">Rama 优势</div><div id="qcRama" class="font-bold text-[#1677ff]" data-source="qc.RunBioAudit">—</div></div>
             <div class="p-1.5 bg-[#fafafa] rounded border border-[#f0f0f0]"><div class="text-[10px] text-[rgba(0,0,0,0.45)]">肽键均值</div><div id="qcPep" class="font-bold" data-source="qc.RunBioAudit">—</div></div>
             <div class="p-1.5 bg-[#f6ffed] rounded border border-[#b7eb8f]"><div class="text-[10px] text-[#389e0d]">真实性</div><div id="qcScore" class="font-bold text-[#389e0d]" data-source="qc.RunBioAudit">—</div></div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 mono text-center">
+            <div class="p-1.5 bg-[#fafafa] rounded border border-[#f0f0f0]" title="L-氨基酸 Cα 手性立体化学检查"><div class="text-[9.5px] text-[rgba(0,0,0,0.45)]">L-手性异常</div><div id="qcChiral" class="font-bold text-[#52c41a]" data-source="qc.RunBioAudit">—</div></div>
+            <div class="p-1.5 bg-[#fafafa] rounded border border-[#f0f0f0]" title="MolProbity 风格非键原子位阻冲突指数 (越低越好)"><div class="text-[9.5px] text-[rgba(0,0,0,0.45)]">Clashscore</div><div id="qcClash" class="font-bold text-[#722ed1]" data-source="qc.RunBioAudit">—</div></div>
+            <div class="p-1.5 bg-[#fafafa] rounded border border-[#f0f0f0]" title="非 Pro 顺式肽键与 Ω 二面角异常数"><div class="text-[9.5px] text-[rgba(0,0,0,0.45)]">Ω 顺式/异常</div><div id="qcOmega" class="font-bold text-[#fa8c16]" data-source="qc.RunBioAudit">—</div></div>
           </div>
           <canvas id="ramaCanvas" width="286" height="286" class="w-full rounded-lg border border-[#f0f0f0] bg-[#fafafa]"></canvas>
           <div id="qcMotifs" class="space-y-1" data-source="qc.RunBioAudit"></div>
@@ -762,6 +834,16 @@
       $('offlineBanner').classList.remove('show');
       setValue('hdrStructMeta', `${REAL_DEMO.seq.length} aa`, { function: 'parser.ParsePDB(embedded AF-Q1W5S8)', inputSha256: await embeddedInputHash(), version: BACKEND.version, computedAt: prov.computedAt, offline: false });
       setValue('objResCount', `${REAL_DEMO.seq.length} aa`, { function: 'parser.ParsePDB(embedded AF-Q1W5S8)', inputSha256: await embeddedInputHash(), version: BACKEND.version, computedAt: prov.computedAt, offline: false });
+      try {
+        const sc = await apiJSON('/api/v1/decision/scorer');
+        const badge = $('scorerBadge');
+        if (badge && sc?.data) {
+          badge.className = sc.data.externalEnabled ? 'ant-tag ant-tag-green mono text-[10px]' : 'ant-tag ant-tag-blue mono text-[10px]';
+          badge.textContent = sc.data.externalEnabled
+            ? `实时融合 · ${sc.data.externalProvider}`
+            : `实时本地 · ${sc.data.modelVersion || 'biophys-evo'}`;
+        }
+      } catch (_) {}
     } catch (_) {
       BACKEND.online = false; BACKEND.checked = true;
       $('backendDot').className = 'w-2 h-2 rounded-full bg-[#ff4d4f] shrink-0';
@@ -795,8 +877,94 @@
     applyDruggability(snap.druggability, offlineMeta('qc.AnalyzeDruggability', sha256Hex(JSON.stringify({ sourcePdb: snap.sourcePdbSha256, pocketCenter: snap.pocketCenter, radius: snap.pocketRadiusAng }))));
     setValue('hdrStructMeta', `${REAL_DEMO.seq.length} aa`, offlineMeta('parser.ParsePDB', snap.sourcePdbSha256));
     setValue('objResCount', `${REAL_DEMO.seq.length} aa`, offlineMeta('parser.ParsePDB', snap.sourcePdbSha256));
+    if (snap.detectedPockets) renderDetectedPockets(snap.detectedPockets, offlineMeta('qc.DetectPockets', snap.sourcePdbSha256));
     toast('已载入 Q1W5S8 离线快照；每个面板的“来源”可查看输入哈希与封存时间');
   };
+
+  function renderDetectedPockets(pockets, meta) {
+    const box = $('pocketDetectList');
+    if (!box) return;
+    if (!pockets || !pockets.length) {
+      box.innerHTML = '<div class="text-[rgba(0,0,0,0.45)] font-sans">未检测到显著三维空腔。</div>';
+      return;
+    }
+    box.classList.remove('prov-unavailable');
+    PROV.pocketDetectList = { ...meta };
+    box.innerHTML = pockets.map(pk => {
+      const firstRes = (pk.residueSeqs && pk.residueSeqs[0]) || 110;
+      const preview = (pk.residueSeqs || []).slice(0, 5).join(',');
+      return `<div class="p-1.5 bg-white rounded border border-[#f0f0f0] hover:border-[#91caff] cursor-pointer transition" onclick="selectResidue(${firstRes}); S.pocket = true; $('btnPocket')?.classList.add('active'); buildScene();">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-[#1677ff]">Pocket #${pk.rank} · ${pk.estVolumeAng3} Å³</span>
+          <span class="ant-tag ant-tag-green text-[9.5px]">评分 ${pk.druggabilityScore}</span>
+        </div>
+        <div class="text-[9.5px] text-[rgba(0,0,0,0.55)] mt-0.5">残基 ${pk.residueCount} 个 (${preview}…) · 疏水 ${pk.hydrophobicRatioPct}%</div>
+      </div>`;
+    }).join('');
+    registerProvenanceButtons();
+  }
+
+  async function runDetectPockets() {
+    if (BACKEND.online) {
+      try {
+        const body = S.pdbText ? { pdb: S.pdbText, topK: 3 } : { topK: 3 };
+        const resp = await apiJSON('/api/v1/qc/detect-pockets', { method: 'POST', body: JSON.stringify(body) });
+        renderDetectedPockets(resp.data.pockets || resp.data, resp.prov);
+        toast('3D 几何口袋检测完成');
+        return;
+      } catch (_) {}
+    }
+    const snap = window.MOLSTUDIO_OFFLINE_SNAPSHOT;
+    if (S.isZm && snap?.detectedPockets) {
+      OFFLINE_SNAPSHOT_LOADED = true;
+      renderDetectedPockets(snap.detectedPockets, offlineMeta('qc.DetectPockets', snap.sourcePdbSha256));
+      toast('已载入 3D 几何口袋离线检测结果');
+    } else {
+      setUnavailable('pocketDetectList', '离线且无匹配结构的口袋检测结果', 'qc.DetectPockets');
+    }
+  }
+  if ($('btnDetectPockets')) $('btnDetectPockets').onclick = runDetectPockets;
+
+  document.querySelectorAll('[data-tour]').forEach(btn => {
+    btn.onclick = async () => {
+      document.querySelectorAll('[data-tour]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const k = btn.dataset.tour;
+      if (k === 'd110e') {
+        document.querySelector('[data-tab="mut"]')?.click();
+        S.color = 'domain'; S.pocket = true; $('btnPocket')?.classList.add('active');
+        targetRotX = 0.22; targetRotY = 0.48; targetZoom = 70;
+        buildScene();
+        await evalMutation('D110E');
+        toast('演示导览：HAD 催化解耦对照 D110E');
+      } else if (k === 'a335t') {
+        document.querySelector('[data-tab="mut"]')?.click();
+        S.color = 'hydro'; S.pocket = false; $('btnPocket')?.classList.remove('active');
+        targetRotX = 0.18; targetRotY = -0.36; targetZoom = 70;
+        buildScene();
+        await evalMutation('A335T');
+        toast('演示导览：疏水核心失稳禁区 A335T');
+      } else if (k === 'align5dxl') {
+        document.querySelector('[data-tab="struct"]')?.click();
+        S.color = 'domain'; targetRotX = 0.20; targetRotY = 0.55; targetZoom = 76;
+        await run5DXLAlignment();
+      } else if (k === 'audit') {
+        document.querySelector('[data-tab="qc"]')?.click();
+        S.color = 'plddt'; S.pocket = false; $('btnPocket')?.classList.remove('active');
+        targetRotX = 0.18; targetRotY = 0.35; targetZoom = 74;
+        buildScene();
+        if (!BACKEND.online && !OFFLINE_SNAPSHOT_LOADED) $('btnLoadOfflineSnapshot')?.click();
+        await runBioAudit();
+      } else if (k === 'pockets') {
+        document.querySelector('[data-tab="struct"]')?.click();
+        S.color = 'esp'; S.pocket = true; $('btnPocket')?.classList.add('active');
+        targetRotX = 0.22; targetRotY = 0.42; targetZoom = 72;
+        buildScene();
+        $('btnDrug')?.click();
+        await runDetectPockets();
+      }
+    };
+  });
   $('btnCloseProv').onclick = () => { $('provModal').classList.add('hidden'); $('provModal').classList.remove('flex'); };
   $('provModal').addEventListener('click', ev => { if (ev.target === $('provModal')) $('btnCloseProv').click(); });
 
@@ -1255,6 +1423,8 @@
   // --- DECISION MODEL & DMS & RAMACHANDRAN (Serverless Local Execution) ---
   function clearMutationPanels(reason) {
     ['mCode','mVer','mCat','mDDG','mFold','mDec','mB62','mGran','mConf','mPack','mPhys','mEvo','mMJ','mHelix','mVol','mSev','mCatMod','mRec'].forEach(id => setUnavailable(id, reason, 'decision.EvaluateZmRA3Mutation'));
+    ['mBarFold','mBarCat','mBarMoon','mBarDec'].forEach(id => { if ($(id)) $(id).style.width = '0%'; });
+    ['mBarFoldVal','mBarCatVal','mBarMoonVal','mBarDecVal'].forEach(id => { if ($(id)) $(id).textContent = '—'; });
     if ($('mExtRow')) $('mExtRow').classList.add('hidden');
   }
 
@@ -1288,6 +1458,25 @@
         $('mExtRow').classList.add('hidden');
       }
     }
+    const catEl = $('mCat');
+    if (catEl) {
+      const clsStyle = {
+        Core_Destabilizing: 'ant-tag ant-tag-red',
+        Catalytic_Uncoupled: 'ant-tag ant-tag-blue',
+        Decoupled_Editing_Target: 'ant-tag ant-tag-green',
+        Moderate_or_Neutral: 'ant-tag ant-tag-gold',
+      };
+      catEl.className = clsStyle[m.classCode] || 'ant-tag ant-tag-blue';
+    }
+    const setBar = (barId, valId, pct) => {
+      const v = Math.max(0, Math.min(100, Number(pct) || 0));
+      if ($(barId)) $(barId).style.width = `${v}%`;
+      if ($(valId)) $(valId).textContent = `${v.toFixed(1)}`;
+    };
+    setBar('mBarFold', 'mBarFoldVal', m.foldDestabRisk);
+    setBar('mBarCat', 'mBarCatVal', m.catalyticDisruptProb);
+    setBar('mBarMoon', 'mBarMoonVal', m.moonlightingRetain);
+    setBar('mBarDec', 'mBarDecVal', m.decoupleOpportunity);
     setValue('mRec', m.recommendation, meta);
   }
 
@@ -1364,11 +1553,28 @@
     ctx.fillRect(tx(-180), ty(180), tx(-45)-tx(-180), ty(75)-ty(180));
     ctx.strokeStyle = '#d9d9d9'; ctx.strokeRect(pad, pad, sz, sz);
     ctx.beginPath(); ctx.moveTo(tx(0), pad); ctx.lineTo(tx(0), pad + sz); ctx.moveTo(pad, ty(0)); ctx.lineTo(pad + sz, ty(0)); ctx.stroke();
+    ctx.fillStyle = 'rgba(0,0,0,0.48)';
+    ctx.font = '9px ui-monospace, monospace';
+    ctx.fillText('-180°', pad, H - 6);
+    ctx.fillText('φ = 0°', tx(0) - 14, H - 6);
+    ctx.fillText('+180°', pad + sz - 26, H - 6);
+    ctx.fillText('+180°', 2, pad + 6);
+    ctx.fillText('ψ', 6, ty(0) + 3);
+    ctx.fillText('-180°', 2, pad + sz);
     (pts || []).forEach(p => {
       const phi = Array.isArray(p) ? p[1] : p.phi, psi = Array.isArray(p) ? p[2] : p.psi, reg = Array.isArray(p) ? p[3] : (p.region || 'f')[0];
       ctx.fillStyle = reg === 'f' ? '#1677ff' : (reg === 'a' ? '#52c41a' : '#ff4d4f');
       ctx.beginPath(); ctx.arc(tx(phi), ty(psi), reg === 'o' ? 3 : 2, 0, Math.PI * 2); ctx.fill();
     });
+    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    ctx.fillRect(pad + sz - 104, pad + 4, 100, 16);
+    ctx.fillStyle = '#1677ff'; ctx.fillRect(pad + sz - 100, pad + 9, 6, 6);
+    ctx.fillStyle = '#52c41a'; ctx.fillRect(pad + sz - 68, pad + 9, 6, 6);
+    ctx.fillStyle = '#ff4d4f'; ctx.fillRect(pad + sz - 36, pad + 9, 6, 6);
+    ctx.fillStyle = 'rgba(0,0,0,0.65)';
+    ctx.fillText('优', pad + sz - 91, pad + 15);
+    ctx.fillText('允', pad + sz - 59, pad + 15);
+    ctx.fillText('异', pad + sz - 27, pad + 15);
   }
 
   function bioMotifHTML(rep) {
@@ -1383,6 +1589,9 @@
     setValue('qcRama', `${rep.ramaFavoredPct}%`, meta);
     setValue('qcPep', `${rep.peptideBondMeanAng} Å`, meta);
     setValue('qcScore', Number(rep.authenticityScore).toFixed(1), meta);
+    setValue('qcChiral', `${rep.chiralityOutliers ?? 0}/${rep.chiralityChecked ?? 0}`, meta);
+    setValue('qcClash', `${Number(rep.clashscore ?? 0).toFixed(1)} (${rep.severeClashes ?? 0})`, meta);
+    setValue('qcOmega', `${rep.cisNonProPeptides ?? 0}/${rep.omegaOutliers ?? 0}`, meta);
     const box = $('qcMotifs');
     box.innerHTML = bioMotifHTML(rep);
     box.classList.remove('prov-unavailable');
@@ -1393,7 +1602,7 @@
   }
 
   function clearBioAudit(reason) {
-    ['qcRama','qcPep','qcScore','bpLen','bpMW','bpPI','bpGravy'].forEach(id => setUnavailable(id, reason, id.startsWith('bp') ? 'qc.ComputeSequenceProps' : 'qc.RunBioAudit'));
+    ['qcRama','qcPep','qcScore','qcChiral','qcClash','qcOmega','bpLen','bpMW','bpPI','bpGravy'].forEach(id => setUnavailable(id, reason, id.startsWith('bp') ? 'qc.ComputeSequenceProps' : 'qc.RunBioAudit'));
     const box = $('qcMotifs');
     box.innerHTML = `<div class="text-[11px] text-[rgba(0,0,0,0.45)]">${reason}</div>`;
     PROV.qcMotifs = { function: 'qc.RunBioAudit', inputSha256: '—', version: BUILD_VERSION, computedAt: '—', offline: !BACKEND.online, unavailable: true, note: reason };
@@ -1740,11 +1949,15 @@
     }).join('');
     toast(`已完成 ${_lastBatch.length} 个突变批量评估`);
   }
+  if ($('btnBatchPreset')) $('btnBatchPreset').onclick = () => {
+    $('batchInput').value = 'D110E,D108N,D304N,A335T,S68D,T27D,K351A';
+    runBatchMutations();
+  };
   if ($('btnBatchRun')) $('btnBatchRun').onclick = runBatchMutations;
   if ($('btnBatchCsv')) $('btnBatchCsv').onclick = async () => {
     if (!_lastBatch.length) await runBatchMutations();
-    const hdr = 'Mutation,Class,DDG_kcal_mol,DDG_Sigma,MJ_Contact_DDG,FoldRisk,CatalyticProb,Moonlighting,DecoupleScore,BLOSUM62,Grantham,PackingSub,PhysChemSub,EvoSub,ConsensusPct\n';
-    const body = _lastBatch.map(m => [m.mutation,m.classCode,m.ddgKcalMol,m.ddgUncertainty,m.mjContactDdg,m.foldDestabRisk,m.catalyticDisruptProb,m.moonlightingRetain,m.decoupleOpportunity,m.blosum62,m.granthamDist,m.packingSubScore,m.physChemSubScore,m.evoSubScore,m.consensusAgreement].join(',')).join('\n');
+    const hdr = 'Mutation,Class,ModelVersion,DDG_kcal_mol,DDG_Sigma,HelixDDG,AsymVolDDG,SubSeverity,CatChemMod,MJ_Contact_DDG,FoldRisk,CatalyticProb,Moonlighting,DecoupleScore,BLOSUM62,Grantham,ConsensusPct\n';
+    const body = _lastBatch.map(m => [m.mutation,m.classCode,m.modelVersion||'',m.ddgKcalMol,m.ddgUncertainty,m.biophysical?.helixPropensityDdg??'',m.biophysical?.asymmetricVolDdg??'',m.biophysical?.subSeverity??'',m.biophysical?.catalyticChemMod??'',m.mjContactDdg,m.foldDestabRisk,m.catalyticDisruptProb,m.moonlightingRetain,m.decoupleOpportunity,m.blosum62,m.granthamDist,m.consensusAgreement].join(',')).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([hdr + body], { type: 'text/csv;charset=utf-8' }));
     a.download = 'MolStudio___VERSION___Batch_Mutations.csv';
@@ -1769,7 +1982,8 @@
     setValue('alRmsd', `${rep.rmsdAng} Å`, meta);
     setValue('alTM', String(rep.tmNormMax ?? rep.tmScore), meta);
     setValue('alGDT', String(rep.gdtTs), meta);
-    setValue('alignInfo', `alignedPairs=${rep.alignedPairs} · coverage=${rep.coverage} · RMSD=${rep.rmsdAng} Å · TM(target)=${rep.tmByTarget ?? rep.tmScore} · TM(mobile)=${rep.tmByMobile ?? '—'} · ${rep.method || 'iterative Kabsch'}`, meta);
+    setValue('alLDDT', rep.lddt != null ? Number(rep.lddt).toFixed(3) : '—', meta);
+    setValue('alignInfo', `alignedPairs=${rep.alignedPairs} · coverage=${rep.coverage} · RMSD=${rep.rmsdAng} Å · LDDT=${rep.lddt != null ? Number(rep.lddt).toFixed(3) : '—'} · TM(target)=${rep.tmByTarget ?? rep.tmScore} · ${rep.method || 'iterative Kabsch'}`, meta);
     S.alignCa = refCa ? inverseTransformToMobile(refCa, rep) : null;
     renderAlignOverlay();
   }
@@ -1798,7 +2012,7 @@
       const { rep, meta } = await requestAlignment(S.ca, S.seq, S.isZm ? snap?.identity : null, 'Q1W5S8 恒等叠合快照');
       applyAlignment(rep, meta, null);
     } catch (err) {
-      ['alRmsd','alTM','alGDT'].forEach(id => setUnavailable(id, err.message, 'geom.SuperposeResidues'));
+      ['alRmsd','alTM','alGDT','alLDDT'].forEach(id => setUnavailable(id, err.message, 'geom.SuperposeResidues'));
       setUnavailable('alignInfo', err.message, 'geom.SuperposeResidues');
       toast(err.message);
     }
@@ -1819,7 +2033,7 @@
       applyAlignment(rep, meta, ref.ca);
       toast(`5DXL 叠合完成 · RMSD ${rep.rmsdAng} Å · alignedPairs ${rep.alignedPairs}`);
     } catch (err) {
-      ['alRmsd','alTM','alGDT'].forEach(id => setUnavailable(id, err.message, 'geom.SuperposeResidues'));
+      ['alRmsd','alTM','alGDT','alLDDT'].forEach(id => setUnavailable(id, err.message, 'geom.SuperposeResidues'));
       setUnavailable('alignInfo', `5DXL 叠合不可用：${err.message}`, 'geom.SuperposeResidues');
       toast('5DXL 叠合失败：' + err.message);
     }
