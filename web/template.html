@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MolStudio __VERSION__ — 可复现结构分析工作台</title>
   <!--VENDOR_TAILWIND-->
   <!--VENDOR_THREE-->
@@ -17,7 +17,7 @@
       --ease: cubic-bezier(0.215, 0.61, 0.355, 1);
     }
     * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    html, body { height: 100%; height: 100dvh; margin: 0; overflow: hidden; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .prov-btn { display:inline-flex; align-items:center; margin-left:4px; padding:0 4px; font-size:9px; line-height:14px; border-radius:4px; color:#1677ff; background:#e6f4ff; border:1px solid #91caff; cursor:pointer; vertical-align:middle; }
     .prov-btn:hover { background:#bae0ff; }
@@ -84,7 +84,7 @@
     @keyframes antSlideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
     .ant-pop { animation: antFadeUp .2s var(--ease) both; }
     .ant-drawer { animation: antSlideIn .22s var(--ease) both; }
-    #viewport canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
+    #viewport canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; touch-action: none; }
     #viewport canvas:active { cursor: grabbing; }
     .studio-card { background: #fafafa; border: 1px solid #f0f0f0; border-radius: 10px; transition: border-color .18s var(--ease), box-shadow .18s var(--ease); }
     .studio-card:hover { border-color: #d6e4ff; box-shadow: 0 2px 10px rgba(22,119,255,0.05); }
@@ -109,11 +109,91 @@
     .demo-pill.active { border-color: #1677ff; background: #1677ff; color: #fff; }
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    #mobileBackdrop { display: none; }
+    #mobileSheetBar { display: none; }
+    #mobileTabDock { display: none; }
+
+    @media (max-width: 767px) {
+      header { padding-left: 8px !important; padding-right: 8px !important; gap: 6px !important; }
+      header .icon-btn { padding: 0 6px; min-width: 28px; height: 28px; }
+      #offlineBanner {
+        position: relative; top: auto; left: auto; transform: none;
+        width: 100%; max-width: 100%; border-radius: 0;
+        border-left: none; border-right: none; border-top: none;
+        justify-content: space-between; padding: 6px 10px;
+        box-shadow: none; flex-shrink: 0; font-size: 10.5px; line-height: 1.35;
+      }
+      #offlineBanner #btnLoadOfflineSnapshot { flex-shrink: 0; padding: 2px 7px; font-size: 10px; }
+      #toast { top: auto !important; bottom: 56px !important; z-index: 65; max-width: calc(100vw - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      main { position: relative; flex-direction: column; }
+      #leftRail {
+        top: 8px !important; left: 8px !important; right: 8px !important;
+        flex-direction: row !important; align-items: center;
+        overflow-x: auto; max-width: calc(100% - 16px);
+        padding: 3px 4px !important; gap: 2px !important;
+        border-radius: 10px !important; -webkit-overflow-scrolling: touch;
+      }
+      #leftRail .rail-btn { width: 30px; height: 30px; flex-shrink: 0; }
+      #leftRail .rail-sep { width: 1px !important; height: 18px !important; margin: 0 2px !important; flex-shrink: 0; }
+      #leftRail .dropdown-menu {
+        position: fixed !important; top: 96px !important; left: 12px !important; right: auto !important;
+        z-index: 65 !important;
+      }
+      #stagePills { top: 50px !important; right: 8px !important; max-width: calc(100% - 16px); }
+      #legendPill { font-size: 10px !important; padding: 3px 8px !important; gap: 6px !important; flex-wrap: wrap; justify-content: flex-end; }
+      .demo-dock {
+        left: 8px; right: 8px; bottom: 8px; max-width: calc(100% - 16px);
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding: 4px 6px; gap: 5px; border-radius: 10px;
+      }
+      .demo-dock::-webkit-scrollbar, #leftRail::-webkit-scrollbar { display: none; }
+      .demo-dock, #leftRail { scrollbar-width: none; }
+      .demo-pill { height: 26px; padding: 0 9px; font-size: 11px; flex-shrink: 0; }
+      #mobileBackdrop.open {
+        display: block; position: fixed; inset: 0; top: 46px;
+        background: rgba(15, 23, 42, 0.24); z-index: 35;
+      }
+      #inspector {
+        position: fixed !important; left: 0; right: 0; bottom: 0;
+        width: 100% !important; max-width: 100% !important;
+        height: 58dvh; max-height: 84dvh; z-index: 40;
+        border-left: none !important; border-top: 1px solid #e5e7eb;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.16);
+        transition: transform .24s var(--ease), height .22s var(--ease);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      #inspector.mobile-collapsed {
+        transform: translateY(105%);
+        pointer-events: none;
+      }
+      #inspector.mobile-tall { height: 84dvh; }
+      #mobileSheetBar {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 6px 10px 2px; flex-shrink: 0;
+      }
+      #mobileTabDock {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        background: #fff; border-top: 1px solid #f0f0f0; flex-shrink: 0;
+        padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 25;
+      }
+      .mobile-dock-btn {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 2px; height: 46px; border: none; background: transparent;
+        color: var(--text-2); font-size: 10.5px; cursor: pointer;
+      }
+      .mobile-dock-btn.active { color: var(--blue); font-weight: 600; }
+      #seqDrawer { padding: 6px 8px !important; }
+      #cliBar { padding-left: 8px !important; padding-right: 8px !important; gap: 6px !important; }
+      #demoMenu { left: auto !important; right: 0 !important; }
+    }
   </style>
 <!--DECISION_SNAPSHOT-->
 <!--OFFLINE_SNAPSHOT-->
 </head>
-<body class="h-screen flex flex-col overflow-hidden">
+<body class="h-[100dvh] flex flex-col overflow-hidden">
 
   <!-- Single Minimalist 46px Top Bar (Icon-First) -->
   <header class="h-[46px] bg-white border-b border-[#f0f0f0] px-3 flex items-center justify-between gap-2 shrink-0 z-40">
@@ -123,13 +203,13 @@
         <div class="w-7 h-7 rounded-lg bg-[#1677ff] flex items-center justify-center text-white">
           <i data-lucide="atom" class="w-4 h-4"></i>
         </div>
-        <span class="font-semibold text-[14px] tracking-tight">MolStudio</span>
+        <span class="font-semibold text-[13.5px] sm:text-[14px] tracking-tight">MolStudio</span>
       </div>
 
-      <div class="h-4 w-[1px] bg-[#f0f0f0] mx-0.5"></div>
+      <div class="hidden md:block h-4 w-[1px] bg-[#f0f0f0] mx-0.5"></div>
 
-      <!-- Unified Fetch Input -->
-      <div class="flex items-center gap-1 bg-[#f5f5f5] p-0.5 rounded-lg border border-[#f0f0f0]">
+      <!-- Unified Fetch Input (Desktop/Tablet header; mobile uses Structure tab fetch bar) -->
+      <div id="fetchBox" class="hidden md:flex items-center gap-1 bg-[#f5f5f5] p-0.5 rounded-lg border border-[#f0f0f0]">
         <input id="fetchId" class="bg-transparent px-2 h-[24px] w-24 sm:w-28 text-xs mono outline-none" value="5DXL" placeholder="PDB / UniProt" />
         <button id="btnFetchPDB" class="icon-btn h-[24px] px-2 text-[11px]" title="从 RCSB PDB 拉取实验晶体">PDB</button>
         <button id="btnFetchAF" class="icon-btn h-[24px] px-2 text-[11px]" title="从 AlphaFold DB 拉取预测结构">AFDB</button>
@@ -193,7 +273,7 @@
         </div>
       </div>
 
-      <a href="docs.html" target="_blank" class="icon-btn" title="使用文档与测试规范">
+      <a href="docs.html" target="_blank" class="icon-btn hidden sm:inline-flex" title="使用文档与测试规范">
         <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
       </a>
 
@@ -234,15 +314,15 @@
   <main class="flex-1 flex overflow-hidden min-h-0">
 
     <!-- 3D Molecular Stage -->
-    <section class="flex-1 relative flex flex-col min-w-0 bg-[#f7f9fc]">
-      <!-- PyMOL-Style Floating Left Vertical Icon Rail -->
-      <div class="absolute top-3 left-3 z-20 flex flex-col gap-1 bg-white/95 backdrop-blur border border-[#f0f0f0] p-1 rounded-xl shadow-sm">
+    <section class="flex-1 relative flex flex-col min-w-0 min-h-0 overflow-hidden bg-[#f7f9fc]">
+      <!-- PyMOL-Style Floating Left Vertical Icon Rail (Horizontal pill strip on mobile) -->
+      <div id="leftRail" class="absolute top-3 left-3 z-20 flex flex-col gap-1 bg-white/95 backdrop-blur border border-[#f0f0f0] p-1 rounded-xl shadow-sm">
         <button data-rep="cartoon" class="rail-btn rep-btn active" title="飘带 (Cartoon)"><i data-lucide="waves" class="w-4 h-4"></i></button>
         <button data-rep="spheres" class="rail-btn rep-btn" title="球棍/原子 (Spheres)"><i data-lucide="orbit" class="w-4 h-4"></i></button>
         <button data-rep="surface" class="rail-btn rep-btn" title="分子表面 (Surface)"><i data-lucide="cloud" class="w-4 h-4"></i></button>
         <button id="btnPocket" class="rail-btn" title="活性口袋网格 (Pocket)"><i data-lucide="hexagon" class="w-4 h-4"></i></button>
 
-        <div class="h-[1px] bg-[#f0f0f0] my-0.5"></div>
+        <div class="rail-sep h-[1px] bg-[#f0f0f0] my-0.5"></div>
 
         <!-- Color Palette Popover Trigger -->
         <div class="relative">
@@ -262,7 +342,7 @@
         <button id="btnSpin" class="rail-btn active" title="旋转开关 (Spin)"><i data-lucide="rotate-cw" class="w-4 h-4"></i></button>
         <button id="btnReset" class="rail-btn" title="重置视角 (Reset)"><i data-lucide="maximize-2" class="w-4 h-4"></i></button>
         <!-- ChimeraX Graphics & Lighting Controls -->
-        <div class="h-[1px] bg-[#f0f0f0] my-0.5"></div>
+        <div class="rail-sep h-[1px] bg-[#f0f0f0] my-0.5"></div>
         <div class="relative">
           <button id="btnLightPop" class="rail-btn" title="ChimeraX 光照模式 (Lighting: soft/full/flat/simple)"><i data-lucide="sun" class="w-4 h-4 text-[#faad14]"></i></button>
           <div id="lightPop" class="dropdown-menu left-[42px] top-0 right-auto min-w-[148px]">
@@ -280,7 +360,7 @@
       </div>
 
       <!-- Minimal Floating Legend & Measurement Pill (Top Right of Stage) -->
-      <div class="absolute top-3 right-3 z-20 flex flex-col items-end gap-1.5 pointer-events-none">
+      <div id="stagePills" class="absolute top-3 right-3 z-20 flex flex-col items-end gap-1.5 pointer-events-none">
         <div id="legendPill" class="bg-white/90 backdrop-blur border border-[#f0f0f0] px-2.5 py-1 rounded-lg text-[11px] text-[rgba(0,0,0,0.65)] flex items-center gap-2 shadow-sm"></div>
         <div id="distPill" class="hidden bg-[#fffbe6]/95 border border-[#ffe58f] px-2.5 py-1 rounded-lg text-[11px] text-[#d48806] mono font-semibold shadow-sm"></div>
       </div>
@@ -301,9 +381,9 @@
 
       <!-- Collapsible Real Sequence Strip (Hidden/Compact by default or toggled) -->
       <div id="seqDrawer" class="border-t border-[#f0f0f0] bg-white/95 px-3 py-1.5 shrink-0">
-        <div class="flex items-center justify-between gap-2 mb-1 text-[11px]">
-          <span id="seqInfo" class="mono text-[#1677ff] font-medium" data-source="parser.ParsePDB">选择残基查看 pLDDT 与来源</span>
-          <div class="flex items-center gap-1">
+        <div class="flex items-center justify-between gap-1.5 flex-wrap mb-1 text-[11px]">
+          <span id="seqInfo" class="mono text-[#1677ff] font-medium min-w-0 truncate" data-source="parser.ParsePDB">选择残基查看 pLDDT 与来源</span>
+          <div class="flex items-center gap-1 shrink-0">
             <input id="distA" class="ant-input w-11 h-5 text-center mono text-[11px]" value="108" />
             <span class="text-[rgba(0,0,0,0.35)]">–</span>
             <input id="distB" class="ant-input w-11 h-5 text-center mono text-[11px]" value="304" />
@@ -327,17 +407,36 @@
       </div>
 
       <!-- Dual PyMOL / ChimeraX Command Line Bar -->
-      <div class="h-[34px] bg-white border-t border-[#f0f0f0] px-3 flex items-center gap-2 shrink-0 z-20">
-        <span class="mono text-[11px] font-semibold text-[#1677ff] shrink-0">PyMOL/CX&gt;</span>
-        <input id="pymolCmd" class="flex-1 bg-transparent text-xs mono outline-none" placeholder="lighting soft | graphics silhouettes true | hbonds | open 5DXL | sel #1:108-112 | tu get_freesasa_info" />
+      <div id="cliBar" class="h-[34px] bg-white border-t border-[#f0f0f0] px-3 flex items-center gap-2 shrink-0 z-20">
+        <span class="mono text-[11px] font-semibold text-[#1677ff] shrink-0"><span class="hidden sm:inline">PyMOL/</span>CX&gt;</span>
+        <input id="pymolCmd" class="flex-1 min-w-0 bg-transparent text-xs mono outline-none" placeholder="lighting soft | hbonds | open 5DXL | sel #1:108-112" />
         <span id="mouseModeBadge" class="hidden sm:inline mono text-[10px] px-1.5 py-0.5 rounded bg-[#f6ffed] border border-[#b7eb8f] text-[#389e0d] shrink-0">左键:旋转</span>
-        <button id="btnToggleLog" class="icon-btn h-6 px-1.5" title="展开/收起 ChimeraX 命令回显日志"><i data-lucide="scroll-text" class="w-3.5 h-3.5 text-[#722ed1]"></i></button>
-        <button id="btnToggleSeq" class="icon-btn active h-6 px-1.5" title="显示/隐藏序列轨"><i data-lucide="align-justify" class="w-3.5 h-3.5"></i></button>
+        <button id="btnToggleLog" class="icon-btn h-6 px-1.5 shrink-0" title="展开/收起 ChimeraX 命令回显日志"><i data-lucide="scroll-text" class="w-3.5 h-3.5 text-[#722ed1]"></i></button>
+        <button id="btnToggleSeq" class="icon-btn active h-6 px-1.5 shrink-0" title="显示/隐藏序列轨"><i data-lucide="align-justify" class="w-3.5 h-3.5"></i></button>
       </div>
+
+      <!-- Mobile Bottom Navigation Bar (Quickly opens Bottom Sheet Inspector) -->
+      <nav id="mobileTabDock" aria-label="移动端功能导航">
+        <button class="mobile-dock-btn" data-mobile-tab="struct"><i data-lucide="box" class="w-4 h-4"></i><span>结构</span></button>
+        <button class="mobile-dock-btn" data-mobile-tab="mut"><i data-lucide="dna" class="w-4 h-4"></i><span>突变</span></button>
+        <button class="mobile-dock-btn" data-mobile-tab="qc"><i data-lucide="shield-check" class="w-4 h-4"></i><span>质控</span></button>
+        <button class="mobile-dock-btn" data-mobile-tab="data"><i data-lucide="database" class="w-4 h-4"></i><span>数据</span></button>
+      </nav>
     </section>
 
-    <!-- Streamlined Collapsible Right Inspector (ONLY 4 Clean Icon Tabs) -->
+    <div id="mobileBackdrop" aria-hidden="true"></div>
+
+    <!-- Streamlined Collapsible Right Inspector (Bottom Sheet on Mobile) -->
     <aside id="inspector" class="w-[368px] max-w-[44vw] bg-white border-l border-[#f0f0f0] flex flex-col shrink-0 min-h-0">
+      <div id="mobileSheetBar">
+        <button id="btnSheetExpand" class="icon-btn h-6 px-2 text-[10.5px] text-[rgba(0,0,0,0.55)]" type="button" title="切换半屏/高屏展开">
+          <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i><span>展开</span>
+        </button>
+        <div class="w-9 h-1 rounded-full bg-[#d9d9d9]" aria-hidden="true"></div>
+        <button id="btnSheetClose" class="icon-btn h-6 px-2 text-[10.5px] text-[rgba(0,0,0,0.55)]" type="button" aria-label="收起面板">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i><span>收起</span>
+        </button>
+      </div>
       <div class="flex border-b border-[#f0f0f0] shrink-0 px-1">
         <button data-tab="struct" class="tab-btn active"><i data-lucide="box" class="w-3.5 h-3.5"></i><span>结构</span></button>
         <button data-tab="mut" class="tab-btn"><i data-lucide="dna" class="w-3.5 h-3.5"></i><span>突变</span></button>
@@ -349,6 +448,11 @@
 
         <!-- TAB 1: Structure / PyMOL Objects / Superpose / Druggability -->
         <div id="pane_struct" class="tab-pane space-y-3">
+          <div class="md:hidden p-2 rounded-lg bg-[#fafafa] border border-[#f0f0f0] flex items-center gap-1.5">
+            <input id="mobileFetchId" class="ant-input flex-1 min-w-0 mono text-xs" value="5DXL" placeholder="输入 PDB / UniProt ID" />
+            <button id="btnMobileFetchPDB" class="icon-btn h-7 px-2.5 bg-white border border-[#d9d9d9] text-[11px]" type="button">PDB</button>
+            <button id="btnMobileFetchAF" class="icon-btn h-7 px-2.5 bg-white border border-[#d9d9d9] text-[11px]" type="button">AFDB</button>
+          </div>
           <div class="p-2.5 rounded-lg bg-[#fafafa] border border-[#f0f0f0] space-y-2">
             <div class="flex items-center justify-between">
               <span class="font-semibold">对象与选区</span>
@@ -369,7 +473,7 @@
               <span class="font-semibold">3D 刚体叠合 (Kabsch)</span>
               <button id="btnRunAlign" class="icon-btn icon-btn-solid h-6 px-2 text-[11px]">运行</button>
             </div>
-            <div class="grid grid-cols-4 gap-1 text-center mono">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 text-center mono">
               <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[9.5px] text-[rgba(0,0,0,0.45)]">RMSD</div><div id="alRmsd" class="font-bold text-[#1677ff]" data-source="geom.ComputeSuperposeMetricsWithSequences">—</div></div>
               <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[9.5px] text-[rgba(0,0,0,0.45)]">TM-score</div><div id="alTM" class="font-bold text-[#52c41a]" data-source="geom.ComputeSuperposeMetricsWithSequences">—</div></div>
               <div class="p-1.5 bg-white rounded border border-[#f0f0f0]"><div class="text-[9.5px] text-[rgba(0,0,0,0.45)]">GDT-TS</div><div id="alGDT" class="font-bold text-[#722ed1]" data-source="geom.ComputeSuperposeMetricsWithSequences">—</div></div>
@@ -538,7 +642,7 @@
             <div class="p-1.5 bg-[#fafafa] rounded border border-[#f0f0f0]" title="MolProbity 风格非键原子位阻冲突指数 (越低越好)"><div class="text-[9.5px] text-[rgba(0,0,0,0.45)]">Clashscore</div><div id="qcClash" class="font-bold text-[#722ed1]" data-source="qc.RunBioAudit">—</div></div>
             <div class="p-1.5 bg-[#fafafa] rounded border border-[#f0f0f0]" title="非 Pro 顺式肽键与 Ω 二面角异常数"><div class="text-[9.5px] text-[rgba(0,0,0,0.45)]">Ω 顺式/异常</div><div id="qcOmega" class="font-bold text-[#fa8c16]" data-source="qc.RunBioAudit">—</div></div>
           </div>
-          <canvas id="ramaCanvas" width="286" height="286" class="w-full rounded-lg border border-[#f0f0f0] bg-[#fafafa]"></canvas>
+          <canvas id="ramaCanvas" width="286" height="286" class="w-full max-w-[300px] mx-auto block rounded-lg border border-[#f0f0f0] bg-[#fafafa]"></canvas>
           <div id="qcMotifs" class="space-y-1" data-source="qc.RunBioAudit"></div>
           <div class="p-2 rounded-lg bg-[#fafafa] border border-[#f0f0f0] space-y-1.5">
             <div class="flex items-center justify-between">
@@ -556,7 +660,7 @@
               <span class="font-semibold text-[11px]">Cα 接触矩阵 (≤10 Å 实时拓扑)</span>
               <span id="cmInfo" class="mono text-[10px] text-[#1677ff]">点击格点测距</span>
             </div>
-            <canvas id="contactCanvas" width="268" height="268" class="w-full rounded border border-[#f0f0f0] bg-white cursor-crosshair"></canvas>
+            <canvas id="contactCanvas" width="268" height="268" class="w-full max-w-[300px] mx-auto block rounded border border-[#f0f0f0] bg-white cursor-crosshair"></canvas>
           </div>
         </div>
 
@@ -929,38 +1033,39 @@
     btn.onclick = async () => {
       document.querySelectorAll('[data-tour]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      if (typeof openMobileSheet === 'function' && window.innerWidth <= 767) openMobileSheet();
       const k = btn.dataset.tour;
       if (k === 'd110e') {
         document.querySelector('[data-tab="mut"]')?.click();
         S.color = 'domain'; S.pocket = true; $('btnPocket')?.classList.add('active');
-        targetRotX = 0.22; targetRotY = 0.48; targetZoom = 70;
+        targetRotX = 0.22; targetRotY = 0.48; targetZoom = window.innerWidth <= 767 ? 96 : 70;
         buildScene();
         await evalMutation('D110E');
         toast('演示导览：HAD 催化解耦对照 D110E');
       } else if (k === 'a335t') {
         document.querySelector('[data-tab="mut"]')?.click();
         S.color = 'hydro'; S.pocket = false; $('btnPocket')?.classList.remove('active');
-        targetRotX = 0.18; targetRotY = -0.36; targetZoom = 70;
+        targetRotX = 0.18; targetRotY = -0.36; targetZoom = window.innerWidth <= 767 ? 96 : 70;
         buildScene();
         await evalMutation('A335T');
         toast('演示导览：疏水核心失稳禁区 A335T');
       } else if (k === 'align5dxl') {
         document.querySelector('[data-tab="struct"]')?.click();
-        S.color = 'domain'; targetRotX = 0.20; targetRotY = 0.55; targetZoom = 76;
+        S.color = 'domain'; targetRotX = 0.20; targetRotY = 0.55; targetZoom = window.innerWidth <= 767 ? 102 : 76;
         await run5DXLAlignment();
       } else if (k === 'audit') {
         document.querySelector('[data-tab="qc"]')?.click();
         S.color = 'plddt'; S.pocket = false; $('btnPocket')?.classList.remove('active');
-        targetRotX = 0.18; targetRotY = 0.35; targetZoom = 74;
+        targetRotX = 0.18; targetRotY = 0.35; targetZoom = window.innerWidth <= 767 ? 100 : 74;
         buildScene();
         if (!BACKEND.online && !OFFLINE_SNAPSHOT_LOADED) $('btnLoadOfflineSnapshot')?.click();
         await runBioAudit();
       } else if (k === 'pockets') {
         document.querySelector('[data-tab="struct"]')?.click();
         S.color = 'esp'; S.pocket = true; $('btnPocket')?.classList.add('active');
-        targetRotX = 0.22; targetRotY = 0.42; targetZoom = 72;
+        targetRotX = 0.22; targetRotY = 0.42; targetZoom = window.innerWidth <= 767 ? 98 : 72;
         buildScene();
-        $('btnDrug')?.click();
+        $('btnRunDrug')?.click();
         await runDetectPockets();
       }
     };
@@ -1001,7 +1106,7 @@
 
   // --- THREE.JS MOLECULAR ENGINE (Real 3D Coordinates + Galacean-style Damping & Lighting) ---
   let scene, camera, renderer, rootGroup, distGroup;
-  let rotX = 0.2, rotY = 0.4, targetRotX = 0.2, targetRotY = 0.4, zoomDist = 68, targetZoom = 68;
+  let rotX = 0.2, rotY = 0.4, targetRotX = 0.2, targetRotY = 0.4, zoomDist = window.innerWidth <= 767 ? 102 : 68, targetZoom = zoomDist;
   let dragging = false, lastX = 0, lastY = 0;
 
   function init3D() {
@@ -1038,6 +1143,29 @@
       e.preventDefault();
       targetZoom = Math.max(18, Math.min(180, targetZoom + e.deltaY * 0.05));
     }, { passive: false });
+
+    let pinchDist = 0;
+    dom.addEventListener('touchstart', e => {
+      if (e.touches.length === 2) {
+        dragging = false;
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        pinchDist = Math.hypot(dx, dy);
+      }
+    }, { passive: true });
+    dom.addEventListener('touchmove', e => {
+      if (e.touches.length === 2 && pinchDist > 0) {
+        e.preventDefault();
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const nextDist = Math.hypot(dx, dy);
+        targetZoom = Math.max(18, Math.min(180, targetZoom + (pinchDist - nextDist) * 0.16));
+        pinchDist = nextDist;
+      }
+    }, { passive: false });
+    dom.addEventListener('touchend', e => {
+      if (e.touches.length < 2) pinchDist = 0;
+    }, { passive: true });
 
     window.addEventListener('resize', () => {
       if (!el.clientWidth || !el.clientHeight) return;
@@ -1850,13 +1978,101 @@
   $('btnMeasure').onclick = () => runPyMOL(`distance ${$('distA').value}, ${$('distB').value}`);
   $('btnClearDist').onclick = () => { S.distPair = null; $('distPill').classList.add('hidden'); buildScene(); };
   $('btnToggleSeq').onclick = () => { $('seqDrawer').classList.toggle('hidden'); $('btnToggleSeq').classList.toggle('active'); };
-  $('btnTogglePanel').onclick = () => { $('inspector').classList.toggle('hidden'); $('btnTogglePanel').classList.toggle('active'); setTimeout(() => window.dispatchEvent(new Event('resize')), 50); };
+    const isMobileLayout = () => window.innerWidth <= 767;
+  function syncMobileDockActive(tabName) {
+    document.querySelectorAll('[data-mobile-tab]').forEach(b => {
+      const open = !$('inspector').classList.contains('mobile-collapsed');
+      b.classList.toggle('active', open && b.dataset.mobileTab === tabName);
+    });
+  }
+  function openMobileSheet(tabName) {
+    if (!isMobileLayout()) return;
+    $('inspector').classList.remove('hidden', 'mobile-collapsed');
+    $('mobileBackdrop')?.classList.add('open');
+    $('btnTogglePanel')?.classList.add('active');
+    if (tabName) {
+      document.querySelector(`.tab-btn[data-tab="${tabName}"]`)?.click();
+      syncMobileDockActive(tabName);
+    } else {
+      const cur = document.querySelector('.tab-btn.active')?.dataset?.tab || 'struct';
+      syncMobileDockActive(cur);
+    }
+  }
+  function closeMobileSheet() {
+    if (!isMobileLayout()) return;
+    $('inspector').classList.add('mobile-collapsed');
+    $('inspector').classList.remove('mobile-tall');
+    $('mobileBackdrop')?.classList.remove('open');
+    $('btnTogglePanel')?.classList.remove('active');
+    document.querySelectorAll('[data-mobile-tab]').forEach(b => b.classList.remove('active'));
+  }
+  $('btnTogglePanel').onclick = () => {
+    if (isMobileLayout()) {
+      if ($('inspector').classList.contains('mobile-collapsed')) openMobileSheet();
+      else closeMobileSheet();
+    } else {
+      $('inspector').classList.toggle('hidden');
+      $('btnTogglePanel').classList.toggle('active');
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+    }
+  };
+  if ($('btnSheetClose')) $('btnSheetClose').onclick = closeMobileSheet;
+  if ($('mobileBackdrop')) $('mobileBackdrop').onclick = closeMobileSheet;
+  if ($('btnSheetExpand')) $('btnSheetExpand').onclick = () => {
+    const tall = $('inspector').classList.toggle('mobile-tall');
+    const lbl = $('btnSheetExpand').querySelector('span');
+    if (lbl) lbl.textContent = tall ? '半屏' : '展开';
+  };
+  document.querySelectorAll('[data-mobile-tab]').forEach(btn => {
+    btn.onclick = () => {
+      const t = btn.dataset.mobileTab;
+      const cur = document.querySelector('.tab-btn.active')?.dataset?.tab;
+      if (!$('inspector').classList.contains('mobile-collapsed') && cur === t) {
+        closeMobileSheet();
+      } else {
+        openMobileSheet(t);
+      }
+    };
+  });
+  if ($('btnMobileFetchPDB')) $('btnMobileFetchPDB').onclick = () => {
+    const v = $('mobileFetchId').value;
+    if ($('fetchId')) $('fetchId').value = v;
+    fetchStructure('pdb', v);
+  };
+  if ($('btnMobileFetchAF')) $('btnMobileFetchAF').onclick = () => {
+    const v = $('mobileFetchId').value;
+    if ($('fetchId')) $('fetchId').value = v;
+    fetchStructure('afdb', v);
+  };
+  function applyInitialResponsiveState() {
+    if (isMobileLayout()) {
+      $('inspector').classList.add('mobile-collapsed');
+      $('btnTogglePanel')?.classList.remove('active');
+      $('seqDrawer')?.classList.add('hidden');
+      $('btnToggleSeq')?.classList.remove('active');
+    } else {
+      $('inspector').classList.remove('mobile-collapsed', 'mobile-tall');
+      $('mobileBackdrop')?.classList.remove('open');
+      if (!$('inspector').classList.contains('hidden')) $('btnTogglePanel')?.classList.add('active');
+    }
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+  }
+  applyInitialResponsiveState();
+  let _wasMobile = isMobileLayout();
+  window.addEventListener('resize', () => {
+    const nowMobile = isMobileLayout();
+    if (nowMobile !== _wasMobile) {
+      _wasMobile = nowMobile;
+      applyInitialResponsiveState();
+    }
+  });
 
   $('pymolCmd').addEventListener('keydown', e => { if (e.key === 'Enter') { runPyMOL(e.target.value); e.target.value = ''; } });
 
   document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
     document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
+    if (typeof syncMobileDockActive === 'function') syncMobileDockActive(b.dataset.tab);
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
     $('pane_' + b.dataset.tab).classList.remove('hidden');
     if (b.dataset.tab === 'qc') runBioAudit();
