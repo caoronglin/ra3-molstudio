@@ -13,4 +13,7 @@ __pycache__/
 /bin/
 evidence/coverage.out
 !evidence/*.log
+
+# Local-only delivery bundle (patches/reports/screenshots), not part of the source tree
+_bundle/
 training/runs/

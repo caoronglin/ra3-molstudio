@@ -152,7 +152,7 @@ for id in alRmsd alTM alGDT drScore drVol mDDG mFold mDec mB62 mGran mConf qcRam
 done
 
 echo "== [10/11] source size =="
-SIZE_BYTES="$(du -sb --exclude=.git --exclude=dist --exclude=evidence "$REPO" | awk '{print $1}')"
+SIZE_BYTES="$(du -sb --exclude=.git --exclude=dist --exclude=evidence --exclude=_bundle "$REPO" | awk '{print $1}')"
 echo "source working-tree bytes (excluding .git/dist/evidence): $SIZE_BYTES" | tee "$EVIDENCE/source_size.log"
 if [ "$SIZE_BYTES" -gt 30000000 ]; then
   echo "FAIL: source tree exceeds 30 MB" >&2
