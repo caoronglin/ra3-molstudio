@@ -146,7 +146,7 @@ ZmRA3 ↔ 5DXL 本次结果：**235 对、RMSD 4.57 Å、TM(target) 0.6585、TM(
 make release   # 六平台二进制写入 dist/（不入库），并生成 ≤30 MB 的源码 zip
 ```
 
-二进制走 GitHub Releases；仓库不提交 `dist_*`、`bin/`、`.exe` 或大型构建产物。
+二进制走 GitHub Releases；推送 `v*` 标签（或手动触发 `Release` 工作流）由 CI 复验并创建 / 更新 Release，上传六平台二进制、源码 zip 与 `SHA256SUMS`。仓库不提交 `dist_*`、`bin/`、`.exe` 或大型构建产物。
 
 ### 许可
 
@@ -251,7 +251,7 @@ This run of ZmRA3 ↔ 5DXL: **235 pairs, RMSD 4.57 Å, TM(target) 0.6585, TM(mob
 make release   # six-platform binaries into dist/ (not committed) + source zip ≤30 MB
 ```
 
-Binaries are distributed through GitHub Releases; the repository does not commit `dist_*`, `bin/`, `.exe` or large build artifacts.
+Binaries are distributed through GitHub Releases. Pushing a `v*` tag (or manually triggering the `Release` workflow) verifies and creates or updates the Release with the six-platform binaries, source zip and `SHA256SUMS`. The repository does not commit `dist_*`, `bin/`, `.exe` or large build artifacts.
 
 ### License
 

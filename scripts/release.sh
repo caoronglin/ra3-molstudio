@@ -13,6 +13,7 @@ ZIP="dist/ra3-molstudio-${VERSION}-source.zip"
 rm -f "$ZIP"
 zip -qr "$ZIP" . \
   -x '.git/*' \
+  -x '_bundle/*' \
   -x 'dist/*' \
   -x '*/node_modules/*' \
   -x 'evidence/coverage.out' \
