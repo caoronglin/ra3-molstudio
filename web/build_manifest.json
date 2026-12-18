@@ -1,11 +1,13 @@
 {
   "version": "13.0.0",
-  "outputSha256": "46db31cdafc831359896969351491e8822409add5388ff0117480f6edac416a8",
-  "outputBytes": 2582845,
+  "outputSha256": "0421dc0e2a08fc9db24225de555349b4f9b72947508e4eb5878808cb0972337e",
+  "outputBytes": 2643536,
   "inputSha256": {
+    "assets/brand/apple-touch-icon.png": "2dac7a4462139a1e5e43754c4fe48b0e2773ccbe66a91d28cad8bbfcf1a66858",
+    "assets/brand/favicon.ico": "e41bd8e3183862e4804f1341b2bddf0c8d44fbd86eee7566c3be01f8dad26420",
     "web/decision_snapshot.js": "63253de119cb74d0d20a1202e9a6070c065c791fc359d78037d125b4d2534849",
     "web/offline_snapshot.js": "b9b6d8818d4b1f6eb66e1e4ad38389314cc198200c0956128ecfbc3cdcce134b",
-    "web/template.html": "a7d0a5507391c05a17493cea553674628657479e3fc62a249cdb1913befdbed2",
+    "web/template.html": "9036aab34f9cfcfd192a7ed711ab4db1ca35be4165cec04e25903efb0897dc6f",
     "web/vendor/lucide.min.js": "1b22c6c04a1c69b75a41c64c7ea992657e8f628dabd6324984ffc61c3761a56a",
     "web/vendor/tailwind.min.js": "c508b02b18473e0e40cad96602e58bc01f33d37f767b001336a79fcd82191d89",
     "web/vendor/three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"

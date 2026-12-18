@@ -1,0 +1,32 @@
+{
+  "name": "RA3·MolStudio — 可复现结构分析工作台",
+  "short_name": "MolStudio",
+  "description": "ZmRA3 / Q1W5S8 的 3D 展示、结构叠合、立体化学审计、突变决策与可复验存证",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#1677ff",
+  "icons": [
+    {
+      "src": "assets/brand/molstudio-icon-64.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/molstudio-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/molstudio-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

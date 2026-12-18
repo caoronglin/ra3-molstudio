@@ -7,6 +7,7 @@ package main
 
 import (
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
@@ -52,6 +53,19 @@ func main() {
 	vendor("web/vendor/three.min.js", "<!--VENDOR_THREE-->")
 	vendor("web/vendor/lucide.min.js", "<!--VENDOR_LUCIDE-->")
 
+	// Brand assets (single source: assets/brand/) are inlined as data URIs so
+	// every single-source HTML output stays self-contained, including the
+	// server and desktop embedded copies.
+	brandData := func(rel, mime string) string {
+		raw := read(rel)
+		inputs[rel] = sha(raw)
+		return "data:" + mime + ";base64," + base64.StdEncoding.EncodeToString(raw)
+	}
+	faviconData := brandData("assets/brand/favicon.ico", "image/x-icon")
+	appleTouchData := brandData("assets/brand/apple-touch-icon.png", "image/png")
+	template = strings.ReplaceAll(template, "<!--BRAND_FAVICON-->", faviconData)
+	template = strings.ReplaceAll(template, "<!--BRAND_APPLE_TOUCH-->", appleTouchData)
+
 	for rel, placeholder := range map[string]string{
 		"web/decision_snapshot.js": "<!--DECISION_SNAPSHOT-->",
 		"web/offline_snapshot.js":  "<!--OFFLINE_SNAPSHOT-->",
@@ -90,8 +104,10 @@ func main() {
 	}
 	// The standalone documentation page remains a separate existing page;
 	// publish it alongside the single-source workbench on Pages.
-	docsPage := []byte(strings.ReplaceAll(string(read("services/mol-core-go/internal/apiserver/data/docs.html")), "__VERSION__", version))
-	if err := os.WriteFile(filepath.Join(root, "docs/docs.html"), docsPage, 0o644); err != nil {
+	docsPage := strings.ReplaceAll(string(read("services/mol-core-go/internal/apiserver/data/docs.html")), "__VERSION__", version)
+	docsPage = strings.ReplaceAll(docsPage, "<!--BRAND_FAVICON-->", faviconData)
+	docsPage = strings.ReplaceAll(docsPage, "<!--BRAND_APPLE_TOUCH-->", appleTouchData)
+	if err := os.WriteFile(filepath.Join(root, "docs/docs.html"), []byte(docsPage), 0o644); err != nil {
 		fatal(err)
 	}
 
